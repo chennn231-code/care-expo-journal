@@ -1019,6 +1019,12 @@ html.dark .st b{color:#d8be96!important}
  .oval cite{font-size:12.5px!important;margin-top:14px}
 }
 .oval blockquote .ph{display:inline-block}
+/* phones: no double frame, the page fills the screen and the globe runs edge to edge */
+@media(max-width:560px){
+ .page{padding-left:0!important;padding-right:0!important;padding-top:0!important}
+ .gwrap{margin-left:calc(-1 * clamp(18px,5vw,72px));margin-right:calc(-1 * clamp(18px,5vw,72px));border-radius:0!important;padding:28px 18px 26px!important;box-shadow:none!important}
+ .gwrap .gnow{margin:0 2px}
+}
 </style>
 </head>
 <body>
