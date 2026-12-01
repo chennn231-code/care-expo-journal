@@ -999,5 +999,16 @@ html.dark .st b{color:#d8be96!important}
 .gframe img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:right center;border-radius:16px}
 .gframe::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 40px rgba(35,8,14,.25);pointer-events:none}
 @media(max-width:560px){.gframe::before{inset:-8px;border-radius:20px}.gframe{aspect-ratio:4/3}.gframe img{object-position:68% center}}
+/* footer oval on phones: taller ellipse, smaller lockup and quote so nothing touches the lace */
+@media(max-width:560px){
+ .oval{aspect-ratio:.78/1!important}
+ .oval blockquote{padding:0 15%!important;font-size:clamp(17px,5vw,20px)!important;line-height:1.75!important;letter-spacing:.04em}
+ .foot .lockup{margin-bottom:14px}
+ .foot .lockup img{height:54px!important}
+ .foot .lockup .wm{font-size:9.5px!important;letter-spacing:.34em;padding-left:.34em;margin-top:10px}
+ .foot .lockup .wm::after{margin-top:8px}
+ .oval cite{font-size:12.5px!important;margin-top:14px}
+}
+.oval blockquote .ph{display:inline-block}
 </style>
 </head>

@@ -999,6 +999,17 @@ html.dark .st b{color:#d8be96!important}
 .gframe img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:right center;border-radius:16px}
 .gframe::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 40px rgba(35,8,14,.25);pointer-events:none}
 @media(max-width:560px){.gframe::before{inset:-8px;border-radius:20px}.gframe{aspect-ratio:4/3}.gframe img{object-position:68% center}}
+/* footer oval on phones: taller ellipse, smaller lockup and quote so nothing touches the lace */
+@media(max-width:560px){
+ .oval{aspect-ratio:.78/1!important}
+ .oval blockquote{padding:0 15%!important;font-size:clamp(17px,5vw,20px)!important;line-height:1.75!important;letter-spacing:.04em}
+ .foot .lockup{margin-bottom:14px}
+ .foot .lockup img{height:54px!important}
+ .foot .lockup .wm{font-size:9.5px!important;letter-spacing:.34em;padding-left:.34em;margin-top:10px}
+ .foot .lockup .wm::after{margin-top:8px}
+ .oval cite{font-size:12.5px!important;margin-top:14px}
+}
+.oval blockquote .ph{display:inline-block}
 </style>
 </head>
 <body>
@@ -1161,7 +1172,7 @@ zh:{navList:"展覽總覽",navCats:"四大領域",navAbout:"關於本站",navSea
  photoH:"展覽照片",photoS:"只有你這個擁有者看得到這一區",photoP:"從官網或媒體專區存下照片後，在這裡上傳，所有訪客都會看到這張專屬照片",photoUp:"上傳照片",photoRm:"改回預設照片",photoIng:"上傳中，請稍候",photoDone:"已更新照片",photoBig:"照片太大，請換一張小一點的",photoType:"只支援 JPG、PNG、WebP 格式",photoFail:"上傳沒有成功，請稍後再試",
  t_fav:"已加入收藏",t_unfav:"已取消收藏",t_copy:"已複製提醒文字",t_nocopy:"這個瀏覽器不允許複製",t_reset:"已清除篩選",t_big:"已放大字體",t_norm:"已恢復標準字體",t_apple:"正在開啟「捷徑」，加入提醒事項",t_apOk:"設定完成，現在可以一鍵加入提醒事項",t_photo:"已更新展覽照片",t_rm:"已改回預設照片",t_fail:"沒有成功，請稍後再試",
  sticky:{reg:"報名",rem:"提醒我",fav:"收藏"},
- footQ:"好的照護，往往只差<em>一次相遇</em><br>我們先替你記下每一次相遇的時間",footCite:"照護科技展覽誌　編輯室",footSrc:"資料來源為各展會官方網站與公開新聞稿，日期以主辦單位公告為準",srcN:n=>`目前收錄 ${n} 場展覽`,
+ footQ:"<span class=\"ph\">好的照護，</span><span class=\"ph\">往往只差<em>一次相遇</em></span><br><span class=\"ph\">我們先替你記下</span><span class=\"ph\">每一次相遇的時間</span>",footCite:"照護科技展覽誌　編輯室",footSrc:"資料來源為各展會官方網站與公開新聞稿，日期以主辦單位公告為準",srcN:n=>`目前收錄 ${n} 場展覽`,
  remTextHead:"【展覽提醒】",remDate:"日期",remPlace:"地點",remFee:"入場",remReg:"報名",remFrom:"（來自 照護科技展覽誌）",close:"關閉",
  CATS:{assistive:"輔具",ltc:"長照",tele:"遠距醫療",smart:"智慧醫療"}},
 en:{navList:"Exhibitions",navCats:"Four fields",navAbout:"About",navSearch:"Search",navFav:"Saved",toTop:"Back to top",lang:"中文",langAria:"切換成中文",fsOn:"Text A",fsOff:"Text A+",fsAria:"Larger text",
