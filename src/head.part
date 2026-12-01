@@ -992,5 +992,12 @@ html.dark .st b{color:#d8be96!important}
 .sig img.dot{height:52px!important;align-self:center}
 .sig>div{display:flex;flex-direction:column;justify-content:center;gap:4px}
 .sig .script{font-size:28px!important;line-height:1!important}
+/* hero: gallery frame, hairline mat set 12px outside the photo */
+.gframe{position:relative;margin:0 auto;max-width:940px;padding:0}
+.gframe::before{content:"";position:absolute;inset:-12px;border:1px solid rgba(216,190,150,.35);border-radius:22px;pointer-events:none}
+.gframe{aspect-ratio:1000/430}
+.gframe img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:right center;border-radius:16px}
+.gframe::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 40px rgba(35,8,14,.25);pointer-events:none}
+@media(max-width:560px){.gframe::before{inset:-8px;border-radius:20px}.gframe{aspect-ratio:4/3}.gframe img{object-position:68% center}}
 </style>
 </head>
