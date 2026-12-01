@@ -367,7 +367,7 @@
    "assistive"
   ],
   "org": "國藥勵展",
-  "desc": "亞洲最大型醫療器械展之一，含復健、養老照護與智慧醫療專區",
+  "desc": "第 95 屆，展覽面積約 32 萬平方公尺，同場有康復及個人健康、國際養老、家用醫療與國際智慧健康等專展",
   "url": "https://www.cmef.com.cn/",
   "reg": {
    "aud": "pro",
@@ -377,7 +377,7 @@
     "台胞證或護照正本（現場核驗）",
     "電子參觀碼"
    ],
-   "tips": "展期目前有 4/7–10 與 4/9–12 兩種說法，出發前請以官網為準",
+   "tips": "官方邀請函確認展期為 2027 年 4 月 7 日至 10 日，地點國家會展中心（上海）",
    "url": "https://www.cmef.com.cn/"
   },
   "i18n": {
@@ -387,7 +387,7 @@
     "country": "China",
     "venue": "National Exhibition and Convention Center (Shanghai)",
     "org": "Reed Sinopharm Exhibitions",
-    "desc": "One of Asia's largest medical equipment fairs, with rehabilitation, elderly care and smart healthcare zones",
+    "desc": "The 95th edition, about 320,000 square metres, with co-located shows on rehabilitation and personal health, elderly care, home healthcare and intelligent health",
     "reg": {
      "fee": "Online real-name pre-registration",
      "how": "Pre-register on the official site or WeChat account to get an e-visitor code, with a dedicated flow for international, Hong Kong, Macao and Taiwan visitors",
@@ -395,10 +395,32 @@
       "Original passport or Taiwan compatriot permit (checked on site)",
       "E-visitor code"
      ],
-     "tips": "Sources give both Apr 7–10 and Apr 9–12, confirm on the official site before travelling"
+     "tips": "The official invitation confirms 7 to 10 April 2027 at the National Exhibition and Convention Center (Shanghai)"
     }
    }
-  }
+  },
+  "gallery": [
+   {
+    "src": "img/ev/cmef-27-kv.webp",
+    "imageType": "official",
+    "photoYear": "2027",
+    "credit": "CMEF 主辦單位國藥勵展官方邀請函",
+    "sourceUrl": "https://www.cmef.com.cn/",
+    "alt": "第 95 屆中國國際醫療器械（春季）博覽會官方邀請函，2027 年 4 月 7 日至 10 日，國家會展中心（上海）",
+    "altEn": "Official invitation for the 95th CMEF, 7 to 10 April 2027, National Exhibition and Convention Center (Shanghai)",
+    "fit": ""
+   },
+   {
+    "src": "img/ev/cmef-27-poster.webp",
+    "imageType": "official",
+    "photoYear": "2027",
+    "credit": "CMEF 主辦單位國藥勵展官方邀請函",
+    "sourceUrl": "https://www.cmef.com.cn/",
+    "alt": "第 95 屆 CMEF 官方邀請函全圖",
+    "altEn": "Full official invitation poster for the 95th CMEF",
+    "fit": "contain"
+   }
+  ]
  },
  {
   "id": "himss-2027",
