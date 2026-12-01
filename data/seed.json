@@ -471,7 +471,19 @@
      "tips": "Advance pricing starts December 21, the earlier you register the less you pay"
     }
    }
-  }
+  },
+  "gallery": [
+   {
+    "src": "img/ev/himss-27-kv.webp",
+    "imageType": "official",
+    "photoYear": "2027",
+    "credit": "HIMSS27 官方網站",
+    "sourceUrl": "https://www.himssconference.com/",
+    "alt": "HIMSS27 by Informa 官方標誌主視覺",
+    "altEn": "Official HIMSS27 by Informa key visual",
+    "fit": ""
+   }
+  ]
  },
  {
   "id": "rehab-karlsruhe-2027",
