@@ -868,5 +868,34 @@ html.dark .irow .dlw{color:#d6bc94}
 .mt{display:inline-block;font-size:13px;letter-spacing:.06em;padding:2px 10px;border-radius:999px;border:1px solid rgba(184,151,104,.55);margin:2px 4px 2px 0}
 .mt.trial{border-color:rgba(79,107,58,.5);color:#4f6b3a}.mt.concept{color:var(--mute)}.mt.deal{color:#9a7a48}
 .fchips{display:inline-flex;flex-wrap:wrap;gap:6px}.fchip{font-size:13.5px;padding:2px 11px;border-radius:999px;background:var(--cream);color:var(--ink)}
+/* about, long form */
+.about{max-width:1080px;margin:clamp(64px,8vw,120px) auto 0;padding:clamp(36px,5vw,64px) clamp(22px,4vw,56px);border-top:1px solid rgba(184,151,104,.35);border-bottom:1px solid rgba(184,151,104,.35);display:grid;gap:clamp(36px,4.5vw,56px)}
+.ab-head{max-width:720px}
+.ab-k{margin:0 0 6px;font:italic 500 22px "Cormorant Garamond",serif;color:var(--champ);letter-spacing:.06em}
+.ab-head h2{margin:0;font:500 clamp(28px,3.2vw,38px)/1.35 "Noto Serif TC",serif;color:#1f1a1b;letter-spacing:.04em}
+.ab-lead{margin:14px 0 0;font-size:18px;line-height:1.9;color:var(--mute);letter-spacing:.04em}
+.about h3{margin:0 0 12px;font:500 19px "Noto Serif TC",serif;color:var(--wine);letter-spacing:.06em}
+.ab-why{max-width:720px}.ab-why p{margin:0 0 14px;font-size:17px;line-height:1.95;color:var(--ink)}
+.ab-pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.abp{padding:22px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper);transition:border-color .35s var(--ease)}
+.abp:hover{border-color:rgba(184,151,104,.6)}
+.abp .n{font:italic 500 26px "Cormorant Garamond",serif;color:var(--champ)}
+.abp h4{margin:6px 0 8px;font:500 17px "Noto Serif TC",serif;color:var(--ink)}
+.abp p{margin:0;font-size:15px;line-height:1.85;color:var(--mute)}
+.ab-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:f;position:relative}
+.ab-flow li{counter-increment:f;position:relative;padding:44px 14px 0 0}
+.ab-flow li::before{content:counter(f,decimal-leading-zero);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--wine);color:var(--cream);font:500 12.5px Jost,sans-serif}
+.ab-flow li::after{content:"";position:absolute;left:38px;right:8px;top:15px;height:1px;background:rgba(184,151,104,.45)}
+.ab-flow li:last-child::after{display:none}
+.ab-flow b{display:block;font:500 16.5px "Noto Serif TC",serif;margin-bottom:6px;color:var(--ink)}
+.ab-flow span{font-size:14.5px;line-height:1.85;color:var(--mute)}
+.ab-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ab-box{padding:24px;border-radius:16px;background:var(--cream)}
+.ab-box ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.ab-box li,.ab-box p{font-size:15.5px;line-height:1.9;color:var(--ink);margin:0}
+.ab-note{margin:0;font-size:14px;color:var(--mute);letter-spacing:.06em;text-align:center}
+html.dark .ab-head h2{color:var(--ink)}html.dark .ab-flow li::before{background:#d6bc94;color:#3b121b}
+@media(max-width:900px){.ab-pr{grid-template-columns:1fr 1fr}.ab-flow ol{grid-template-columns:1fr;gap:18px}.ab-flow li{padding:0 0 0 46px}.ab-flow li::after{left:15px;right:auto;top:36px;bottom:-14px;width:1px;height:auto}.ab-two{grid-template-columns:1fr}}
+@media(max-width:560px){.ab-pr{grid-template-columns:1fr}}
 </style>
 </head>

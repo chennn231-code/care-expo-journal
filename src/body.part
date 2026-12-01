@@ -27,6 +27,18 @@
     <div class="tiles" id="cats"></div>
   </section>
 
+  <section class="about reveal" id="aboutMore" aria-labelledby="abH">
+    <div class="ab-head"><p class="ab-k">About</p><h2 id="abH" data-t="abH"></h2><p class="ab-lead" data-t="abLead"></p></div>
+    <div class="ab-why"><h3 data-t="abWhyH"></h3><p data-t="abWhy1"></p><p data-t="abWhy2"></p></div>
+    <div class="ab-pr" id="abPr"></div>
+    <div class="ab-flow"><h3 data-t="abFlowH"></h3><ol id="abFlow"></ol></div>
+    <div class="ab-two">
+      <div class="ab-box"><h3 data-t="abForH"></h3><ul id="abFor"></ul></div>
+      <div class="ab-box"><h3 data-t="abPhotoH"></h3><p data-t="abPhoto"></p><h3 data-t="abFixH" style="margin-top:22px"></h3><p data-t="abFix"></p></div>
+    </div>
+    <p class="ab-note" data-t="abNote"></p>
+  </section>
+
   <section class="gsec" id="globe">
     <div class="sec-h reveal"><h2><span data-t="globeH"></span><span class="script">Around the World</span></h2><p data-t="globeHint"></p></div>
     <div class="gwrap reveal">

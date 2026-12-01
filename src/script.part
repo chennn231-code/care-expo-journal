@@ -1048,6 +1048,28 @@ function accHtml(e){const v=VENUE[e.venue]||{},q=v.q||(e.venue+" "+e.city);const
    <a class="acci nav" href="${esc(nav)}" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg></i><div><b>${T("accNav")} ↗</b><span>${T("accNavS")}</span></div></a>
    <div class="acci chk"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4.5" r="1.6"/><path d="M11 7v6h5l2 5"/><path d="M8 10.5a5 5 0 1 0 6.5 7"/></svg></i><div><b>${T("accChk")}</b><ul>${T("accChkL").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${v.site?`<a class="linkbtn" href="${esc(v.site)}" target="_blank" rel="noopener">${T("accSite")} ↗</a>`:""}</div></div>
   </div><p class="accn">${T("accNote")}</p></div>`}
+/* about page, long form */
+Object.assign(TX.zh,{abH:"關於照護科技展覽誌",abLead:"一個只整理照護科技展覽的地方，讓找展覽這件事變得簡單、可靠、看得懂",
+ abWhyH:"為什麼要做這個網站",abWhy1:"輔具、長照、遠距醫療和智慧醫療的展覽，資訊分散在各個主辦單位的網站，日期常常變動，報名方式和入場資格也各不相同，想去看展的人往往要開好幾個分頁才拼得出完整的樣子",
+ abWhy2:"照護家屬想知道能不能帶長輩去、現場能不能試用輔具；醫護與機構人員想知道要不要換證、有沒有積分、哪些廠商會參展，這裡把這些資訊集中整理，讓每一種讀者都能用最短的時間，判斷這場展覽值不值得去",
+ abPr:[["只收錄展覽","不放產品廣告，也不放與展覽無關的消息，跑馬燈只收和四個領域相關、附有來源的公告"],["每一筆都有來源","日期、地點、報名方式、攤位、亮點都來自主辦單位官網、政府機關或可信媒體，查不到就不寫，也不猜測"],["每週自動核對","每週一自動搜尋官方公告，新增展覽、更新日期與報名資訊，每天另外更新最新消息"],["為兩種讀者設計","同一場展覽分成「給照護家屬」與「給醫護與機構」兩種角度整理，各取所需"]],
+ abFlowH:"資料怎麼來",abFlow:[["搜尋","每週搜尋國內外主辦單位的官方公告、報名頁與參展商名單"],["查證","比對官網、政府公告與媒體報導，來源互相矛盾的地方會標記，交給站長人工確認"],["整理","寫成中英文對照的展覽資料，日期、入場方式、攤位分欄整理，不使用公關稿原文"],["同步","資料寫入後網站即時更新，不需要重新整理"],["下架","展覽結束後保留 30 天方便回顧，之後自動移除，下一屆公布後接續上架"]],
+ abForH:"適合誰使用",abFor:["想帶長輩試用輔具、了解補助的照護家屬","在找新技術、新廠商的醫護人員與長照機構","需要掌握國內外展期的輔具與醫療科技業者","關心高齡照護與智慧醫療發展的學生與研究者"],
+ abPhotoH:"關於展覽照片",abPhoto:"每張照片都標示來源與拍攝年度，沒有合法使用依據的照片不會上架；還沒有照片的展覽會以「領域示意圖」呈現，並清楚標示",
+ abFixH:"發現資料有誤",abFix:"每場展覽的詳情頁最下方都有「這個資訊有幫助嗎」，選「需要改進」並勾選有問題的地方，我們會在下次更新時重新查證",
+ abNote:"本站為非營利的資訊整理，不收取刊登費用，展覽內容與規定一律以主辦單位最新公告為準"});
+Object.assign(TX.en,{abH:"About Care Expo Journal",abLead:"One place for care technology exhibitions, so finding the right show is simple, reliable and easy to understand",
+ abWhyH:"Why this site exists",abWhy1:"Shows on assistive technology, long-term care, telehealth and smart health are scattered across organisers' websites, dates shift often, and registration and entry rules differ, so visitors end up stitching the picture together from many tabs",
+ abWhy2:"Families want to know if they can bring an older relative and try equipment on site, while clinicians and care providers want to know about badges, CE credits and exhibitors, this site brings that together so every reader can decide quickly whether a show is worth the trip",
+ abPr:[["Exhibitions only","No product ads and nothing unrelated, the ticker only carries sourced news from the four fields"],["Every entry is sourced","Dates, venues, registration, booths and highlights come from organisers, government bodies or credible media, if we cannot verify it we leave it out"],["Checked every week","Every Monday official announcements are searched to add shows and update dates and registration, and news is refreshed daily"],["Built for two readers","Each show is summarised twice, once for families and carers, once for clinicians and providers"]],
+ abFlowH:"Where the data comes from",abFlow:[["Search","Official announcements, registration pages and exhibitor lists are searched every week"],["Verify","Organisers, government notices and media are compared, and conflicts are flagged for the editor to confirm"],["Write","Entries are written in Chinese and English, with dates, entry rules and booths in clear fields, never copied press text"],["Sync","Once saved, the site updates live without a reload"],["Archive","Closed shows stay for 30 days for reference, then they are removed, and the next edition takes their place"]],
+ abForH:"Who it is for",abFor:["Families who want to try assistive devices and learn about subsidies","Clinicians and care providers looking for new technology and suppliers","Assistive and medical technology companies planning their show calendar","Students and researchers following ageing care and digital health"],
+ abPhotoH:"About the photos",abPhoto:"Every photo carries its source and year, photos without a lawful basis for use are not published, and shows without photos use a clearly labelled field illustration",
+ abFixH:"Spotted a mistake",abFix:"At the bottom of each exhibition page, choose Needs work in Was this information helpful and tick what is wrong, it will be re-checked in the next update",
+ abNote:"This is a non-profit listing with no paid placements, and the organiser's latest notice always takes precedence"});
+function aboutMore(){const pr=$("#abPr");if(!pr)return;pr.innerHTML=T("abPr").map(([h,t],i)=>`<div class="abp"><span class="n">${String(i+1).padStart(2,"0")}</span><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join("");
+  $("#abFlow").innerHTML=T("abFlow").map(([h,t])=>`<li><b>${esc(h)}</b><span>${esc(t)}</span></li>`).join("");
+  $("#abFor").innerHTML=T("abFor").map(t=>`<li>${esc(t)}</li>`).join("")}
 /* ---------- controls ---------- */
 let qt;$("#q").addEventListener("input",e=>{$("#sbox").classList.toggle("has",!!e.target.value);clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;S.shown=9;cards();if(S.q&&!filtered().length)shake($("#sbox"))},280)});
 $("#qClr").onclick=e=>{e.preventDefault();$("#q").value="";$("#sbox").classList.remove("has");S.q="";cards();$("#q").focus()};
@@ -1060,7 +1082,7 @@ const setFs=on=>{document.documentElement.classList.toggle("big",on);$("#fsBtn")
 $("#fsBtn").onclick=()=>{setFs(!document.documentElement.classList.contains("big"));toast(document.documentElement.classList.contains("big")?T("t_big"):T("t_norm"))};
 $("#langBtn").onclick=()=>{L=L==="en"?"zh":"en";store.set("cxLang",L);render();if(curId)openD(curId)};
 
-function render(){staticText();faq();window.dmLabel?.();botUI();ticker();stats();tray();if(typeof needPhotos==="function")needPhotos();tiles();nextUp();nearUI();chips();if(!$("#moreF").hidden)timeline();cards();viewUI();if(G.refresh){G.refresh();const g=cityGroups().find(x=>x.city===G.focus);if(g)gnow(g)}}
+function render(){staticText();faq();aboutMore();window.dmLabel?.();botUI();ticker();stats();tray();if(typeof needPhotos==="function")needPhotos();tiles();nextUp();nearUI();chips();if(!$("#moreF").hidden)timeline();cards();viewUI();if(G.refresh){G.refresh();const g=cityGroups().find(x=>x.city===G.focus);if(g)gnow(g)}}
 try{const p=JSON.parse(sessionStorage.getItem("cxS3")||"null");if(p){Object.assign(S,p,{cats:new Set(p.cats||[]),shown:9});$("#q").value=S.q||"";$("#sbox").classList.toggle("has",!!S.q);if(S.aud!=="all"||S.month||S.region!=="all"||S.status!=="active"){advOpen(true)}}}catch(e){}
 document.documentElement.classList.toggle("big",!!store.get("cxFs"));
 saveFav();render();
