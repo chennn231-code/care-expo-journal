@@ -1,0 +1,87 @@
+<body>
+<div class="page">
+<nav id="nav">
+  <div class="l"><a href="#list" data-t="navList"></a><a href="#about" data-t="navCats"></a><a href="#foot" data-t="navAbout"></a></div>
+  <a class="logo" href="#top" data-ta="toTop"><img src="img/mark-cream.png" alt="Care Expo Journal"></a>
+  <div class="r"><button class="fs" id="dmBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span class="dl"></span></button><button class="fs" id="langBtn" type="button"></button><button class="fs" id="fsBtn" type="button" aria-pressed="false"></button><a href="#list" id="jumpSearch" data-t="navSearch"></a><button id="favBtn" type="button"><span data-t="navFav"></span><span class="fav-n" id="favN">0</span></button></div>
+<div class="prog" id="prog"></div></nav>
+<div class="ticker" id="ticker" role="region" aria-label="News"><span class="tlab"><i></i><b data-t="newsLab"></b></span><div class="tview"><div class="ttrack" id="ttrack"></div></div><button class="tbtn" id="tPause" type="button"></button><button class="tbtn tall" id="tAll" type="button" data-t="newsAll"></button></div>
+
+<header class="hero" id="top">
+  <div class="lockup hlogo"><img src="img/mark-cream.png" alt=""><span class="wm">CARE EXPO JOURNAL</span></div>
+  <h1><i>Exhibitions</i> of Care<br>&amp; <i>Technology</i></h1>
+  <p class="zh" data-t="heroSub"></p>
+  __HERO__
+  <button class="next" id="nextBtn" type="button" hidden></button>
+</header>
+
+<main class="paper">
+  <div class="stats reveal" id="stats"></div>
+  <section class="intro reveal" id="about">
+    <div>
+      <h2 class="quote" id="quote"></h2>
+      <p class="lead" data-t="lead1"></p>
+      <p class="lead" data-t="lead2"></p>
+      <div class="sig"><img class="dot" src="img/mark-wine.png" alt=""><div><span class="script">Care Expo Journal</span><small id="sync"></small></div></div>
+    </div>
+    <div class="tiles" id="cats"></div>
+  </section>
+
+  <section class="gsec" id="globe">
+    <div class="sec-h reveal"><h2><span data-t="globeH"></span><span class="script">Around the World</span></h2><p data-t="globeHint"></p></div>
+    <div class="gwrap reveal">
+      <div class="gl" id="gl"><canvas id="gcv" aria-label="" role="img"></canvas><div class="gtip" id="gtip" hidden></div><div class="gload" id="gload"></div><button class="greset" id="gReset" type="button" hidden></button></div>
+      <div class="gside">
+        <div class="gnow" id="gnow"></div>
+        <div class="gnear">
+          <h3 data-t="nearH"></h3>
+          <div id="nearStep"></div>
+          <ol class="nlist" id="nlist"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="list">
+    <div class="sec-h reveal"><h2><span data-t="findH"></span><span class="script">Find an Exhibition</span></h2><p id="todayL"></p></div>
+    <div class="panel reveal">
+      <div class="ptop"><div class="sbox-wrap"><label class="search" id="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac"><span class="kbd" aria-hidden="true">/</span><button class="clr" id="qClr" type="button">×</button></label><div class="ac" id="ac" role="listbox"></div></div><button class="fbtn" id="fBtn" type="button" aria-expanded="false" aria-controls="moreF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span id="fBtnL"></span><span class="fcount" id="fCount" hidden></span><i class="car" aria-hidden="true"></i></button></div>
+      <div class="opts catrow" id="rCat" role="group"></div>
+      <div class="adv" id="moreF"><div class="adv-in"><div class="adv-grid">
+        <div class="row"><span class="lab" data-t="labTime"></span><div class="opts" id="rStatus"></div></div>
+        <div class="row"><span class="lab" data-t="labRegion"></span><div class="opts" id="rRegion"></div></div>
+        <div class="row"><span class="lab" data-t="labAud"></span><div class="opts" id="rAud"></div></div>
+        <div class="row"><span class="lab" data-t="labMonth"></span><div class="tl" id="tl"></div></div>
+      </div></div></div>
+    </div>
+    <div class="summary"><p id="resN" aria-live="polite"></p><div class="rtools"><button class="linkbtn" id="reset" type="button" hidden data-t="reset"></button><div class="vseg" id="vSeg" role="group"></div><label class="sortl"><span data-t="sortLab"></span><select id="sortSel"></select></label></div></div>
+    <div class="grid" id="grid"></div>
+    <div class="tlv" id="tlv" hidden></div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="sec-h reveal"><h2><span data-t="faqH"></span><span class="script">Questions</span></h2><p data-t="faqHint"></p></div>
+    <div id="faqList"></div>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="oval">
+    <svg id="lace" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <blockquote><div class="lockup flogo"><img src="img/mark-cream.png" alt=""><span class="wm">CARE EXPO JOURNAL</span></div><span id="footQ"></span><cite data-t="footCite"></cite></blockquote>
+  </div>
+  <div class="colophon"><span data-t="footSrc"></span><span id="srcN"></span></div>
+</footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div id="dBody"></div></aside>
+<div class="toast" id="toast" role="status"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><figure id="lbFig"><img id="lbImg" alt=""></figure><p class="cap" id="lbCap"></p><button class="lbx" id="lbX" type="button">×</button><button class="lba p" id="lbP" type="button">‹</button><button class="lba n" id="lbN" type="button">›</button></div>
+<button class="totop" id="toTop" type="button">↑</button>
+<button class="needph" id="needPh" type="button" hidden></button>
+<div class="qsheet" id="qsheet"></div>
+<div class="tour" id="tour"><div class="tspot" id="tspot"></div><div class="ttip" id="ttip" role="dialog" aria-live="polite"></div></div>
+<button class="botbtn" id="botBtn" type="button" aria-expanded="false" aria-controls="bot"></button>
+<section class="bot" id="bot" aria-labelledby="botHead"><header><b id="botHead"></b><button type="button" id="botX" aria-label="×">×</button></header><div class="blog" id="botLog" aria-live="polite"></div><form id="botForm"><input id="botIn" autocomplete="off"><button class="btn" id="botSendB" type="submit"></button></form></section>
+<div class="tray" id="tray" role="region" aria-live="polite"></div>

@@ -1,0 +1,1096 @@
+<script type="application/json" id="newsSeed">
+__NEWS__
+</script>
+<script type="application/json" id="seed">
+__SEED__
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nd=s=>String(s??"").replace(/[。．]\s*$/,"").replace(/。/g,"，");
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Taipei"});
+const dayN=s=>Math.round(Date.parse(s+"T00:00:00Z")/864e5);
+const store={get(k){try{return localStorage.getItem(k)}catch(x){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(x){}}};
+
+/* ---------- language ---------- */
+let L=store.get("cxLang")==="en"?"en":"zh";
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const TX={
+zh:{navList:"展覽總覽",navCats:"四大領域",navAbout:"關於本站",navSearch:"搜尋展覽",navFav:"我的收藏",toTop:"回到頂部",lang:"EN",langAria:"Switch to English",fsOn:"字級 A",fsOff:"字級 A+",fsAria:"放大字體",
+ heroSub:"<span>輔具・長照・遠距醫療・智慧醫療</span>　<span>展覽公告</span>",
+ quote:"每一場<em>展覽</em>，<br>都是照護走向<br>下一步的窗口",
+ lead1:"這裡只整理展覽資訊，涵蓋國內與國外，聚焦輔具、長期照護、遠距醫療與智慧醫療四個領域",
+ lead2:"展覽資料每週自動搜尋官方公告並更新，即將開始、進行中、已結束的狀態也會依今天日期自動切換",
+ syncDef:"每週自動同步",syncAt:d=>`最近一次自動更新：${fmtD(d)}`,syncOff:"暫時無法連線，顯示的是最近一次的資料",
+ findH:"找展覽",today:d=>`今天是 ${fmtD(d)}`,search:"輸入展覽名稱、城市或國家",searchAria:"搜尋展覽",clear:"清除搜尋",
+ labTime:"時間",labRegion:"地區",labCat:"領域",labAud:"對象",labMonth:"月份",more:"更多篩選：對象、月份",less:"收起更多篩選",
+ stActive:"即將舉行",stEnded:"已結束",stAll:"全部",fav:"★ 我的收藏",all:"全部",dom:"國內",intl:"國外",pub:"一般民眾可參觀",pro:"限專業人士",
+ reset:"清除篩選",count:n=>`共 <b>${n}</b> 場`,count2:n=>`共 <b>${n}</b> 場展覽`,fBtn:"篩選條件",favOff:"取消只看收藏",phX:"先隱藏這個提醒",scopeFav:"我的收藏",
+ tileGo:"查看 →",tileN:n=>`${n} 場`,tileAria:c=>`查看${c}展覽`,
+ STATUS:{upcoming:"即將開始",ongoing:"進行中",ended:"已結束",tba:"日期待公告"},
+ inDays:n=>n===0?"今天開展":n===1?"明天開展":`${n} 天後開展`,
+ onLeft:n=>n===0?"進行中・今天最後一天":`進行中・還有 ${n+1} 天`,endAgo:n=>n<=1?"已結束・昨天閉幕":`已結束・${n} 天前`,stampSub:d=>`${d}閉幕・資訊仍可查看`,
+ endNote:d=>`這個展覽已經結束，資料保留到 ${d}`,banT:d=>`這個展覽已於 ${d} 結束`,banS:d=>`以下是本屆的展覽資訊，僅供參考；本頁保留到 ${d}，之後會自動移除`,banNext:n=>`查看下一屆：${n}`,endedHint:"已結束的展覽會保留 30 天，方便回顧資訊，之後自動移除",
+ f_date:"日期",f_place:"地點",f_org:"主辦",f_cat:"領域",f_intro:"簡介",unknown:"未公布",
+ starAria:n=>`收藏 ${n}`,more9:n=>`顯示更多（還有 ${n} 場）`,
+ empty:"目前沒有符合條件的展覽，可以試著清除篩選",emptyFav:"還沒有收藏的展覽，點卡片右上角的星星即可收藏",
+ tba:y=>`${y} 年，日期待公告`,
+ next:(d,n)=>d>0?`<b>${d}</b><span>天後開展・${n}　→</span>`:`<b>Now</b><span>正在進行・${n}　→</span>`,
+ bigUp:"天後開展",bigOn:"天後閉幕，現正進行中",bigTba:"日期待主辦單位公告",bigEnd:"天前已閉幕",
+ map:"開啟地圖 ↗",secReg:"參觀與報名",regHow:"怎麼報名",regHours:"開放時間",regTips:"小提醒",goReg:"前往報名 ↗",official:"官方網站 ↗",
+ regEnded:"本屆已閉幕，下一屆的時間公告後，會在每週自動更新時加進來",regNone:"主辦單位尚未公布報名方式，建議先收藏，公布後會自動更新",
+ deadIn:(n,l,d)=>`天後：${l}（${d}）`,
+ secPrep:"行前準備清單",prepSmall:"勾選會記在這台裝置",prepDef:["完成線上登記或購票","規劃交通與住宿","列出想看的攤位與講座"],prepCheck:"確認官網最新入場規定",
+ secRem:"提醒我",remHint:"先選要提醒的時間，再選要加到哪裡",remExpo:"展覽日期",remBefore:n=>({1:"開展前 1 天",3:"開展前 3 天",7:"開展前 1 週",30:"開展前 1 個月"}[n]),remDl:"報名期限提醒",
+ remTitle:(n,d)=>`提醒：${n} ${d} 天後開展`,remDlTitle:(n,l)=>`提醒：${n} ${l}`,appleTitle:n=>`${n} 開展`,
+ gcal:"Google 日曆",gcalS:"Android、iPhone、電腦",ocal:"Outlook 行事曆",ocalS:"公司信箱或 Hotmail",line:"傳到 LINE",lineS:"傳給自己或家人",apple:"Apple 提醒事項",appleS:"iPhone、iPad、Mac",copy:"複製提醒文字",copyS:"貼到備忘錄或訊息",
+ remNote:"Apple 提醒事項會在提醒當天早上 9 點通知；iPhone 也可以在「設定 → 行事曆 → 帳號」加入 Google 帳號，讓 Google 日曆的行程出現在內建行事曆；LINE 可以傳給自己、家人或「Keep 筆記」",
+ apHead:"第一次使用 Apple 提醒事項，請先花 2 分鐘設定一次",
+ apSteps:["在 iPhone 打開「捷徑」App，按右上角「＋」，把捷徑命名為「<b>加入展覽提醒</b>」（名字要一模一樣）","加入動作「分割文字」，文字選「捷徑輸入」，分割方式選「新行」","加入「從清單取得項目」，選「第一個項目」，這是提醒標題","再加入「從清單取得項目」，選「索引處的項目」並填 2，接著加入「從輸入取得日期」，這是提醒時間","再加入「從清單取得項目」，選「索引處的項目」並填 3，這是備註","最後加入「新增提醒事項」，標題選第 3 步的項目，打開「提醒我」並選第 4 步的日期，備忘錄選第 5 步的項目","完成後回到這裡，按下面的「我設定好了」，再按一次「Apple 提醒事項」"],
+ apOk:"我設定好了",apSafari:"如果按了沒有反應，請改用 Safari 打開這個網站；在部分 App 內建的瀏覽器裡，網頁無法開啟「捷徑」",
+ favAdd:"☆ 加入收藏",favOn:"★ 已收藏",srcNote:"報名與入場資訊整理自主辦單位官網與公開新聞稿，出發前請再以官網公告為準",
+ photoH:"展覽照片",photoS:"只有你這個擁有者看得到這一區",photoP:"從官網或媒體專區存下照片後，在這裡上傳，所有訪客都會看到這張專屬照片",photoUp:"上傳照片",photoRm:"改回預設照片",photoIng:"上傳中，請稍候",photoDone:"已更新照片",photoBig:"照片太大，請換一張小一點的",photoType:"只支援 JPG、PNG、WebP 格式",photoFail:"上傳沒有成功，請稍後再試",
+ t_fav:"已加入收藏",t_unfav:"已取消收藏",t_copy:"已複製提醒文字",t_nocopy:"這個瀏覽器不允許複製",t_reset:"已清除篩選",t_big:"已放大字體",t_norm:"已恢復標準字體",t_apple:"正在開啟「捷徑」，加入提醒事項",t_apOk:"設定完成，現在可以一鍵加入提醒事項",t_photo:"已更新展覽照片",t_rm:"已改回預設照片",t_fail:"沒有成功，請稍後再試",
+ sticky:{reg:"報名",rem:"提醒我",fav:"收藏"},
+ footQ:"好的照護，往往只差<em>一次相遇</em><br>我們先替你記下每一次相遇的時間",footCite:"照護科技展覽誌　編輯室",footSrc:"資料來源為各展會官方網站與公開新聞稿，日期以主辦單位公告為準",srcN:n=>`目前收錄 ${n} 場展覽`,
+ remTextHead:"【展覽提醒】",remDate:"日期",remPlace:"地點",remFee:"入場",remReg:"報名",remFrom:"（來自 照護科技展覽誌）",close:"關閉",
+ CATS:{assistive:"輔具",ltc:"長照",tele:"遠距醫療",smart:"智慧醫療"}},
+en:{navList:"Exhibitions",navCats:"Four fields",navAbout:"About",navSearch:"Search",navFav:"Saved",toTop:"Back to top",lang:"中文",langAria:"切換成中文",fsOn:"Text A",fsOff:"Text A+",fsAria:"Larger text",
+ heroSub:"<span>Assistive Tech · Long-term Care</span> <span>· Telehealth · Smart Health</span>",
+ quote:"Every <em>exhibition</em><br>is a window onto<br>the next step in care",
+ lead1:"Exhibitions only, in Taiwan and abroad, across four fields: assistive technology, long-term care, telehealth and smart health",
+ lead2:"Listings are refreshed every week from official announcements, and each show moves from upcoming to open to closed automatically by date",
+ syncDef:"Updated automatically every week",syncAt:d=>`Last automatic update: ${fmtD(d)}`,syncOff:"Can't connect right now, showing the latest saved listings",
+ findH:"Find an exhibition",today:d=>`Today is ${fmtD(d)}`,search:"Search by name, city or country",searchAria:"Search exhibitions",clear:"Clear search",
+ labTime:"When",labRegion:"Where",labCat:"Field",labAud:"Open to",labMonth:"Month",more:"More filters: audience, month",less:"Fewer filters",
+ stActive:"Upcoming",stEnded:"Past",stAll:"All",fav:"★ Saved",all:"All",dom:"Taiwan",intl:"International",pub:"Open to the public",pro:"Trade only",
+ reset:"Clear filters",count:n=>`<b>${n}</b> ${n===1?"exhibition":"exhibitions"}`,count2:n=>`<b>${n}</b> ${n===1?"exhibition":"exhibitions"}`,fBtn:"Filters",favOff:"Show all, not only saved",phX:"Hide this reminder",scopeFav:"Saved",
+ tileGo:"View →",tileN:n=>`${n} shows`,tileAria:c=>`View ${c} exhibitions`,
+ STATUS:{upcoming:"Upcoming",ongoing:"Open now",ended:"Closed",tba:"Dates TBA"},
+ inDays:n=>n===0?"Opens today":n===1?"Opens tomorrow":`Opens in ${n} days`,
+ onLeft:n=>n===0?"Open now · last day":`Open now · ${n+1} days left`,endAgo:n=>n<=1?"Closed yesterday":`Closed · ${n} days ago`,stampSub:d=>`Closed ${d} · details still available`,
+ endNote:d=>`This exhibition has ended, kept here until ${d}`,banT:d=>`This exhibition ended on ${d}`,banS:d=>`The details below are for reference; this page stays until ${d}, then it is removed automatically`,banNext:n=>`See the next edition: ${n}`,endedHint:"Closed exhibitions stay for 30 days for reference, then they are removed automatically",
+ f_date:"Dates",f_place:"Venue",f_org:"Organizer",f_cat:"Field",f_intro:"About",unknown:"Not announced",
+ starAria:n=>`Save ${n}`,more9:n=>`Show more (${n} left)`,
+ empty:"No exhibitions match, try clearing some filters",emptyFav:"Nothing saved yet, tap the star on any card to save it",
+ tba:y=>`${y}, dates to be announced`,
+ next:(d,n)=>d>0?`<b>${d}</b><span>${d===1?"day":"days"} until ${n}　→</span>`:`<b>Now</b><span>${n} is open　→</span>`,
+ bigUp:"days until opening",bigOn:"days until closing, open now",bigTba:"Dates to be announced",bigEnd:"days since closing",
+ map:"Open map ↗",secReg:"Visiting and registration",regHow:"How to register",regHours:"Hours",regTips:"Good to know",goReg:"Register ↗",official:"Official site ↗",
+ regEnded:"This edition has closed, the next one will be added once its dates are announced",regNone:"Registration details aren't out yet, save this show and it will update automatically",
+ deadIn:(n,l,d)=>`days left: ${l} (${d})`,
+ secPrep:"Checklist",prepSmall:"Saved on this device",prepDef:["Register or buy a ticket online","Plan travel and accommodation","List the booths and talks you want to see"],prepCheck:"Check the latest entry rules on the official site",
+ secRem:"Remind me",remHint:"Pick when you want the reminder, then where to add it",remExpo:"Show dates",remBefore:n=>({1:"1 day before",3:"3 days before",7:"1 week before",30:"1 month before"}[n]),remDl:"Registration deadline",
+ remTitle:(n,d)=>`Reminder: ${n} opens in ${d} ${d===1?"day":"days"}`,remDlTitle:(n,l)=>`Reminder: ${n}, ${l}`,appleTitle:n=>`${n} opens`,
+ gcal:"Google Calendar",gcalS:"Android, iPhone, computer",ocal:"Outlook Calendar",ocalS:"Work email or Outlook.com",line:"Send via LINE",lineS:"To yourself or family",apple:"Apple Reminders",appleS:"iPhone, iPad, Mac",copy:"Copy reminder text",copyS:"Paste into notes or a message",
+ remNote:"Apple Reminders alerts you at 9 am on the day. On iPhone you can also add your Google account under Settings, Calendar, Accounts so Google Calendar events show in the built-in Calendar. LINE can send to yourself, family or Keep Memo",
+ apHead:"Using Apple Reminders for the first time? Take 2 minutes to set it up once",
+ apSteps:["On your iPhone open the Shortcuts app, tap + and name the shortcut <b>加入展覽提醒</b> (copy the name exactly)","Add a Split Text action, use Shortcut Input as the text and New Lines as the separator","Add Get Item from List and choose First Item, this is the reminder title","Add another Get Item from List, choose Item At Index and enter 2, then add Get Dates from Input, this is the reminder time","Add another Get Item from List, choose Item At Index and enter 3, this is the note","Finally add Add New Reminder: title from step 3, turn on Remind Me with the date from step 4, notes from step 5","Come back here, tap I've set it up, then tap Apple Reminders again"],
+ apOk:"I've set it up",apSafari:"If nothing happens, open this site in Safari. Some in-app browsers can't open Shortcuts",
+ favAdd:"☆ Save",favOn:"★ Saved",srcNote:"Registration and entry details come from organizers' sites and press releases, please check the official site before you go",
+ photoH:"Exhibition photo",photoS:"Only you, the owner, can see this section",photoP:"Save a photo from the official site or press kit and upload it here, every visitor will see it",photoUp:"Upload photo",photoRm:"Use default photo",photoIng:"Uploading, one moment",photoDone:"Photo updated",photoBig:"That photo is too large, try a smaller one",photoType:"JPG, PNG or WebP only",photoFail:"Upload failed, please try again later",
+ t_fav:"Saved",t_unfav:"Removed from saved",t_copy:"Reminder text copied",t_nocopy:"This browser doesn't allow copying",t_reset:"Filters cleared",t_big:"Larger text on",t_norm:"Standard text size",t_apple:"Opening Shortcuts to add a reminder",t_apOk:"All set, Apple Reminders now works in one tap",t_photo:"Exhibition photo updated",t_rm:"Default photo restored",t_fail:"That didn't work, please try again later",
+ sticky:{reg:"Register",rem:"Remind me",fav:"Save"},
+ footQ:"Good care is often <em>one meeting</em> away<br>We keep track of when those meetings happen",footCite:"Care Expo Journal, Editors",footSrc:"Sources are organizers' websites and press releases, dates follow the organizers' announcements",srcN:n=>`${n} exhibitions listed`,
+ remTextHead:"[Exhibition reminder] ",remDate:"Dates",remPlace:"Venue",remFee:"Entry",remReg:"Register",remFrom:"(from Care Expo Journal)",close:"Close",
+ CATS:{assistive:"Assistive Tech",ltc:"Long-term Care",tele:"Telehealth",smart:"Smart Health"}}};
+const T=k=>TX[L][k];
+const md=s=>L==="en"?`${MON[+s.slice(5,7)-1]} ${+s.slice(8)}`:`${+s.slice(5,7)}月${+s.slice(8)}日`;
+function fmtD(s){return L==="en"?`${md(s)}, ${s.slice(0,4)}`:`${s.slice(0,4)} 年 ${md(s)}`}
+const F=(e,k)=>{const v=L==="en"?e.i18n?.en?.[k]:null;return v||e[k]};
+const RF=(e,k)=>{const v=L==="en"?e.i18n?.en?.reg?.[k]:null;return (Array.isArray(v)?v.length:v)?v:e.reg?.[k]};
+const NM=e=>L==="en"?(e.i18n?.en?.name||e.en||e.name):e.name;
+const SUB=e=>L==="en"?e.name:e.en;
+function when(e){if(e.tba)return T("tba")(e.start.slice(0,4));const sm=e.start.slice(5,7)===e.end.slice(5,7);
+  return L==="en"?`${md(e.start)} – ${sm?+e.end.slice(8):md(e.end)}, ${e.end.slice(0,4)}`:`${e.start.slice(0,4)} 年 ${md(e.start)} – ${sm?+e.end.slice(8)+"日":md(e.end)}`}
+
+/* ---------- data & state ---------- */
+let ALL=JSON.parse($("#seed").textContent),DATA=[];
+const KEEP_DAYS=30;
+const seriesOf=e=>String(e.id||"").replace(/-\d{4}$/,"");
+const dropDay=e=>{const d=new Date(e.end+"T00:00:00");d.setDate(d.getDate()+KEEP_DAYS);return d.toISOString().slice(0,10)};
+function prep(rows){ALL=rows;const st=e=>e.tba?"tba":today<e.start?"upcoming":today>e.end?"ended":"ongoing";
+  const vis=rows.filter(e=>!(st(e)==="ended"&&today>dropDay(e)));
+  return vis.map(e=>{if((e.gallery||[]).length||/^\/_blob\//.test(e.img||""))return e;
+    const past=rows.filter(x=>x!==e&&seriesOf(x)===seriesOf(e)&&x.end<e.start&&(x.gallery||[]).length).sort((a,b)=>b.end.localeCompare(a.end))[0];
+    if(!past)return e;const y=past.start.slice(0,4);
+    return {...e,gallery:past.gallery.map(g=>({...g,imageType:"history",photoYear:g.photoYear||y}))}})}
+DATA=prep(ALL);
+const S={sort:"date",q:"",aud:"all",region:"all",cats:new Set(),status:"active",month:null,favOnly:false,shown:9};
+let favs=new Set();try{favs=new Set(JSON.parse(store.get("cxFav")||"[]"))}catch(e){}
+const saveFav=()=>{store.set("cxFav",JSON.stringify([...favs]));$("#favN").textContent=favs.size};
+const status=e=>e.tba?"tba":today<e.start?"upcoming":today>e.end?"ended":"ongoing";
+const ym=e=>e.start.slice(0,7);
+const hashOf=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
+const pick=e=>e.cats[hashOf(e.id)%e.cats.length];
+const safeUrl=u=>/^https:\/\//.test(u||"")?u:"";
+
+/* ---------- icons & covers ---------- */
+const ICON={
+assistive:`<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="104" r="34"/><circle cx="70" cy="104" r="4" fill="currentColor"/><path d="M70 74v60M40 104h60" stroke-width="1" opacity=".45"/><path d="M46 28l8 52h56"/><path d="M46 28H34"/><path d="M58 60h46v20"/><path d="M110 80l14 42h16"/><path d="M104 80l12 48"/><circle cx="118" cy="134" r="6"/></g>`,
+ltc:`<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 120q16-4 32 0l30 9q11 3 20-3l32-21q8-5 3-12q-5-6-13-1l-24 14"/><path d="M20 98q20-10 40-3l24 8q8 3 5 11q-3 6-13 3l-18-4"/><path d="M84 66q-26-18-16-38q10-16 26-3q16-13 26 3q10 20-16 38l-10 8z" fill="currentColor" fill-opacity=".12"/></g>`,
+tele:`<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="20" width="76" height="114" rx="12"/><rect x="47" y="31" width="58" height="80" rx="4" stroke-width="1.3"/><circle cx="76" cy="58" r="11"/><path d="M58 92q18-22 36 0"/><circle cx="76" cy="123" r="3"/><path d="M122 40q10 10 0 22M132 30q20 20 0 42" stroke-width="1.8" opacity=".75"/></g>`,
+smart:`<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M58 44l4-24h36l4 24M58 116l4 24h36l4-24"/><rect x="48" y="44" width="64" height="72" rx="16"/><path d="M58 82h10l5-10l8 20l6-14l4 4h11" stroke-width="1.8"/><path d="M112 72h6" stroke-width="3"/></g>`};
+const mini=k=>`<svg viewBox="0 0 160 160" aria-hidden="true">${(ICON[k]||"").replace(/stroke-width="2.2"/,'stroke-width="7"')}</svg>`;
+const okImg=u=>typeof u==="string"&&(/^\/_blob\/[A-Za-z0-9_-]+$/.test(u)||/^img\/(ev\/)?[a-z0-9-]+\.(jpg|png|webp)$/.test(u));
+function cover(e,avoid){
+  let k=pick(e);if(avoid&&k===avoid){const alt=e.cats.find(c=>c!==avoid);k=alt||(avoid==="smart"?"tele":"smart")}cover.last=k;const h=hashOf(e.id),pos=["center","30% center","70% center"][h%3];
+  const label=(F(e,"city")||"");
+  return `<img src="img/${k}.jpg" alt="" loading="lazy" style="object-position:${pos}"><svg class="cover" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sh${h}" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#491015" stop-opacity="0"/><stop offset="1" stop-color="#491015" stop-opacity=".85"/></linearGradient></defs><rect width="400" height="300" fill="url(#sh${h})"/>
+   <text x="24" y="256" fill="#f5eee9" font-family="Cormorant Garamond,serif" font-style="italic" font-size="56">${e.start.slice(0,4)}</text>
+   <text x="26" y="281" fill="#f5eee9" opacity=".9" font-family="Noto Sans TC,sans-serif" font-size="15" letter-spacing="1.5">${esc(label)}</text></svg>`;
+}
+const imgAlt=e=>e.imgMeta?.alt||NM(e);
+const galImg=(g,lazy)=>`<img src="${esc(g.src)}" alt="${esc(L==="en"&&g.altEn?g.altEn:g.alt||"")}" ${lazy?'loading="lazy"':''} class="${g.fit==="contain"?"fitc":""}"><span class="ilbl">${esc(imgKind({imgMeta:g}))}</span>`;
+const art=(e,avoid,gi)=>{if(okImg(e.img)&&/^\/_blob\//.test(e.img)){cover.last=null;return `<img src="${esc(e.img)}" alt="${esc(imgAlt(e))}" loading="lazy"><span class="ilbl">${esc(imgKind(e))}</span>`}
+  const gl=e.gallery||[];if(gl.length){cover.last=null;return galImg(gl[Math.min(gi||0,gl.length-1)],true)}return cover(e,avoid)+`<span class="ilbl">${T("illus")}</span>`};
+function galCredit(g){if(!g)return"";const u=safeUrl(g.sourceUrl);return `${T("credit")}：${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(g.credit||u)}</a>`:esc(g.credit||"")}・${esc(imgKind({imgMeta:g}))}`}
+function imgKind(e){const m=e.imgMeta||{};if(m.imageType==="official")return T("kOfficial");if(m.imageType==="history")return m.photoYear?T("kHistY")(m.photoYear):T("kHist");if(m.imageType==="media")return m.photoYear?T("kMediaY")(m.photoYear):T("kMedia");return T("kPhoto")}
+
+/* ---------- lace ---------- */
+(()=>{let s=`<ellipse cx="500" cy="250" rx="462" ry="226" fill="none" stroke="#f5eee9" stroke-width="1.2" opacity=".85"/><ellipse cx="500" cy="250" rx="436" ry="206" fill="none" stroke="#f5eee9" stroke-width=".7" opacity=".55"/><rect x="10" y="10" width="980" height="480" fill="none" stroke="#f5eee9" stroke-width=".8" opacity=".45"/>`;
+  for(let i=0;i<110;i++){const a=i/110*Math.PI*2,x=500+478*Math.cos(a),y=250+240*Math.sin(a);s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a*180/Math.PI+90).toFixed(1)})" fill="none" stroke="#f5eee9" stroke-width=".8" opacity=".65"><path d="M-13 0 Q0 -15 13 0"/><circle cy="-6" r="2"/></g>`}
+  [[36,36,0],[964,36,90],[964,464,180],[36,464,270]].forEach(([x,y,r])=>{s+=`<g transform="translate(${x} ${y}) rotate(${r})" fill="none" stroke="#f5eee9" stroke-width=".9" opacity=".7">${[0,1,2,3].map(i=>`<path d="M0 0 Q${30+i*14} ${-6+i*4} ${58+i*20} ${i*15}"/><circle cx="${58+i*20}" cy="${i*15}" r="3"/>`).join("")}<path d="M0 0 Q20 30 0 66 M0 0 Q30 20 66 0"/></g>`});
+  $("#lace").innerHTML=s})();
+
+/* ---------- static text ---------- */
+let syncDate="",syncOff=false;
+function staticText(){
+  document.documentElement.lang=L==="en"?"en":"zh-Hant";document.documentElement.classList.toggle("en",L==="en");
+  document.querySelectorAll("[data-t]").forEach(n=>{const v=T(n.dataset.t);if(n.dataset.t==="heroSub")n.innerHTML=v;else n.textContent=v});
+  document.querySelectorAll("[data-ta]").forEach(n=>n.setAttribute("aria-label",T(n.dataset.ta)));
+  $("#quote").innerHTML=T("quote");$("#footQ").innerHTML=T("footQ");
+  $("#q").placeholder=T("search");$("#q").setAttribute("aria-label",T("searchAria"));$("#qClr").setAttribute("aria-label",T("clear"));
+  $("#tl").setAttribute("aria-label",T("labMonth"));
+  $("#langBtn").textContent=T("lang");$("#langBtn").setAttribute("aria-label",T("langAria"));
+  const big=document.documentElement.classList.contains("big");$("#fsBtn").textContent=big?T("fsOn"):T("fsOff");$("#fsBtn").setAttribute("aria-label",T("fsAria"));
+  $("#todayL").textContent=T("today")(today);
+  $("#sync").textContent=syncOff?T("syncOff"):syncDate?T("syncAt")(syncDate):T("syncDef");
+  $("#srcN").textContent=T("srcN")(DATA.length);
+  fUI();
+  document.title=L==="en"?"Care Expo Journal":"照護科技展覽誌";
+}
+
+function tiles(){
+  const c={};DATA.forEach(e=>e.cats.forEach(k=>c[k]=(c[k]||0)+1));
+  $("#cats").innerHTML=Object.keys(TX.zh.CATS).map(k=>`<button class="tile" data-k="${k}" type="button" aria-label="${esc(T("tileAria")(T("CATS")[k]))}"><img src="img/${k}.jpg" alt="" loading="lazy"><span class="go">${T("tileGo")}</span><span class="cap"><b>${T("CATS")[k]}</b><span>${T("tileN")(c[k]||0)}</span></span></button>`).join("");
+}
+$("#cats").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;S.cats=new Set([b.dataset.k]);S.status="active";S.favOnly=false;S.shown=9;update();$("#list").scrollIntoView({behavior:reduce?"auto":"smooth"})});
+
+function chips(){
+  $("#rStatus").innerHTML=[["active","stActive"],["ended","stEnded"],["all","stAll"]].map(([k,l])=>`<button class="chip" data-status="${k}" type="button" aria-pressed="${S.status===k&&!S.favOnly}">${T(l)}</button>`).join("").replace(/(data-status="ended"[^>]*>[^<]*<\/button>)/,`$1<span class="itip"><button type="button" class="ib" aria-label="${esc(T("endedHint"))}" aria-describedby="itipT">i</button><span class="tipb" role="tooltip" id="itipT">${esc(T("endedHint"))}</span></span>`);
+  $("#rRegion").innerHTML=[["all","all"],["domestic","dom"],["intl","intl"]].map(([k,l])=>`<button class="chip" data-region="${k}" type="button" aria-pressed="${S.region===k}">${T(l)}<span class="n">${k==="all"?DATA.length:DATA.filter(e=>e.region===k).length}</span></button>`).join("");
+  $("#rAud").innerHTML=[["all","all"],["public","pub"],["pro","pro"]].map(([k,l])=>`<button class="chip" data-aud="${k}" type="button" aria-pressed="${S.aud===k}">${T(l)}</button>`).join("");
+  $("#rCat").innerHTML=`<button class="chip" data-cat="all" type="button" aria-pressed="${!S.cats.size}">${T("all")}</button>`+Object.keys(TX.zh.CATS).map(k=>`<button class="chip" data-cat="${k}" type="button" aria-pressed="${S.cats.has(k)}">${mini(k)}${T("CATS")[k]}</button>`).join("");
+}
+document.querySelector(".panel").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled||b.id==="fBtn"||b.id==="qClr"||b.classList.contains("ib"))return;
+  if(b.dataset.status){S.status=b.dataset.status;S.favOnly=false}
+  else if(b.dataset.fav){S.favOnly=!S.favOnly}
+  else if(b.dataset.region){S.region=b.dataset.region}
+  else if(b.dataset.aud){S.aud=b.dataset.aud}
+  else if(b.dataset.cat){const k=b.dataset.cat;if(k==="all")S.cats.clear();else S.cats.has(k)?S.cats.delete(k):S.cats.add(k)}
+  else if(b.dataset.month){S.month=S.month===b.dataset.month?null:b.dataset.month}
+  else return;S.shown=9;update();
+});
+function advN(){return (S.status!=="active"?1:0)+(S.region!=="all"?1:0)+(S.aud!=="all"?1:0)+(S.month?1:0)}
+function fUI(){const open=$("#moreF").classList.contains("open"),n=advN();$("#fBtnL").textContent=T("fBtn");$("#fBtn").setAttribute("aria-expanded",open);const c=$("#fCount");c.hidden=!n;c.textContent=n}
+function advOpen(on){const m=$("#moreF");m.classList.toggle("open",on);m.inert=!on;fUI();if(on)timeline()}
+$("#fBtn").onclick=()=>advOpen(!$("#moreF").classList.contains("open"));
+$("#moreF").inert=true;
+document.addEventListener("click",e=>{const ib=e.target.closest(".ib");document.querySelectorAll(".itip.show").forEach(t=>{if(!ib||!t.contains(ib))t.classList.remove("show")});if(ib)ib.parentElement.classList.toggle("show")});
+
+function timeline(){
+  const ms=[...new Set(DATA.filter(e=>!e.tba).map(ym))].sort();if(!ms.length){$("#tl").innerHTML="";return}
+  const out=[];let [y,m]=ms[0].split("-").map(Number);const last=ms[ms.length-1];
+  while(`${y}-${String(m).padStart(2,"0")}`<=last){out.push(`${y}-${String(m).padStart(2,"0")}`);if(++m>12){m=1;y++}}
+  $("#tl").innerHTML=out.map(k=>{const n=DATA.filter(e=>!e.tba&&ym(e)===k).length,mm=+k.slice(5);return `<button class="mo" data-month="${k}" type="button" aria-pressed="${S.month===k}" ${n?"":"disabled"}><span class="y">${k.slice(0,4)}</span><span class="m">${L==="en"?MON[mm-1]:mm+"月"}</span><span class="d">${"<i></i>".repeat(Math.min(n,4))}</span></button>`}).join("");
+  const n=$(`.mo[data-month="${S.month||today.slice(0,7)}"]`);if(n&&!$("#moreF").hidden)$("#tl").scrollLeft=Math.max(0,n.offsetLeft-$("#tl").offsetLeft-60);
+}
+
+function filtered(){
+  const q=S.q.trim().toLowerCase();
+  const r=DATA.filter(e=>{
+    const st=status(e);
+    if(S.favOnly){if(!favs.has(e.id))return false}
+    else if(S.status==="active"&&st==="ended")return false;
+    else if(S.status==="ended"&&st!=="ended")return false;
+    if(S.region!=="all"&&e.region!==S.region)return false;
+    if(S.aud!=="all"&&(e.reg?.aud||"")!==S.aud)return false;
+    if(S.cats.size&&!e.cats.some(c=>S.cats.has(c)))return false;
+    if(S.month&&(e.tba||ym(e)!==S.month))return false;
+    if(q){const en=e.i18n?.en||{};if(!(e.name+e.en+e.city+e.country+e.venue+e.org+e.desc+(en.name||"")+(en.city||"")+(en.country||"")+(en.desc||"")+e.cats.map(c=>TX.zh.CATS[c]+TX.en.CATS[c]).join("")).toLowerCase().includes(q))return false}
+    return true});
+  const rank={ongoing:0,upcoming:1,tba:2,ended:3};
+  if(S.sort==="dist"&&typeof myLL==="function"&&myLL())return r.sort((a,b)=>(status(a)==="ended")-(status(b)==="ended")||(distOf(a)??1e9)-(distOf(b)??1e9));
+  return r.sort((a,b)=>rank[status(a)]-rank[status(b)]||(status(a)==="ended"?b.start.localeCompare(a.start):a.start.localeCompare(b.start)));
+}
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});
+function cards(){
+  const r=filtered(),list=r.slice(0,S.shown),sep=L==="en"?" · ":"・";
+  const parts=[];if(S.aud!=="all")parts.push(T(S.aud==="public"?"pub":"pro"));if(S.region!=="all")parts.push(T(S.region==="domestic"?"dom":"intl"));if(S.cats.size)parts.push([...S.cats].map(c=>T("CATS")[c]).join(L==="en"?", ":"、"));if(S.month)parts.push(L==="en"?`${MON[+S.month.slice(5)-1]} ${S.month.slice(0,4)}`:`${S.month.slice(0,4)}年${+S.month.slice(5)}月`);if(S.q)parts.push(`“${S.q}”`);
+  const scope=S.favOnly?T("scopeFav"):S.status==="ended"?T("stEnded"):S.status==="all"?T("stAll"):T("stActive");
+  const filt=[...(S.favOnly?[T("scopeFav")]:S.status!=="active"?[scope]:[]),...parts];
+  $("#resN").innerHTML=`<span class="tot">${T("count2")(r.length)}</span>${filt.length?`<span class="scope">${esc(filt.join(sep))}</span>`:""}${S.favOnly?`<button type="button" class="favx" id="favX" aria-label="${esc(T("favOff"))}">★ ${esc(T("scopeFav"))} ×</button>`:""}`;
+  {const fx=$("#favX");if(fx)fx.onclick=()=>{S.favOnly=false;S.shown=9;update()}}fUI();
+  $("#reset").hidden=!(S.aud!=="all"||S.region!=="all"||S.cats.size||S.month||S.q||S.favOnly||S.status!=="active");
+  let prevK=null;$("#grid").innerHTML=list.length?list.map((e,i)=>{const st=status(e);const d=dayN(e.start)-dayN(today);
+    const left=dayN(e.end)-dayN(today);
+    const lab=st==="upcoming"?(d<=60?T("inDays")(d):T("STATUS").upcoming):st==="ongoing"?T("onLeft")(left):st==="ended"?T("endAgo")(-left):T("STATUS")[st];
+    const soon=st==="upcoming"&&d<=14;const name=NM(e),aud=e.reg?.aud;
+    return `<article class="card ${st==="ended"?"ended-c":""}" data-id="${esc(e.id)}" tabindex="0" ${fine?'draggable="true"':""} style="transition-delay:${Math.min(i,8)*50}ms">
+      <div class="art">${(()=>{const a=art(e,prevK);prevK=cover.last;return a})()}<span class="badge ${st}${soon?" soon":""}">${st==="ongoing"?'<i class="live"></i>':""}${esc(lab)}</span>${st==="ended"?`<span class="stamp"><b>${T("STATUS").ended}</b><small>${esc(T("stampSub")(md(e.end)))}</small></span>`:""}${(()=>{const x=st==="ended"?null:entry(e);return x?`<span class="entry ${x[0]}">${esc(x[1])}</span>`:""})()}<button class="star" type="button" data-star="${esc(e.id)}" aria-pressed="${favs.has(e.id)}" aria-label="${esc(T("starAria")(name))}"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button></div>
+      ${roleHtml(e)}<h3>${esc(name)}</h3><div class="en">${esc(SUB(e))}</div>${F(e,"desc")?`<p class="tk" title="${esc(F(e,"desc"))}">${esc(F(e,"desc"))}</p>`:""}${st==="ended"?`<p class="endnote">${esc(T("endNote")(md(dropDay(e))))}</p>`:""}
+      <div class="facts"><span><i>${T("f_date")}</i>${esc(when(e))}</span><span><i>${T("f_place")}</i>${esc(F(e,"city"))}${L==="en"?", ":"，"}${esc(F(e,"country"))}</span>${myLL()&&distOf(e)!=null?`<span><i>${T("f_dist")}</i>${esc(fmtKm(distOf(e)))}</span>`:""}</div>
+      <div class="tags">${e.cats.map(c=>`<span class="tag">${T("CATS")[c]||""}</span>`).join("")}<span class="tag">${T(e.region==="domestic"?"dom":"intl")}</span>${st!=="ended"?`<button type="button" class="cmpb" data-cmp="${esc(e.id)}" aria-pressed="${CMP.includes(e.id)}">${CMP.includes(e.id)?"✓ "+T("cmpOn"):"＋ "+T("cmpAdd")}</button>`:""}</div></article>`}).join("")
+    +(r.length>S.shown?`<div class="more"><button class="btn ghost" id="moreB" type="button">${T("more9")(r.length-S.shown)}</button></div>`:"")
+    :`<div class="empty"><span class="serif">No exhibitions found</span>${S.favOnly?T("emptyFav"):T("empty")}</div>`;
+  $("#grid").querySelectorAll(".card").forEach(c=>reduce?c.classList.add("in"):io.observe(c));
+  if(typeof VIEW!=="undefined"&&VIEW==="time")timelineView();
+}
+$("#grid").addEventListener("click",e=>{
+  const s=e.target.closest("[data-star]");if(s){const id=s.dataset.star;favs.has(id)?favs.delete(id):favs.add(id);saveFav();s.setAttribute("aria-pressed",favs.has(id));if(favs.has(id))burst(s);toast(favs.has(id)?T("t_fav"):T("t_unfav"));chips();if(S.favOnly)cards();return}
+  const cb=e.target.closest("[data-cmp]");if(cb){if(toggleCmp(cb.dataset.cmp))cards();return}
+  if(e.target.closest("#moreB")){S.shown+=9;cards();return}
+  const c=e.target.closest(".card");if(c)openD(c.dataset.id);
+});
+$("#grid").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("card"))openD(e.target.dataset.id)});
+
+function nextUp(){
+  const n=DATA.filter(e=>!e.tba&&e.end>=today).sort((a,b)=>a.start.localeCompare(b.start))[0];const b=$("#nextBtn");
+  if(!n){b.hidden=true;return}const d=dayN(n.start)-dayN(today);
+  b.innerHTML=T("next")(d,esc(NM(n)));b.dataset.id=n.id;b.hidden=false;
+}
+$("#nextBtn").onclick=e=>openD(e.currentTarget.dataset.id);
+
+function update(){
+  const run=()=>{chips();timeline();cards()};
+  if(document.startViewTransition&&!reduce)document.startViewTransition(run);else run();
+  try{sessionStorage.setItem("cxS3",JSON.stringify({...S,cats:[...S.cats]}))}catch(e){}
+}
+
+/* ---------- reminders ---------- */
+const ymd=s=>s.replace(/-/g,"");
+const addDays=(s,n)=>{const d=new Date(s+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+function remItems(e){
+  const name=NM(e),out=[{k:"expo",l:T("remExpo"),title:name,start:e.start,end:addDays(e.end,1)}];
+  if(!e.tba)[1,3,7,30].forEach(n=>{const d=addDays(e.start,-n);if(d>today)out.push({k:"b"+n,l:T("remBefore")(n),title:T("remTitle")(name,n),start:d,end:addDays(d,1)})});
+  const dl=e.reg?.deadline;if(dl&&dl>=today){const s=addDays(dl,-2)>today?addDays(dl,-2):dl;out.push({k:"dl",l:T("remDl"),title:T("remDlTitle")(name,RF(e,"deadlineLabel")||T("remDl")),start:s,end:addDays(s,1)})}
+  return out;
+}
+function remText(e){const reg=safeUrl(e.reg?.url)||safeUrl(e.url),c=L==="en"?": ":"：",fee=RF(e,"fee");
+  return `${T("remTextHead")}${NM(e)}\n${T("remDate")}${c}${when(e)}\n${T("remPlace")}${c}${F(e,"venue")}, ${F(e,"city")}, ${F(e,"country")}${fee?`\n${T("remFee")}${c}${nd(fee)}`:""}${reg?`\n${T("remReg")}${c}${reg}`:""}\n${T("remFrom")}`}
+function remLinks(e,it){
+  const det=remText(e),loc=`${F(e,"venue")}, ${F(e,"city")}, ${F(e,"country")}`;
+  return {g:`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(it.title)}&dates=${ymd(it.start)}/${ymd(it.end)}&details=${encodeURIComponent(det)}&location=${encodeURIComponent(loc)}`,
+    o:`https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&allday=true&subject=${encodeURIComponent(it.title)}&startdt=${it.start}&enddt=${it.end}&location=${encodeURIComponent(loc)}&body=${encodeURIComponent(det)}`,
+    l:`https://line.me/R/share?text=${encodeURIComponent(it.k==="expo"?det:it.title+"\n"+det)}`};
+}
+const scReady=()=>!!store.get("cxSc");
+function apple(e,it){const reg=safeUrl(e.reg?.url)||safeUrl(e.url);
+  const note=`${when(e)}, ${F(e,"venue")}, ${F(e,"city")}${reg?" "+reg:""}`.replace(/\n/g," ");
+  const title=it.k==="expo"?T("appleTitle")(NM(e)):it.title;
+  return `shortcuts://run-shortcut?name=${encodeURIComponent("加入展覽提醒")}&input=text&text=${encodeURIComponent(title+"\n"+it.start+" 09:00\n"+note)}`}
+let chk={};try{chk=JSON.parse(store.get("cxChk")||"{}")}catch(x){}
+
+/* ---------- owner photo tools ---------- */
+let DB=null,ASSETS=null;
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=1600,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("x")),"image/jpeg",.86)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("x"))};im.src=u})}
+const CAND={"healthcare-plus-2026": [["2026 宣傳主視覺", "https://www.tainex.com.tw/event/696"], ["原圖網址", "https://www.tainex.com.tw/2021/api/event/696.jpg"]], "ces-dhs-2027": [["CES 2026 媒體報導", "https://tech.yahoo.com/wearables/articles/6-coolest-health-wellness-gadgets-210928191.html"]], "whx-2027": [["2026 參展紀錄", "https://www.alfredbecht.de/en/news/details/becht-impresses-as-a-reliable-strategic-partner-at-whx-dubai-2026.html"], ["2026 媒體報導", "https://azertag.az/en/xeber/world_health_expo_2026_begins_in_dubai-4010503"]], "whx-tech-2027": [["官方專題文章", "https://www.worldhealthexpo.com/insights/medical-technology/ai-in-healthcare-should-move-from-prediction-to-empathy"]], "rehab-karlsruhe-2027": [["官方參展頁（前輪列出兩張）", "https://www.rehab-karlsruhe.com/en/exhibit/"]], "himss-eu-2027": [["官方活動頁", "https://www.himss.org/events-overview/european-health-conference-and-exhibition/"]], "rehacare-2027": [["官方文章", "https://www.rehacare.de/de/media-news/emag/business/institutionen-inklusion-plattform-rehacare"], ["參展商紀錄", "https://www.ptpro.de/pt-pro-rehacare-2026-genny-zero"], ["參展商頁面", "https://www.2kerr.com/en/rehacare"]], "medica-2027": [["官方媒體圖庫", "https://medianet.messe-duesseldorf.de/press/medica?lang=1&oid=30775&ticket=g_u_e_s_t"], ["官方參觀頁", "https://www.medica-tradefair.com/en/Visit/Preparation/Opening_hours"]], "atlife-2027": [["參展商紀錄", "https://www.ghg-medical.com.tw/?id=75&route=article%2Farticle"], ["媒體報導", "https://tbnews.com.tw/technology/20260519-40497.html"]]};
+function ownerTools(e){
+  const box=$("#ownerBox");if(!box||!ASSETS||!DB)return;const m=e.imgMeta||{},cd=CAND[e.id]||[];
+  box.innerHTML=`<div class="sec own"><h3>${T("photoH")} <small>${T("photoS")}</small></h3><p class="lead" style="font-size:15.5px;margin:0 0 12px">${T("photoP")}</p>
+   ${cd.length?`<details class="cand"><summary>${T("candH")}（${cd.length}）</summary><p class="note">${T("candNote")}</p><ul>${cd.map(c=>safeUrl(c[1])?`<li><a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0])} ↗</a></li>`:"").join("")}</ul></details>`:""}
+   <div class="oform">
+    <label>${T("f_type")}<select id="oType"><option value="official">${T("tOfficial")}</option><option value="history">${T("tHist")}</option><option value="media">${T("tMedia")}</option></select></label>
+    <label>${T("f_year")}<input id="oYear" inputmode="numeric" maxlength="4" placeholder="2026" value="${esc(m.photoYear||"")}"></label>
+    <label class="w">${T("f_credit")}<input id="oCredit" value="${esc(m.credit||"")}"></label>
+    <label class="w">${T("f_src")}<input id="oSrc" type="url" placeholder="https://" value="${esc(m.sourceUrl||"")}"></label>
+    <label class="w">${T("f_alt")}<input id="oAlt" value="${esc(m.alt||"")}"></label>
+    <label class="ck w"><input type="checkbox" id="oLic"><span>${T("f_lic")}</span></label>
+   </div>
+   <div class="acts" style="margin-top:12px"><label class="btn" style="cursor:pointer">${T("photoUp")}<input type="file" accept="image/jpeg,image/png,image/webp" id="upImg" hidden></label>${/^\/_blob\//.test(e.img||"")?`<button class="btn ghost" type="button" id="rmImg">${T("photoRm")}</button>`:""}</div><p class="note" id="upMsg"></p></div>`;
+  if(m.imageType)$("#oType").value=m.imageType;
+  const meta=()=>({imageType:$("#oType").value,photoYear:/^\d{4}$/.test($("#oYear").value.trim())?$("#oYear").value.trim():"",credit:$("#oCredit").value.trim().slice(0,120),sourceUrl:safeUrl($("#oSrc").value.trim()),alt:$("#oAlt").value.trim().slice(0,200),licenseStatus:"confirmed",verifiedAt:today});
+  $("#upImg").onclick=ev=>{if(!$("#oLic").checked){ev.preventDefault();toast(T("licNeed"));shake($("#oLic").closest("label"));$("#oLic").focus()}};
+  $("#upImg").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const msg=$("#upMsg");msg.textContent=T("photoIng");
+    try{const blob=await shrink(f);const r=await ASSETS.upload(blob,{type:"image/jpeg"});const img="/_blob/"+r.id,imgMeta=meta();await DB.doc("expos/"+e.id).update({img,imgMeta});e.img=img;e.imgMeta=imgMeta;toast(T("t_photo"));cards();openD(e.id)}
+    catch(err){msg.textContent=err&&err.code==="too_large"?T("photoBig"):err&&err.code==="unsupported_type"?T("photoType"):T("photoFail")}};
+  const rm=$("#rmImg");if(rm)rm.onclick=async()=>{try{await DB.doc("expos/"+e.id).update({img:"",imgMeta:null});e.img="";e.imgMeta=null;toast(T("t_rm"));cards();openD(e.id)}catch(err){toast(T("t_fail"))}};
+}
+
+/* ---------- drawer ---------- */
+let lastFocus=null,curId=null;
+function needPhotos(){
+  const b=$("#needPh");if(!ASSETS){b.hidden=true;return}
+  const l=DATA.filter(e=>status(e)!=="ended"&&!(e.gallery||[]).length&&!/^\/_blob\//.test(e.img||""));
+  if(!l.length){b.hidden=true;return}
+  if(sessionStorage.getItem("cxPhX")){b.hidden=true;return}
+  if(b.parentElement!==$(".summary"))$("#resN").after(b);
+  b.hidden=false;b.innerHTML=`<span class="t">${esc(L==="en"?`${l.length} upcoming shows need photos`:`${l.length} 場即將舉行的展覽待補照片`)}</span><span class="x" role="button" tabindex="0" aria-label="${esc(T("phX"))}">×</span>`;
+  b.onclick=ev=>{if(ev.target.closest(".x")){ev.stopPropagation();sessionStorage.setItem("cxPhX","1");b.hidden=true;return}openD(l[0].id)};
+}
+let GI=0;
+function openD(id,gi){
+  const e=DATA.find(x=>x.id===id);if(!e)return;GI=gi||0;$("#drawer").classList.remove("wide");if(!$("#drawer").classList.contains("open"))lastFocus=document.activeElement;curId=id;
+  const st=status(e),R=e.reg||null,c=L==="en"?", ":"，";
+  const d=dayN(e.start)-dayN(today),left=dayN(e.end)-dayN(today);
+  const big=st==="upcoming"?`<b>${d}</b><span>${T("bigUp")}</span>`:st==="ongoing"?`<b>${left+1}</b><span>${T("bigOn")}</span>`:st==="tba"?`<b class="serif"><i>Soon</i></b><span>${T("bigTba")}</span>`:`<b>${-left}</b><span>${T("bigEnd")}</span>`;
+  const url=safeUrl(e.url),regUrl=safeUrl(R?.url)||url;
+  const map=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+" "+e.city)}`;
+  const dl=R?.deadline&&R.deadline>=today?`<div class="dead"><b>${dayN(R.deadline)-dayN(today)}</b><span>${esc(T("deadIn")(0,nd(RF(e,"deadlineLabel")||T("remDl")),md(R.deadline)))}</span></div>`:"";
+  const prep=[...(RF(e,"bring")||[]).map(nd),...(st==="ended"?[]:[...T("prepDef"),...(regUrl?[]:[T("prepCheck")])])].filter((v,i,a)=>v&&a.indexOf(v)===i);
+  const done=chk[e.id+"|"+L]||{};const items=st==="ended"?[]:remItems(e);
+  const fee=RF(e,"fee"),age=RF(e,"age"),how=RF(e,"how"),hrs=RF(e,"hours"),tips=RF(e,"tips");
+  const regHtml=st==="ended"?`<p class="lead">${T("regEnded")}</p>`:R?`
+    <div>${R.aud?`<span class="pill ${R.aud==="pro"?"pro":""}">${T(R.aud==="public"?"pub":"pro")}</span>`:""}${age?`<span class="pill">${esc(nd(age))}</span>`:""}${fee?`<span class="pill">${esc(nd(fee))}</span>`:""}</div>${dl}
+    <dl class="dl" style="margin-top:12px">${how?`<dt>${T("regHow")}</dt><dd>${esc(nd(how))}</dd>`:""}${hrs?`<dt>${T("regHours")}</dt><dd>${esc(nd(hrs))}</dd>`:""}${tips?`<dt>${T("regTips")}</dt><dd>${esc(nd(tips))}</dd>`:""}</dl>
+    ${regUrl?`<div class="acts"><a class="btn" href="${esc(regUrl)}" target="_blank" rel="noopener">${T("goReg")}</a></div>`:""}`
+    :`<p class="lead">${T("regNone")}</p>${regUrl?`<div class="acts"><a class="btn ghost" href="${esc(regUrl)}" target="_blank" rel="noopener">${T("official")}</a></div>`:""}`;
+  $("#dBody").innerHTML=`<div class="head" id="dHead">${art(e,null,GI)}<div class="dnav"><button type="button" id="dPrev" aria-label="${T("dPrevL")}" title="${T("kbdHint")}">‹</button><button type="button" id="dNext" aria-label="${T("dNextL")}" title="${T("kbdHint")}">›</button></div><button class="x" id="dClose" type="button" aria-label="${T("close")}">×</button></div>
+   <div class="body">${!/^\/_blob\//.test(e.img||"")&&(e.gallery||[]).length?`${e.gallery.length>1?`<div class="thumbs">${e.gallery.map((g,i)=>`<button type="button" data-gi="${i}" aria-pressed="${i===GI}" aria-label="${i+1}"><img src="${esc(g.src)}" alt=""></button>`).join("")}</div>`:""}<p class="credit" id="gCredit">${galCredit(e.gallery[GI])}</p>`:""}${okImg(e.img)&&/^\/_blob\//.test(e.img)&&(e.imgMeta?.credit||e.imgMeta?.sourceUrl)?`<p class="credit">${T("credit")}：${safeUrl(e.imgMeta.sourceUrl)?`<a href="${esc(e.imgMeta.sourceUrl)}" target="_blank" rel="noopener">${esc(e.imgMeta.credit||e.imgMeta.sourceUrl)}</a>`:esc(e.imgMeta.credit)}・${esc(imgKind(e))}</p>`:""}<span class="badge ${st}">${T("STATUS")[st]}</span>${st==="ended"?(()=>{const nx=DATA.filter(x=>x!==e&&seriesOf(x)===seriesOf(e)&&x.start>e.end).sort((a,b)=>a.start.localeCompare(b.start))[0];return `<div class="endban" role="note"><b>${esc(T("banT")(fmtD(e.end)))}</b><span>${esc(T("banS")(md(dropDay(e))))}</span>${nx?`<button type="button" class="linkbtn" data-goto="${esc(nx.id)}">${esc(T("banNext")(NM(nx)))} →</button>`:""}</div>`})():""}
+   <h2 id="dTitle">${esc(NM(e))}</h2><div class="en">${esc(SUB(e))}</div>
+   <div class="count">${big}</div>
+   <dl class="dl"><dt>${T("f_date")}</dt><dd>${esc(when(e))}</dd><dt>${T("f_place")}</dt><dd>${esc(F(e,"venue"))}<br>${esc(F(e,"city"))}${c}${esc(F(e,"country"))}　<a href="${esc(map)}" target="_blank" rel="noopener" style="color:var(--wine)">${T("map")}</a></dd><dt>${T("f_org")}</dt><dd>${esc(nd(F(e,"org"))||T("unknown"))}</dd><dt>${T("f_cat")}</dt><dd>${e.cats.map(k=>T("CATS")[k]).join(L==="en"?", ":"、")}</dd><dt>${T("f_intro")}</dt><dd>${esc(nd(F(e,"desc")))}</dd></dl>
+   <div class="sec" id="secReg"><h3>${T("secReg")}</h3>${regHtml}</div>
+   <div class="sec"><h3>${T("secBooth")} <small>${T("boothSmall")}</small></h3>${(e.booths||[]).length?`<ul class="booths">${e.booths.map(b=>`<li><div><b>${esc(L==="en"&&b.en?b.en:b.name)}</b>${b.note?`<span>${esc(nd(L==="en"&&b.noteEn?b.noteEn:b.note))}</span>`:""}</div><div class="bno">${b.booth?`<i>${T("boothNo")}</i>${esc(b.booth)}`:""}${safeUrl(b.src)?`<a href="${esc(b.src)}" target="_blank" rel="noopener">${T("boothSrc")} ↗</a>`:""}</div></li>`).join("")}</ul>`:`<p class="lead" style="font-size:15.5px">${T("boothNone")}</p>`}${safeUrl(e.exhibitorsUrl)?`<div class="acts"><a class="btn ghost" href="${esc(e.exhibitorsUrl)}" target="_blank" rel="noopener">${T("boothAll")}</a></div>`:""}</div>
+   ${st!=="ended"?`<div class="sec"><h3>${T("secPrep")} <small>${T("prepSmall")}</small></h3><ul class="check">${prep.map((p,i)=>`<li><label><input type="checkbox" data-chk="${i}" ${done[i]?"checked":""}><span>${esc(p)}</span></label></li>`).join("")}</ul></div>
+   <div class="sec" id="secRem"><h3>${T("secRem")}</h3><p class="lead" style="margin:0 0 12px;font-size:15.5px">${T("remHint")}</p>
+     <div class="seg" id="remSeg">${items.map((it,i)=>`<button class="chip" type="button" data-rem="${i}" aria-pressed="${i===0}">${esc(it.l)}</button>`).join("")}</div>
+     <div class="rem" id="remBox"></div><p class="note">${T("remNote")}</p></div>`:""}
+   <div class="acts">${url?`<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">${T("official")}</a>`:""}</div>
+   <div id="ownerBox"></div><p class="note">${T("srcNote")}</p></div>
+   <div class="dbar">${st!=="ended"&&regUrl?`<a class="btn" href="${esc(regUrl)}" target="_blank" rel="noopener">${T("sticky").reg} ↗</a>`:""}${st!=="ended"?`<button class="btn ghost" type="button" id="toRem">${T("sticky").rem}</button>`:""}<button class="btn ghost" type="button" id="favD">${favs.has(e.id)?T("favOn"):T("favAdd")}</button>${st!=="ended"?`<button class="btn ghost" type="button" id="cmpD">${CMP.includes(e.id)?"✓ "+T("cmpOn"):"＋ "+T("cmpAdd")}</button>`:""}</div>`;
+  const drawRem=i=>{const it=items[i],K=remLinks(e,it);$("#remBox").innerHTML=`
+     <a href="${esc(K.g)}" target="_blank" rel="noopener"><img class="ric" src="img/ic-gcal.png?v=2" alt=""><span>${T("gcal")}<small>${T("gcalS")}</small></span></a>
+     <a href="${esc(K.o)}" target="_blank" rel="noopener"><img class="ric" src="img/ic-outlook.png?v=2" alt=""><span>${T("ocal")}<small>${T("ocalS")}</small></span></a>
+     <a href="${esc(K.l)}" target="_blank" rel="noopener"><img class="ric" src="img/ic-line.png?v=2" alt=""><span>${T("line")}<small>${T("lineS")}</small></span></a>
+     <a href="${esc(apple(e,it))}" id="appleB"><img class="ric" src="img/ic-reminders.png?v=3" alt=""><span>${T("apple")}<small>${T("appleS")}</small></span></a>
+     <button type="button" id="copyB"><img class="ric" src="img/ic-copy.png?v=2" alt=""><span>${T("copy")}<small>${T("copyS")}</small></span></button>
+     <div id="appleHelp" class="aphelp" ${scReady()?"hidden":""}><b>${T("apHead")}</b><ol>${T("apSteps").map(s=>`<li>${s}</li>`).join("")}</ol>
+       <div class="acts" style="margin-top:10px"><button class="btn" type="button" id="scOk">${T("apOk")}</button></div><p class="note" style="margin-top:12px">${T("apSafari")}</p></div>`;
+    $("#appleB").onclick=ev=>{if(!scReady()){ev.preventDefault();$("#appleHelp").hidden=false;$("#appleHelp").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}else toast(T("t_apple"))};
+    $("#scOk").onclick=()=>{store.set("cxSc","1");$("#appleHelp").hidden=true;toast(T("t_apOk"))};
+    $("#copyB").onclick=()=>{const t=(it.k==="expo"?"":it.title+"\n")+remText(e);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(T("t_copy"))).catch(()=>toast(T("t_nocopy")))}};
+  if(st!=="ended"){$("#appleHelp")?.remove();drawRem(0);if(scReady())$("#appleHelp").hidden=true;else $("#appleHelp").hidden=true;
+    $("#remSeg").onclick=ev=>{const b=ev.target.closest("[data-rem]");if(!b)return;$("#remSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawRem(+b.dataset.rem);$("#appleHelp").hidden=true};
+    $("#dBody").querySelectorAll("[data-chk]").forEach(x=>x.onchange=()=>{const k=e.id+"|"+L,m=chk[k]||(chk[k]={});m[x.dataset.chk]=x.checked;store.set("cxChk",JSON.stringify(chk))});
+    $("#toRem").onclick=()=>$("#secRem").scrollIntoView({behavior:reduce?"auto":"smooth"})}
+  ownerTools(e);
+  $("#dBody").querySelectorAll("[data-gi]").forEach(b=>b.onclick=()=>{GI=+b.dataset.gi;const h=$("#dHead");h.querySelectorAll("img,.ilbl,svg.cover").forEach(n=>n.remove());h.insertAdjacentHTML("afterbegin",galImg(e.gallery[GI]));$("#gCredit").innerHTML=galCredit(e.gallery[GI]);$("#dBody").querySelectorAll("[data-gi]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  $("#dPrev").onclick=()=>stepD(-1);$("#dNext").onclick=()=>stepD(1);
+  const cd=$("#cmpD");if(cd)cd.onclick=()=>{if(toggleCmp(e.id)){cd.textContent=CMP.includes(e.id)?"✓ "+T("cmpOn"):"＋ "+T("cmpAdd");cards()}};
+  $("#dClose").onclick=closeD;
+  $("#favD").onclick=ev=>{favs.has(e.id)?favs.delete(e.id):favs.add(e.id);saveFav();const fb=ev.currentTarget;fb.textContent=favs.has(e.id)?T("favOn"):T("favAdd");if(favs.has(e.id))burst(fb);toast(favs.has(e.id)?T("t_fav"):T("t_unfav"));chips();cards()};
+  if(!$("#drawer").classList.contains("open")){$("#drawer").scrollTop=0;$("#drawer").classList.add("open");$("#scrim").classList.add("open");document.body.style.overflow="hidden";$("#dClose").focus()}
+  try{history.replaceState(null,"","#e-"+e.id)}catch(x){}
+}
+function closeD(){if(!$("#drawer").classList.contains("open"))return;$("#drawer").classList.remove("wide");curId=null;try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}$("#drawer").classList.remove("open");$("#scrim").classList.remove("open");document.body.style.overflow="";lastFocus?.focus?.()}
+$("#scrim").onclick=closeD;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1900)}
+
+/* ---------- globe + near me ---------- */
+Object.assign(TX.zh,{globeH:"展覽地球儀",globeHint:"地球會一直轉，轉到有展覽的城市就會亮起來，也可以拖曳旋轉或點光點查看",nowK:"現在轉到",nowMore:n=>`這座城市共有 ${n} 場`,view:"查看展覽",nearH:"離你最近的展覽",nearNone:"目前沒有即將舉行的展覽",km:n=>`約 ${n.toLocaleString()} 公里`,near0:"就在你附近",sortLab:"排序",sortDate:"依日期",sortDist:"依距離，由近到遠",sortNeed:"請先在地球儀旁設定你的位置",f_dist:"距離",gLoad:"地球載入中",gFail:"地球暫時無法顯示，展覽列表不受影響",gAria:"可拖曳旋轉的展覽地球儀",you:"你",
+ askQ:"要使用你的目前位置，找出離你最近的展覽嗎？",askP:"位置只在你的裝置上用來計算距離，不會上傳或儲存到其他地方",askYes:"好，使用我的位置",askNo:"不用，我自己選",gpsIng:"正在取得位置",gpsOk:"已使用你的目前位置",gpsNo:"沒有取得定位，可以改用下面的方式自己選擇",
+ pickCountry:"第一步　選擇國家或地區",pickCountryPh:"請選擇國家",common:"常用",others:"其他國家",pickCity:"第二步　選擇城市",pickMap:"或直接點地球上這個國家的任何位置",pickHint:"也可以直接點地球上的國家",useGps:"改用我的目前位置",
+ youAre:"你的位置",change:"重新選擇",mapPin:"地圖選點",whole:"回到整個地球",setOk:l=>`已設定位置：${l}`});
+Object.assign(TX.en,{globeH:"Exhibition globe",globeHint:"The globe keeps turning and each exhibition city lights up as it comes round, drag to spin it or tap a dot",nowK:"Now passing",nowMore:n=>`${n} ${n===1?"exhibition":"exhibitions"} in this city`,view:"View",nearH:"Exhibitions near you",nearNone:"No upcoming exhibitions right now",km:n=>`about ${n.toLocaleString()} km`,near0:"Near you",sortLab:"Sort",sortDate:"By date",sortDist:"By distance, nearest first",sortNeed:"Set your location next to the globe first",f_dist:"Distance",gLoad:"Loading the globe",gFail:"The globe can't load right now, the list below still works",gAria:"Exhibition globe you can drag to spin",you:"You",
+ askQ:"Use your current location to find the exhibitions nearest you?",askP:"Your location is only used on this device to work out distances, it's never uploaded or stored elsewhere",askYes:"Yes, use my location",askNo:"No, I'll choose",gpsIng:"Finding your location",gpsOk:"Using your current location",gpsNo:"Couldn't get your location, you can choose it yourself below",
+ pickCountry:"Step 1  Choose a country or region",pickCountryPh:"Choose a country",common:"Common",others:"Other countries",pickCity:"Step 2  Choose a city",pickMap:"Or tap anywhere in this country on the globe",pickHint:"You can also tap a country on the globe",useGps:"Use my current location instead",
+ youAre:"Your location",change:"Change",mapPin:"map pin",whole:"Show whole globe",setOk:l=>`Location set: ${l}`});
+const GEO={"台北":[121.56,25.03],"拉斯維加斯":[-115.14,36.17],"杜拜":[55.27,25.2],"上海":[121.47,31.23],"芝加哥":[-87.63,41.88],"卡爾斯魯厄":[8.4,49.01],"巴塞隆納":[2.17,41.39],"杜塞道夫":[6.78,51.23],"東京":[139.69,35.68],"奧蘭多":[-81.38,28.54],"大阪":[135.5,34.69],"新加坡":[103.82,1.35],"香港":[114.17,22.32],"首爾":[126.98,37.57],"北京":[116.4,39.9],"廣州":[113.26,23.13],"深圳":[114.06,22.54],"曼谷":[100.5,13.76],"倫敦":[-0.13,51.51],"巴黎":[2.35,48.86],"慕尼黑":[11.58,48.14],"紐約":[-74.0,40.71],"台中":[120.68,24.15],"高雄":[120.3,22.63],"台南":[120.21,22.99],"柏林":[13.4,52.52],"法蘭克福":[8.68,50.11],"米蘭":[9.19,45.46],"馬德里":[-3.7,40.42]};
+/* country key = map name; zh name; cities [zh,en,lng,lat] */
+const CC={"Taiwan":["台灣",[["台北","Taipei",121.56,25.03],["新北","New Taipei",121.46,25.01],["基隆","Keelung",121.74,25.13],["桃園","Taoyuan",121.3,24.99],["新竹","Hsinchu",120.97,24.8],["苗栗","Miaoli",120.82,24.56],["台中","Taichung",120.68,24.15],["彰化","Changhua",120.54,24.08],["南投","Nantou",120.68,23.91],["雲林","Yunlin",120.53,23.7],["嘉義","Chiayi",120.45,23.48],["台南","Tainan",120.21,22.99],["高雄","Kaohsiung",120.3,22.63],["屏東","Pingtung",120.49,22.67],["宜蘭","Yilan",121.75,24.76],["花蓮","Hualien",121.6,23.98],["台東","Taitung",121.15,22.76],["澎湖","Penghu",119.57,23.57],["金門","Kinmen",118.32,24.44]]],
+"Japan":["日本",[["東京","Tokyo",139.69,35.68],["橫濱","Yokohama",139.64,35.44],["大阪","Osaka",135.5,34.69],["京都","Kyoto",135.77,35.01],["名古屋","Nagoya",136.91,35.18],["福岡","Fukuoka",130.4,33.59],["札幌","Sapporo",141.35,43.06],["沖繩","Okinawa",127.68,26.21]]],
+"China":["中國",[["北京","Beijing",116.4,39.9],["上海","Shanghai",121.47,31.23],["廣州","Guangzhou",113.26,23.13],["深圳","Shenzhen",114.06,22.54],["香港","Hong Kong",114.17,22.32],["澳門","Macao",113.54,22.2],["廈門","Xiamen",118.09,24.48],["成都","Chengdu",104.07,30.67]]],
+"South Korea":["韓國",[["首爾","Seoul",126.98,37.57],["釜山","Busan",129.08,35.18],["仁川","Incheon",126.71,37.46]]],
+"Malaysia":["馬來西亞",[["吉隆坡","Kuala Lumpur",101.69,3.14],["檳城","Penang",100.33,5.41],["新加坡","Singapore",103.82,1.35]]],
+"Thailand":["泰國",[["曼谷","Bangkok",100.5,13.76],["清邁","Chiang Mai",98.99,18.79]]],
+"Vietnam":["越南",[["河內","Hanoi",105.85,21.03],["胡志明市","Ho Chi Minh City",106.63,10.82]]],
+"Philippines":["菲律賓",[["馬尼拉","Manila",120.98,14.6],["宿霧","Cebu",123.89,10.32]]],
+"Indonesia":["印尼",[["雅加達","Jakarta",106.85,-6.21],["峇里島","Bali",115.22,-8.65]]],
+"India":["印度",[["新德里","New Delhi",77.21,28.61],["孟買","Mumbai",72.88,19.08],["班加羅爾","Bengaluru",77.59,12.97]]],
+"United Arab Emirates":["阿聯",[["杜拜","Dubai",55.27,25.2],["阿布達比","Abu Dhabi",54.37,24.45]]],
+"United States of America":["美國",[["紐約","New York",-74.0,40.71],["波士頓","Boston",-71.06,42.36],["華盛頓","Washington DC",-77.04,38.91],["芝加哥","Chicago",-87.63,41.88],["奧蘭多","Orlando",-81.38,28.54],["休士頓","Houston",-95.37,29.76],["拉斯維加斯","Las Vegas",-115.14,36.17],["洛杉磯","Los Angeles",-118.24,34.05],["舊金山","San Francisco",-122.42,37.77],["西雅圖","Seattle",-122.33,47.61]]],
+"Canada":["加拿大",[["多倫多","Toronto",-79.38,43.65],["溫哥華","Vancouver",-123.12,49.28],["蒙特婁","Montreal",-73.57,45.5]]],
+"United Kingdom":["英國",[["倫敦","London",-0.13,51.51],["曼徹斯特","Manchester",-2.24,53.48],["愛丁堡","Edinburgh",-3.19,55.95]]],
+"France":["法國",[["巴黎","Paris",2.35,48.86],["里昂","Lyon",4.84,45.76]]],
+"Germany":["德國",[["柏林","Berlin",13.4,52.52],["杜塞道夫","Düsseldorf",6.78,51.23],["科隆","Cologne",6.96,50.94],["法蘭克福","Frankfurt",8.68,50.11],["卡爾斯魯厄","Karlsruhe",8.4,49.01],["慕尼黑","Munich",11.58,48.14],["漢堡","Hamburg",9.99,53.55]]],
+"Netherlands":["荷蘭",[["阿姆斯特丹","Amsterdam",4.9,52.37],["鹿特丹","Rotterdam",4.48,51.92]]],
+"Spain":["西班牙",[["馬德里","Madrid",-3.7,40.42],["巴塞隆納","Barcelona",2.17,41.39]]],
+"Italy":["義大利",[["羅馬","Rome",12.5,41.9],["米蘭","Milan",9.19,45.46]]],
+"Switzerland":["瑞士",[["蘇黎世","Zurich",8.54,47.38],["日內瓦","Geneva",6.14,46.2]]],
+"Sweden":["瑞典",[["斯德哥爾摩","Stockholm",18.07,59.33]]],
+"Denmark":["丹麥",[["哥本哈根","Copenhagen",12.57,55.68]]],
+"Australia":["澳洲",[["雪梨","Sydney",151.21,-33.87],["墨爾本","Melbourne",144.96,-37.81],["布里斯本","Brisbane",153.03,-27.47],["伯斯","Perth",115.86,-31.95]]],
+"New Zealand":["紐西蘭",[["奧克蘭","Auckland",174.76,-36.85],["威靈頓","Wellington",174.78,-41.29]]]};
+const ZHN={"Russia":"俄羅斯","Brazil":"巴西","Mexico":"墨西哥","Argentina":"阿根廷","Chile":"智利","South Africa":"南非","Egypt":"埃及","Turkey":"土耳其","Saudi Arabia":"沙烏地阿拉伯","Israel":"以色列","Iran":"伊朗","Pakistan":"巴基斯坦","Bangladesh":"孟加拉","Myanmar":"緬甸","Cambodia":"柬埔寨","Laos":"寮國","Mongolia":"蒙古","Poland":"波蘭","Austria":"奧地利","Belgium":"比利時","Portugal":"葡萄牙","Ireland":"愛爾蘭","Norway":"挪威","Finland":"芬蘭","Greece":"希臘","Czechia":"捷克","Hungary":"匈牙利","Ukraine":"烏克蘭","Romania":"羅馬尼亞","Kazakhstan":"哈薩克","Qatar":"卡達","Kuwait":"科威特","Oman":"阿曼","Jordan":"約旦","Nigeria":"奈及利亞","Kenya":"肯亞","Morocco":"摩洛哥","Peru":"秘魯","Colombia":"哥倫比亞","Sri Lanka":"斯里蘭卡","Nepal":"尼泊爾","North Korea":"北韓","Brunei":"汶萊","Iceland":"冰島"};
+const cZh=n=>CC[n]?.[0]||ZHN[n]||n;
+const cName=n=>L==="en"?n.replace("United States of America","United States"):cZh(n);
+let LOC=null;try{LOC=JSON.parse(store.get("cxLoc")||"null")}catch(x){}
+let PK={mode:LOC?"done":"ask",country:""};
+const myLL=()=>LOC&&isFinite(LOC.lng)?[LOC.lng,LOC.lat]:null;
+const locLabel=()=>!LOC?"":L==="en"?LOC.en||LOC.zh:LOC.zh||LOC.en;
+const ll=e=>{const g=e.geo;if(g&&isFinite(g.lng)&&isFinite(g.lat))return [+g.lng,+g.lat];return GEO[e.city]||null};
+function km(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b[1]-a[1]),dn=r(b[0]-a[0]);const h=Math.sin(dl/2)**2+Math.cos(r(a[1]))*Math.cos(r(b[1]))*Math.sin(dn/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)))}
+const distOf=e=>{const m=myLL(),p=ll(e);return m&&p?km(m,p):null};
+const fmtKm=n=>n<15?T("near0"):T("km")(n<1000?Math.round(n/5)*5:Math.round(n/50)*50);
+function setLoc(o,msg){LOC=o;store.set("cxLoc",JSON.stringify(o));PK={mode:"done",country:""};zoomOut();nearUI();cards();G.dirty=true;toast(msg||T("setOk")(locLabel()))}
+
+function nearUI(){
+  $("#sortSel").innerHTML=`<option value="date">${T("sortDate")}</option><option value="dist">${T("sortDist")}</option>`;$("#sortSel").value=S.sort||"date";
+  const st=$("#nearStep"),list=$("#nlist");$("#gReset").textContent=T("whole");
+  if(PK.mode==="ask"){
+    st.innerHTML=`<p class="q">${T("askQ")}</p><p class="note">${T("askP")}</p><div class="btns"><button class="gps" type="button" id="gpsBtn">${T("askYes")}</button><button class="ghost2" type="button" id="noGps">${T("askNo")}</button></div>`;
+  }else if(PK.mode==="pick"){
+    const names=G.world?G.world.countries.features.map(f=>f.properties.n).filter(n=>n!=="Antarctica"):Object.keys(CC);
+    const common=Object.keys(CC).filter(n=>names.includes(n)),rest=names.filter(n=>!CC[n]).sort((a,b)=>cName(a).localeCompare(cName(b),L==="en"?"en":"zh-Hant"));
+    const cities=CC[PK.country]?.[1]||[];
+    st.innerHTML=`<label class="gstep"><span>${T("pickCountry")}</span><select id="cSel"><option value="">${T("pickCountryPh")}</option><optgroup label="${T("common")}">${common.map(n=>`<option value="${esc(n)}" ${n===PK.country?"selected":""}>${esc(cName(n))}</option>`).join("")}</optgroup><optgroup label="${T("others")}">${rest.map(n=>`<option value="${esc(n)}" ${n===PK.country?"selected":""}>${esc(cName(n))}</option>`).join("")}</optgroup></select></label>
+     ${PK.country?`<div class="gstep"><span>${T("pickCity")}</span><div class="cchips">${cities.map((c,i)=>`<button type="button" data-city="${i}">${esc(L==="en"?c[1]:c[0])}</button>`).join("")}</div><p class="note">${T("pickMap")}</p></div>`:`<p class="note">${T("pickHint")}</p>`}
+     <button class="linkbtn lt" type="button" id="reGps">${T("useGps")}</button>`;
+    $("#cSel").onchange=e=>chooseCountry(e.target.value);
+  }else{
+    st.innerHTML=`<p class="you"><span>${T("youAre")}</span><b>${esc(locLabel())}</b><button class="linkbtn lt" type="button" id="chg">${T("change")}</button></p>`;
+  }
+  if(!myLL()){list.innerHTML="";return}
+  const up=DATA.filter(e=>status(e)!=="ended"&&ll(e)).map(e=>[e,distOf(e)]).sort((a,b)=>a[1]-b[1]).slice(0,4);
+  list.innerHTML=up.length?up.map(([e,d])=>`<li><button type="button" data-open="${esc(e.id)}"><b>${esc(NM(e))}</b><span>${esc(fmtKm(d))}</span></button></li>`).join(""):`<li class="note">${T("nearNone")}</li>`;
+}
+function askGps(){
+  const b=$("#gpsBtn");if(!navigator.geolocation){PK.mode="pick";nearUI();toast(T("gpsNo"));return}
+  if(b){b.disabled=true;b.textContent=T("gpsIng")}
+  let done=false;const fail=()=>{if(done)return;done=true;PK={mode:"pick",country:""};nearUI();toast(T("gpsNo"))};
+  const to=setTimeout(fail,12000);
+  try{navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=true;clearTimeout(to);const lng=+p.coords.longitude.toFixed(3),lat=+p.coords.latitude.toFixed(3);
+    const f=G.world&&window.d3?G.world.countries.features.find(c=>d3.geoContains(c,[lng,lat])):null;const n=f?.properties.n;
+    setLoc({lng,lat,zh:n?`${cZh(n)}（目前位置）`:"目前位置",en:n?`${cName(n)} (current location)`:"Current location"},T("gpsOk"))},()=>{clearTimeout(to);fail()},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})}catch(x){clearTimeout(to);fail()}
+}
+$("#nearStep").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.id==="gpsBtn"||t.id==="reGps")askGps();
+  else if(t.id==="noGps"||t.id==="chg"){PK={mode:"pick",country:""};nearUI();G.pauseUntil=performance.now()+4000}
+  else if(t.dataset.city!=null){const c=CC[PK.country][1][+t.dataset.city];setLoc({lng:c[2],lat:c[3],zh:`${c[0]}，${cZh(PK.country)}`,en:`${c[1]}, ${cName(PK.country)}`})}
+});
+$("#nlist").onclick=e=>{const b=e.target.closest("[data-open]");if(b)openD(b.dataset.open)};
+$("#sortSel").onchange=e=>{if(e.target.value==="dist"&&!myLL()){e.target.value="date";toast(T("sortNeed"));shake(e.target);$("#globe").scrollIntoView({behavior:reduce?"auto":"smooth"});return}S.sort=e.target.value;update()};
+$("#gReset").onclick=()=>{zoomOut();if(PK.mode==="pick"){PK.country="";nearUI()}};
+
+/* globe */
+const G={rot:[-121,-18],k:1,drag:null,pauseUntil:0,focus:null,lastFocusAt:0,revealed:new Map(),dirty:true,ready:false,visible:false,world:null,sel:null,anim:null};
+function cityGroups(){const m=new Map();DATA.filter(e=>status(e)!=="ended").forEach(e=>{const p=ll(e);if(!p)return;const k=e.city;if(!m.has(k))m.set(k,{city:k,ll:p,items:[]});m.get(k).items.push(e)});m.forEach(g=>g.items.sort((a,b)=>a.start.localeCompare(b.start)));return [...m.values()]}
+function gnow(g){
+  const box=$("#gnow");if(!g){box.innerHTML="";return}
+  const e=g.items[0],st=status(e),d=dayN(e.start)-dayN(today);
+  box.innerHTML=`<button type="button" class="gopen" data-open="${esc(e.id)}" aria-label="${esc(T("view"))}：${esc(NM(e))}">↗</button><div class="k">${T("nowK")}・${esc(F(e,"city"))}${L==="en"?", ":"，"}${esc(F(e,"country"))}</div><h4>${esc(NM(e))}</h4><p>${esc(when(e))}${st==="upcoming"?`・${esc(T("inDays")(d))}`:""}</p><p style="margin-top:4px;opacity:.7">${esc(T("nowMore")(g.items.length))}</p>
+   <div class="row2">${g.items.slice(0,3).map((x,i)=>`<button type="button" data-open="${esc(x.id)}">${i===0?T("view")+" ↗":esc(NM(x).slice(0,24))}</button>`).join("")}</div>`;
+}
+$("#gnow").onclick=e=>{const b=e.target.closest("[data-open]");if(b)openD(b.dataset.open)};
+function animTo(rot,k,ms=1100){if(!window.d3)return;const ir=d3.interpolate([...G.rot],rot),ik=d3.interpolate(G.k,k),t0=performance.now();G.anim=t=>{const p=Math.min(1,(t-t0)/(reduce?1:ms)),e=d3.easeCubicInOut(p);G.rot=ir(e);G.k=ik(e);G.dirty=true;if(p>=1)G.anim=null}}
+function chooseCountry(n){
+  PK.country=n;G.sel=n&&G.world?G.world.countries.features.find(f=>f.properties.n===n):null;nearUI();
+  if(!G.sel){zoomOut();return}
+  const c=d3.geoCentroid(G.sel),cv=$("#gcv"),W=cv.clientWidth,H=cv.clientHeight,r=Math.min(W,H)/2-6;
+  const p=d3.geoOrthographic().translate([W/2,H/2]).scale(r).rotate([-c[0],-c[1]]).clipAngle(90),b=d3.geoPath(p).bounds(G.sel);
+  const k=Math.max(1,Math.min(14,.62*Math.min(W/(b[1][0]-b[0][0]||1),H/(b[1][1]-b[0][1]||1))));
+  animTo([-c[0],-c[1],0],k);G.pauseUntil=Infinity;$("#gReset").hidden=false;
+}
+function zoomOut(){G.sel=null;G.pauseUntil=performance.now()+2500;$("#gReset").hidden=true;if(G.k!==1)animTo([G.rot[0],-18,0],1)}
+function loadGlobe(){
+  $("#gload").textContent=T("gLoad");$("#gcv").setAttribute("aria-label",T("gAria"));
+  const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js";
+  sc.onload=()=>fetch("data/world.json").then(r=>r.json()).then(w=>{G.world=w;G.dots=landDots(w.land);G.ready=true;$("#gload").textContent="";if(PK.mode==="pick")nearUI();startGlobe()}).catch(fail);
+  sc.onerror=fail;document.body.appendChild(sc);
+  function fail(){$("#gload").textContent=T("gFail")}
+}
+function landDots(land){try{const Wd=720,Hd=360,c=document.createElement("canvas");c.width=Wd;c.height=Hd;const x=c.getContext("2d",{willReadFrequently:true});
+  const pr=d3.geoEquirectangular().scale(Wd/(2*Math.PI)).translate([Wd/2,Hd/2]);x.fillStyle="#000";x.beginPath();d3.geoPath(pr,x)(land);x.fill();
+  const px=x.getImageData(0,0,Wd,Hd).data,out=[];for(let lat=-58;lat<=78;lat+=1.9){const step=1.9/Math.max(.25,Math.cos(lat*Math.PI/180));for(let lon=-180;lon<180;lon+=step){const [a,b]=pr([lon,lat]);const i=(Math.round(b)*Wd+Math.round(a))*4+3;if(px[i]>100)out.push([lon,lat])}}return out}catch(e){return []}}
+const CC2={"台灣":"TW","美國":"US","阿聯":"AE","阿拉伯聯合大公國":"AE","中國":"CN","德國":"DE","西班牙":"ES","日本":"JP","英國":"GB","法國":"FR","新加坡":"SG","韓國":"KR","南韓":"KR","荷蘭":"NL","義大利":"IT","泰國":"TH","香港":"HK","澳洲":"AU","加拿大":"CA","瑞士":"CH","奧地利":"AT","丹麥":"DK","瑞典":"SE","芬蘭":"FI","印度":"IN","馬來西亞":"MY","越南":"VN"};
+function startGlobe(){
+  const cv=$("#gcv"),ctx=cv.getContext("2d"),wrap=$("#gl");let W=0,H=0,dpr=1,proj,path,grat=d3.geoGraticule10();
+  const size=()=>{dpr=Math.min(1.5,devicePixelRatio||1);W=wrap.clientWidth;H=wrap.clientHeight;cv.width=W*dpr;cv.height=H*dpr;G.dirty=true};
+  new ResizeObserver(size).observe(wrap);size();
+  new IntersectionObserver(es=>{G.visible=es[0].isIntersecting},{threshold:.05}).observe(wrap);
+  const front=p=>d3.geoDistance(p,[-G.rot[0],-G.rot[1]])<Math.PI/2-0.05;
+  let groups=cityGroups(),last=performance.now();
+  G.refresh=()=>{groups=cityGroups();G.dirty=true};
+  function label(x,y,txt,dark,sub){ctx.save();ctx.font="500 14px 'Noto Sans TC',sans-serif";const tw=ctx.measureText(txt).width;ctx.font="500 10px Jost,'Noto Sans TC',sans-serif";const sw=sub?ctx.measureText(sub).width+sub.length*1.4:0;
+    const w=Math.max(tw,sw)+24,h=sub?42:27,right=x+18+w<W-4,bx=right?x+18:x-18-w,by=Math.max(4,y-h-16);
+    ctx.strokeStyle="rgba(216,190,150,.7)";ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(x+(right?4:-4),y-4);ctx.lineTo(right?bx:bx+w,by+h/2+6);ctx.stroke();
+    ctx.fillStyle=dark?"rgba(43,12,18,.82)":"rgba(43,12,18,.72)";ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,w,h,h/2>16?14:h/2):ctx.rect(bx,by,w,h);ctx.fill();ctx.strokeStyle="rgba(216,190,150,.65)";ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle="#f5efea";ctx.font="500 14px 'Noto Sans TC',sans-serif";ctx.fillText(txt,bx+12,by+(sub?19:18));
+    if(sub){ctx.fillStyle="#d8be96";ctx.font="500 10px Jost,'Noto Sans TC',sans-serif";if("letterSpacing" in ctx)ctx.letterSpacing="1.4px";ctx.fillText(sub,bx+12,by+33)}ctx.restore()}
+  function draw(t){
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const r=Math.min(W,H)/2-6;proj=d3.geoOrthographic().translate([W/2,H/2]).scale(r*G.k).rotate(G.rot).clipAngle(90);path=d3.geoPath(proj,ctx);
+    ctx.save();ctx.beginPath();ctx.arc(W/2,H/2,r,0,7);ctx.clip();
+    const gr=ctx.createRadialGradient(W/2-r*.35,H/2-r*.4,r*.1,W/2,H/2,r*G.k);gr.addColorStop(0,"#6e2530");gr.addColorStop(.6,"#3d0c13");gr.addColorStop(1,"#22050a");
+    ctx.beginPath();path({type:"Sphere"});ctx.fillStyle=gr;ctx.fill();
+    ctx.beginPath();path(grat);ctx.strokeStyle="rgba(245,238,233,.10)";ctx.lineWidth=.5;ctx.stroke();
+    ctx.beginPath();path(G.world.land);ctx.fillStyle="rgba(216,190,150,.05)";ctx.fill();
+    if(G.k<1.6&&G.dots&&G.dots.length){ctx.fillStyle="rgba(222,198,160,.78)";const ds=Math.max(1.1,1.5*G.k*Math.min(1,r/260));const c0=[-G.rot[0],-G.rot[1]];
+      for(const d of G.dots){if(d3.geoDistance(d,c0)>1.53)continue;const q=proj(d);if(q)ctx.fillRect(q[0]-ds/2,q[1]-ds/2,ds,ds)}}
+    else{ctx.beginPath();path(G.world.land);ctx.fillStyle="rgba(216,190,150,.14)";ctx.fill();ctx.strokeStyle="rgba(216,190,150,.5)";ctx.lineWidth=.7;ctx.stroke()}
+    if(G.k>1.5){ctx.beginPath();path(G.world.borders);ctx.strokeStyle="rgba(216,190,150,.32)";ctx.lineWidth=.6;ctx.stroke()}
+    /* arcs: chronological route between exhibition cities */
+    {const rt=[...groups].sort((a,b)=>a.items[0].start.localeCompare(b.items[0].start));ctx.save();ctx.setLineDash([2,5]);ctx.lineDashOffset=reduce?0:-t/70;ctx.strokeStyle="rgba(216,190,150,.34)";ctx.lineWidth=.9;
+      for(let i=1;i<rt.length;i++){if(d3.geoDistance(rt[i-1].ll,rt[i].ll)<.02)continue;ctx.beginPath();path({type:"LineString",coordinates:[rt[i-1].ll,rt[i].ll]});ctx.stroke()}ctx.restore()}
+    /* fresnel: warm light gathering at the limb */
+    {const fr=ctx.createRadialGradient(W/2,H/2,r*G.k*.78,W/2,H/2,r*G.k);fr.addColorStop(0,"rgba(216,190,150,0)");fr.addColorStop(1,"rgba(216,190,150,.2)");ctx.beginPath();path({type:"Sphere"});ctx.fillStyle=fr;ctx.fill()}
+    if(G.sel){ctx.beginPath();path(G.sel);ctx.fillStyle="rgba(245,238,233,.34)";ctx.fill();ctx.strokeStyle="#fff4ec";ctx.lineWidth=1.4;ctx.stroke()}
+    const ph=reduce?0:(t%2600)/2600;
+    groups.forEach(g=>{g.xy=null;if(!front(g.ll))return;if(!G.revealed.has(g.city))G.revealed.set(g.city,t);
+      const age=Math.min(1,(t-G.revealed.get(g.city))/700),[x,y]=proj(g.ll),foc=G.focus===g.city&&!G.sel,n=g.items.length,base=(foc?7:5)+Math.min(3,n-1);
+      ctx.globalAlpha=age;
+      for(const o of [0,.5]){const p2=(ph+o)%1;ctx.beginPath();ctx.arc(x,y,3+p2*(foc?22:14),0,7);ctx.strokeStyle=`rgba(216,190,150,${(foc?.75:.5)*(1-p2)})`;ctx.lineWidth=1;ctx.stroke()}
+      const gl=ctx.createRadialGradient(x,y,0,x,y,foc?12:8);gl.addColorStop(0,"rgba(232,206,166,.55)");gl.addColorStop(1,"rgba(232,206,166,0)");ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,y,foc?12:8,0,7);ctx.fill();
+      ctx.beginPath();ctx.arc(x,y,(foc?3.6:3)*(.6+.4*age)+Math.min(1.5,(n-1)*.5),0,7);ctx.fillStyle=foc?"#f5e6cc":"#d8be96";ctx.fill();ctx.globalAlpha=1;
+      if(foc){const e0=g.items[0],en=(e0.i18n?.en?.city||"").toUpperCase(),cc=CC2[e0.country]||"";label(x,y,F(e0,"city"),false,[en,cc].filter(Boolean).join(" · "))}g.xy=[x,y]});
+    G.cityXY=[];if(G.sel&&CC[G.sel.properties.n]){CC[G.sel.properties.n][1].forEach((c,i)=>{const p=[c[2],c[3]];if(!front(p))return;const [x,y]=proj(p);ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle="#4a0f16";ctx.lineWidth=1.5;ctx.stroke();ctx.font="13px 'Noto Sans TC',sans-serif";ctx.fillStyle="#fff";ctx.fillText(L==="en"?c[1]:c[0],x+7,y+4);G.cityXY.push([x,y,i])})}
+    const m=myLL();if(m&&front(m)){const [x,y]=proj(m);ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.strokeStyle="#fff";ctx.lineWidth=2.4;ctx.stroke();ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fillStyle="#fff";ctx.fill();label(x,y+40,T("you"),true,"")}
+    ctx.restore();
+    ctx.save();ctx.shadowColor="rgba(216,190,150,.55)";ctx.shadowBlur=26;ctx.beginPath();ctx.arc(W/2,H/2,r,0,7);ctx.strokeStyle="rgba(216,190,150,.5)";ctx.lineWidth=1;ctx.stroke();ctx.restore();
+  }
+  function pickFocus(t){
+    if(t-G.lastFocusAt<2600&&G.focus)return;
+    let best=null,bd=9;groups.forEach(g=>{const d=d3.geoDistance(g.ll,[-G.rot[0],-G.rot[1]]);if(d<1.1&&d<bd){bd=d;best=g}});
+    if(best&&best.city!==G.focus){G.focus=best.city;G.lastFocusAt=t;gnow(best)}
+  }
+  function loop(t){
+    const dt=Math.min(60,t-last);last=t;
+    if(G.visible&&G.ready&&t-(window.__scrollT||0)>160){
+      if(G.anim)G.anim(t);
+      else if(!reduce&&!G.drag&&t>G.pauseUntil&&G.k===1){G.rot[0]=(G.rot[0]+dt*0.012)%360;G.dirty=true;pickFocus(t)}
+      if(!reduce)G.dirty=true;
+      if(G.drag||G.anim||(G.dirty&&t-(G.lastDraw||0)>30)){draw(t);G.dirty=false;G.lastDraw=t}
+    }
+    requestAnimationFrame(loop);
+  }
+  const hit=(x,y)=>{let b=null,bd=22;groups.forEach(g=>{if(!g.xy)return;const d=Math.hypot(g.xy[0]-x,g.xy[1]-y);if(d<bd){bd=d;b=g}});return b};
+  const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);G.anim=null;G.drag={x:e.clientX,y:e.clientY,r:[...G.rot],moved:0}});
+  cv.addEventListener("pointermove",e=>{
+    if(G.drag){const dx=e.clientX-G.drag.x,dy=e.clientY-G.drag.y,s=.35/G.k;G.drag.moved=Math.max(G.drag.moved,Math.abs(dx)+Math.abs(dy));G.rot=[G.drag.r[0]+dx*s,Math.max(-80,Math.min(80,G.drag.r[1]-dy*s)),0];G.dirty=true;return}
+    const [x,y]=pos(e),g=hit(x,y),tip=$("#gtip");if(g&&e.pointerType==="mouse"){tip.hidden=false;tip.style.left=x+"px";tip.style.top=y+"px";tip.textContent=`${F(g.items[0],"city")}・${T("nowMore")(g.items.length)}`}else tip.hidden=true});
+  cv.addEventListener("pointerup",e=>{const d=G.drag;G.drag=null;if(G.pauseUntil!==Infinity)G.pauseUntil=performance.now()+7000;if(!d||d.moved>=6)return;
+    const [x,y]=pos(e);
+    if(PK.mode==="pick"){
+      const c=(G.cityXY||[]).find(p=>Math.hypot(p[0]-x,p[1]-y)<14);if(c){$("#nearStep").querySelector(`[data-city="${c[2]}"]`)?.click();return}
+      const ll2=proj.invert([x,y]);if(!ll2)return;const f=G.world.countries.features.find(f=>d3.geoContains(f,ll2));
+      if(f&&G.sel&&f===G.sel){const n=f.properties.n;setLoc({lng:+ll2[0].toFixed(3),lat:+ll2[1].toFixed(3),zh:`${cZh(n)}（${TX.zh.mapPin}）`,en:`${cName(n)} (${TX.en.mapPin})`});return}
+      if(f){chooseCountry(f.properties.n);return}
+    }
+    const g=hit(x,y);if(g){G.focus=g.city;G.lastFocusAt=performance.now();gnow(g);G.dirty=true}});
+  cv.addEventListener("pointerleave",()=>{$("#gtip").hidden=true});
+  const first=groups.sort((a,b)=>a.items[0].start.localeCompare(b.items[0].start))[0];if(first){G.focus=first.city;gnow(first);G.rot=[-first.ll[0],-18,0];G.lastFocusAt=performance.now()}
+  requestAnimationFrame(loop);
+}
+
+
+/* ---------- news ticker ---------- */
+Object.assign(TX.zh,{newsLab:"最新消息",newsAll:"全部消息",newsPause:"暫停",newsPlay:"播放",newsTitle:"輔具・長照・遠距醫療・智慧醫療 最新消息",newsNote:"每則消息都附原始來源，點擊會開啟原文",newsSrc:"來源"});
+Object.assign(TX.en,{newsLab:"Latest",newsAll:"All news",newsPause:"Pause",newsPlay:"Play",newsTitle:"Latest in assistive tech, long-term care, telehealth and smart health",newsNote:"Every item links to its original source",newsSrc:"Source"});
+let NEWS=JSON.parse($("#newsSeed").textContent),tPaused=false;
+const newsSorted=()=>[...NEWS].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+function ticker(){
+  const items=newsSorted().slice(0,14);if(!items.length){$("#ticker").hidden=true;return}$("#ticker").hidden=false;
+  const one=items.map(n=>{const u=safeUrl(n.src);return `<a href="${esc(u||"#")}" ${u?'target="_blank" rel="noopener"':""}><span class="c">${esc(T("CATS")[n.cat]||"")}</span><span class="h">${esc(nd(L==="en"&&n.en?n.en:n.zh))}</span><span class="s">${esc(n.srcName||"")}${n.date?"・"+esc(md(n.date)):""}</span></a><span class="sep">✦</span>`}).join("");
+  const tr=$("#ttrack");tr.innerHTML=one+`<span aria-hidden="true" style="display:inline-flex">${one}</span>`;
+  requestAnimationFrame(()=>{const w=tr.scrollWidth/2;tr.style.setProperty("--dur",Math.max(43,w/38)+"s")});
+  $("#tPause").textContent=tPaused?"▶":"❚❚";$("#tPause").setAttribute("aria-label",tPaused?T("newsPlay"):T("newsPause"));
+}
+$("#tPause").onclick=()=>{tPaused=!tPaused;$("#ticker").classList.toggle("paused",tPaused);ticker()};
+$("#tAll").onclick=()=>openNews();
+function openNews(){
+  lastFocus=document.activeElement;curId=null;
+  $("#dBody").innerHTML=`<div class="body" style="padding-top:64px"><button class="x" id="dClose" type="button" aria-label="${T("close")}" style="position:absolute;top:12px;right:12px;background:var(--blush2);color:var(--wine)">×</button><h2 id="dTitle">${T("newsTitle")}</h2><p class="note">${T("newsNote")}</p>
+   ${newsSorted().map(n=>{const u=safeUrl(n.src);return `<a class="nitem" href="${esc(u||"#")}" ${u?'target="_blank" rel="noopener"':""}><span class="pill">${esc(T("CATS")[n.cat]||"")}</span><b>${esc(nd(L==="en"&&n.en?n.en:n.zh))}</b><small>${T("newsSrc")}：${esc(n.srcName||"")}${n.date?"・"+esc(fmtD(n.date)):""}　↗</small></a>`}).join("")}</div>`;
+  $("#dClose").onclick=closeD;$("#drawer").scrollTop=0;$("#drawer").classList.add("open");$("#scrim").classList.add("open");document.body.style.overflow="hidden";$("#dClose").focus();
+}
+
+/* ---------- plus: stats, views, compare, drawer nav, tilt, progress ---------- */
+Object.assign(TX.zh,{illus:"領域示意圖",kOfficial:"官方主視覺",kHist:"歷屆展覽照片（年度待確認）",kHistY:y=>`${y} 年歷屆展覽照片`,kMedia:"參展商或媒體照片",kMediaY:y=>`${y} 年參展商或媒體照片`,kPhoto:"展覽照片",credit:"圖片來源",candH:"可參考的官方圖片來源",candNote:"以下連結整理自你提供的素材包，尚未確認授權，請先確認可以使用再上傳",f_src:"圖片來源網址",f_credit:"作者或來源名稱",f_year:"實際拍攝年度",f_type:"圖片類型",f_alt:"圖片說明（給視障朋友的替代文字）",f_lic:"我已確認取得這張圖片的使用授權",licNeed:"請先勾選已確認授權",tOfficial:"當年度官方主視覺",tHist:"官方歷屆展場照片",tMedia:"參展商或媒體照片",stUp:"場即將舉行",stDom:"場在台灣",stIntl:"場在國外",stNext:"天後下一場開展",vList:"清單",vTime:"時間軸",vAria:"切換檢視方式",tlToday:"今天",tlHint:"橫向滑動看更多月份，點色條查看展覽",cmpAdd:"加入比較",cmpOn:"已加入比較",cmpTray:n=>`比較清單 ${n}/3`,cmpGo:"開始比較",cmpClear:"清除",cmpMax:"最多比較 3 場",cmpTitle:"展覽比較",cmpNeed:"至少選 2 場才能比較",r_date:"日期",r_place:"地點",r_aud:"對象",r_fee:"入場",r_how:"報名方式",r_dist:"距離",r_count:"倒數",r_open:"查看",dPrevL:"上一場",dNextL:"下一場",kbdHint:"可用鍵盤左右鍵切換展覽"});
+Object.assign(TX.en,{illus:"Illustrative image",kOfficial:"Official key visual",kHist:"Past edition photo (year unconfirmed)",kHistY:y=>`Past edition photo, ${y}`,kMedia:"Exhibitor or media photo",kMediaY:y=>`Exhibitor or media photo, ${y}`,kPhoto:"Exhibition photo",credit:"Image credit",candH:"Official image sources to check",candNote:"These links come from your asset pack and their licences are not confirmed yet, check before uploading",f_src:"Image source URL",f_credit:"Author or source name",f_year:"Year taken",f_type:"Image type",f_alt:"Image description (alt text)",f_lic:"I have confirmed permission to use this image",licNeed:"Please confirm you have permission first",tOfficial:"This year's official key visual",tHist:"Official past edition photo",tMedia:"Exhibitor or media photo",stUp:"upcoming",stDom:"in Taiwan",stIntl:"abroad",stNext:"days to the next opening",vList:"List",vTime:"Timeline",vAria:"Switch view",tlToday:"Today",tlHint:"Scroll sideways for more months, tap a bar to open",cmpAdd:"Compare",cmpOn:"In compare",cmpTray:n=>`Compare ${n}/3`,cmpGo:"Compare now",cmpClear:"Clear",cmpMax:"You can compare up to 3",cmpTitle:"Compare exhibitions",cmpNeed:"Pick at least 2 to compare",r_date:"Dates",r_place:"Venue",r_aud:"Open to",r_fee:"Entry",r_how:"How to register",r_dist:"Distance",r_count:"Countdown",r_open:"Open",dPrevL:"Previous",dNextL:"Next",kbdHint:"Use the left and right arrow keys to move between exhibitions"});
+
+/* reading progress */
+addEventListener("scroll",()=>{const h=document.documentElement;$("#prog").style.transform=`scaleX(${Math.min(1,h.scrollTop/(h.scrollHeight-h.clientHeight||1))})`},{passive:true});
+
+/* stats with count-up */
+function stats(){
+  const up=DATA.filter(e=>status(e)!=="ended"),dom=up.filter(e=>e.region==="domestic").length,nx=up.filter(e=>!e.tba).sort((a,b)=>a.start.localeCompare(b.start))[0];
+  const nd2=nx?Math.max(0,dayN(nx.start)-dayN(today)):0;
+  const items=[[up.length,"stUp"],[dom,"stDom"],[up.length-dom,"stIntl"],[nd2,"stNext"]];
+  $("#stats").innerHTML=items.map(([n,k])=>`<div class="st"><b data-n="${n}">${reduce?n:0}</b><span>${T(k)}</span></div>`).join("");
+  if(!reduce){const go=()=>document.querySelectorAll("#stats b").forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+    const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){go();o.disconnect()}},{threshold:.4});o.observe($("#stats"))}
+}
+
+/* view toggle: list / timeline */
+let VIEW=store.get("cxView")==="time"?"time":"list";
+function viewUI(){$("#vSeg").setAttribute("aria-label",T("vAria"));$("#vSeg").innerHTML=[["list","vList"],["time","vTime"]].map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${VIEW===k}">${T(l)}</button>`).join("");$("#grid").hidden=VIEW!=="list";$("#tlv").hidden=VIEW!=="time";if(VIEW==="time")timelineView()}
+$("#vSeg").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;VIEW=b.dataset.v;store.set("cxView",VIEW);viewUI()};
+function timelineView(){
+  const r=filtered().filter(e=>status(e)!=="ended"&&!e.tba);
+  const startM=new Date(today.slice(0,7)+"-01T00:00:00Z"),months=[];for(let i=0;i<13;i++){const d=new Date(startM);d.setUTCMonth(d.getUTCMonth()+i);months.push(d.toISOString().slice(0,10))}
+  const t0=dayN(months[0]),t1=dayN(months[12]),span=t1-t0,pct=s=>Math.max(0,Math.min(100,(dayN(s)-t0)/span*100));
+  const tba=filtered().filter(e=>e.tba&&status(e)!=="ended");
+  $("#tlv").innerHTML=`<p class="note">${T("tlHint")}</p><div class="tlscroll"><div class="tlin">
+    <div class="tlm">${months.slice(0,12).map(m=>`<span style="left:${pct(m)}%">${L==="en"?MON[+m.slice(5,7)-1]:+m.slice(5,7)+"月"}${m.slice(5,7)==="01"?`<i>${m.slice(0,4)}</i>`:""}</span>`).join("")}</div>
+    <div class="tlnow" style="left:${pct(today)}%"><em>${T("tlToday")}</em></div>
+    ${r.map((e,i)=>{const a=pct(e.start),b=pct(addDays(e.end,1)),c=pick(e);return `<button type="button" class="tlr" data-id="${esc(e.id)}" style="--a:${a}%;--w:${Math.max(.9,b-a)}%;--d:${i*40}ms"><span class="bar c-${c}"></span><span class="lbl">${esc(NM(e))}<small>${esc(when(e))}・${esc(F(e,"city"))}</small></span></button>`}).join("")}
+    ${tba.map(e=>`<button type="button" class="tlr tba" data-id="${esc(e.id)}" style="--a:0%;--w:100%"><span class="lbl">${esc(NM(e))}<small>${esc(when(e))}</small></span></button>`).join("")}
+  </div></div>`;
+}
+$("#tlv").onclick=e=>{const b=e.target.closest("[data-id]");if(b)openD(b.dataset.id)};
+
+/* compare */
+let CMP=[];try{CMP=JSON.parse(store.get("cxCmp")||"[]").filter(id=>DATA.some(e=>e.id===id))}catch(x){}
+const saveCmp=()=>{store.set("cxCmp",JSON.stringify(CMP));tray()};
+function toggleCmp(id){if(CMP.includes(id))CMP=CMP.filter(x=>x!==id);else{if(CMP.length>=3){toast(T("cmpMax"));shake($("#tray"));return false}CMP.push(id)}saveCmp();return true}
+function tray(){
+  const t=$("#tray");if(!CMP.length){t.classList.remove("show");return}
+  t.innerHTML=`<span class="tn">${T("cmpTray")(CMP.length)}</span><div class="tchips">${CMP.map(id=>{const e=DATA.find(x=>x.id===id);return e?`<button type="button" data-rm="${esc(id)}" aria-label="×">${esc(NM(e).slice(0,14))} ×</button>`:""}).join("")}</div><button class="btn" type="button" id="cmpGo">${T("cmpGo")}</button><button class="linkbtn" type="button" id="cmpClr">${T("cmpClear")}</button>`;
+  t.classList.add("show");
+}
+$("#tray").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.rm){CMP=CMP.filter(x=>x!==b.dataset.rm);saveCmp();cards()}else if(b.id==="cmpGo")openCmp();else if(b.id==="cmpClr"){CMP=[];saveCmp();cards()}};
+function openCmp(){
+  if(CMP.length<2){toast(T("cmpNeed"));return}
+  const es=CMP.map(id=>DATA.find(x=>x.id===id)).filter(Boolean);lastFocus=document.activeElement;curId=null;
+  const row=(k,f)=>`<tr><th>${T(k)}</th>${es.map(e=>`<td>${f(e)}</td>`).join("")}</tr>`;
+  $("#dBody").innerHTML=`<div class="body" style="padding-top:64px"><button class="x" id="dClose" type="button" aria-label="${T("close")}" style="position:absolute;top:12px;right:12px">×</button><h2 id="dTitle">${T("cmpTitle")}</h2>
+   <div class="cmpw"><table class="cmp"><thead><tr><th></th>${es.map(e=>`<th>${esc(NM(e))}</th>`).join("")}</tr></thead><tbody>
+   ${row("r_count",e=>{const s=status(e),d=dayN(e.start)-dayN(today);return s==="upcoming"?`<b class="big">${d}</b> ${L==="en"?"days":"天"}`:esc(T("STATUS")[s])})}
+   ${row("r_date",e=>esc(when(e)))}${row("r_place",e=>`${esc(F(e,"venue"))}<br>${esc(F(e,"city"))}`)}
+   ${row("r_dist",e=>{const d=distOf(e);return d==null?"—":esc(fmtKm(d))})}
+   ${row("r_aud",e=>e.reg?.aud?esc(T(e.reg.aud==="public"?"pub":"pro")):"—")}${row("r_fee",e=>esc(nd(RF(e,"fee")||"—")))}${row("r_how",e=>esc(nd(RF(e,"how")||"—")))}
+   <tr><th></th>${es.map(e=>`<td><button class="btn ghost" type="button" data-go="${esc(e.id)}">${T("r_open")}</button></td>`).join("")}</tr></tbody></table></div></div>`;
+  $("#dClose").onclick=closeD;$("#dBody").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>openD(b.dataset.go));
+  $("#drawer").classList.add("wide");$("#drawer").scrollTop=0;$("#drawer").classList.add("open");$("#scrim").classList.add("open");document.body.style.overflow="hidden";$("#dClose").focus();
+}
+
+/* drawer prev / next, arrow keys, swipe to close */
+function navList(){return filtered()}
+function stepD(dir){if(!curId)return;const l=navList(),i=l.findIndex(e=>e.id===curId);if(i<0)return;const n=l[(i+dir+l.length)%l.length];const dr=$("#drawer");dr.classList.add(dir>0?"slideL":"slideR");setTimeout(()=>{openD(n.id);dr.scrollTop=0;dr.classList.remove("slideL","slideR")},160)}
+document.addEventListener("keydown",e=>{if(!$("#drawer").classList.contains("open")||!curId||/input|select|textarea/i.test(document.activeElement.tagName))return;if(e.key==="ArrowRight")stepD(1);else if(e.key==="ArrowLeft")stepD(-1)});
+(()=>{const dr=$("#drawer");let sx=0,sy=0,dx=0,on=false;
+  dr.addEventListener("touchstart",e=>{if(e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;on=true},{passive:true});
+  dr.addEventListener("touchmove",e=>{if(!on)return;dx=e.touches[0].clientX-sx;const dy=e.touches[0].clientY-sy;if(Math.abs(dy)>Math.abs(dx)){on=false;dr.style.transform="";return}if(dx>0){dr.style.transition="none";dr.style.transform=`translateX(${dx}px)`}},{passive:true});
+  dr.addEventListener("touchend",()=>{if(!on)return;on=false;dr.style.transition="";dr.style.transform="";if(dx>110)closeD()});
+})();
+
+/* ---------- plus2: micro-interactions, parallax, gestures, cursor, onboarding, assistant ---------- */
+Object.assign(TX.zh,{curView:"閱讀",curDrag:"拖曳",curOpen:"開啟",qsTitle:"快速操作",qsFav:"加入收藏",qsUnfav:"取消收藏",qsCmp:"加入比較",qsUncmp:"移出比較",qsRem:"設定提醒",qsSite:"前往官網",qsCancel:"取消",dropHere:"放開就加入比較",longTip:"長按卡片可以快速收藏、比較",
+ tour:[["#ticker","最新消息","這裡會持續播放輔具、長照、遠距醫療與智慧醫療的最新消息，點一下就能看原文"],["#globe","展覽地球儀","地球會自己轉，也能拖曳、雙指縮放，選你的位置就能看到最近的展覽"],[".panel","篩選展覽","用時間、地區、領域找到想去的展覽，也可以直接搜尋"],["#grid .card","展覽卡片","點卡片看報名方式與提醒，按右上角星星收藏，手機長按有快速選單"],["#botBtn","找展覽小幫手","不知道從哪開始？讓小幫手問你幾個問題，幫你挑展覽"]],
+ tPrev:"上一步",tNext:"下一步",tDone:"開始逛逛",tSkip:"略過",tOf:(a,b)=>`${a} / ${b}`,
+ botBtn:"小幫手",botTitle:"找展覽小幫手",botHi:"你好，我可以幫你挑選適合的展覽，先回答幾個簡單問題就好",botQ1:"你對哪個領域最有興趣？",botAll:"都想看",botQ2:"想去台灣的展覽，還是國外？",botTw:"台灣",botAbroad:"國外",botAny:"都可以",botQ3:"你是一般民眾，還是業界專業人士？",botPub:"一般民眾",botPro:"業界人士",botUnsure:"不確定",botQ4:"大概什麼時候想去？",bot3m:"三個月內",bot6m:"半年內",bot12m:"一年內",
+ botFound:n=>n?`幫你找到 ${n} 場符合的展覽：`:"目前沒有完全符合的展覽，可以放寬一點條件再試試",botApply:"套用到展覽列表",botAgain:"重新開始",botTour:"看網站導覽",botPh:"也可以直接輸入，例如：東京 輔具",botSend:"送出",botKw:(q,n)=>n?`和「${q}」有關的展覽有 ${n} 場：`:`找不到和「${q}」有關的展覽，換個關鍵字試試`,botOpen:"查看",botApplied:"已套用到展覽列表"});
+Object.assign(TX.en,{curView:"View",curDrag:"Drag",curOpen:"Open",qsTitle:"Quick actions",qsFav:"Save",qsUnfav:"Remove from saved",qsCmp:"Add to compare",qsUncmp:"Remove from compare",qsRem:"Set a reminder",qsSite:"Official site",qsCancel:"Cancel",dropHere:"Drop to compare",longTip:"Long-press a card to save or compare quickly",
+ tour:[["#ticker","Latest news","Fresh news on assistive tech, long-term care, telehealth and smart health, tap any item to read the source"],["#globe","Exhibition globe","The globe turns by itself, drag or pinch to explore, set your location to see what's nearest"],[".panel","Filters","Narrow down by time, place and field, or just search"],["#grid .card","Exhibition cards","Tap a card for registration and reminders, star to save, long-press on mobile for quick actions"],["#botBtn","Exhibition helper","Not sure where to start? The helper asks a few questions and picks shows for you"]],
+ tPrev:"Back",tNext:"Next",tDone:"Start exploring",tSkip:"Skip",tOf:(a,b)=>`${a} / ${b}`,
+ botBtn:"Helper",botTitle:"Exhibition helper",botHi:"Hi, I can help you pick the right exhibitions, just answer a few quick questions",botQ1:"Which field interests you most?",botAll:"All of them",botQ2:"Taiwan or abroad?",botTw:"Taiwan",botAbroad:"Abroad",botAny:"Either",botQ3:"Are you a member of the public or an industry professional?",botPub:"Public",botPro:"Professional",botUnsure:"Not sure",botQ4:"Roughly when would you like to go?",bot3m:"Within 3 months",bot6m:"Within 6 months",bot12m:"Within a year",
+ botFound:n=>n?`I found ${n} matching ${n===1?"exhibition":"exhibitions"}:`:"Nothing matches exactly yet, try loosening a filter",botApply:"Apply to the list",botAgain:"Start over",botTour:"Site tour",botPh:"Or type, e.g. Tokyo assistive",botSend:"Send",botKw:(q,n)=>n?`${n} ${n===1?"exhibition":"exhibitions"} related to “${q}”:`:`Nothing found for “${q}”, try another keyword`,botOpen:"Open",botApplied:"Applied to the list"});
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n||10)}catch(x){}};
+
+/* micro: ripple, burst, shake */
+document.addEventListener("pointerdown",e=>{if(reduce)return;const t=e.target.closest(".btn,.chip,.rem a,.rem button,.gps,.ghost2,.cchips button,.vseg button,.bq button");if(!t)return;const r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,sp=document.createElement("span");sp.className="rip";sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;if(getComputedStyle(t).position==="static")t.style.position="relative";t.style.overflow="hidden";t.appendChild(sp);setTimeout(()=>sp.remove(),650)},{passive:true});
+function burst(el){if(reduce||!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let i=0;i<10;i++){const p=document.createElement("i");p.className="bp";const a=i/10*Math.PI*2,d=26+Math.random()*16;p.style.cssText=`left:${cx}px;top:${cy}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;background:${i%2?"#f0c8aa":"#c0485a"}`;document.body.appendChild(p);setTimeout(()=>p.remove(),700)}el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");buzz(12)}
+function shake(el){if(!el)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");buzz([20,40,20])}
+
+/* parallax & scroll-driven */
+(()=>{if(reduce)return;const fr=$(".frame"),h1=$(".hero h1"),lg=$(".hlogo"),zh=$(".hero .zh"),ov=$(".oval"),heads=[...document.querySelectorAll(".sec-h h2")];let tk=false;
+  const run=()=>{tk=false;const y=scrollY,vh=innerHeight;
+    const hr=heads.map(hd=>hd.getBoundingClientRect().top),orr=ov.getBoundingClientRect().top;
+    if(y<vh*1.4){fr.style.transform=`translate3d(0,${y*-.06}px,0) scale(${1+y*.00008})`;h1.style.transform=`translate3d(0,${y*.22}px,0)`;h1.style.opacity=Math.max(0,1-y/(vh*.75));zh.style.transform=`translate3d(0,${y*.16}px,0)`;zh.style.opacity=Math.max(0,1-y/(vh*.6));lg.style.transform=`translate3d(0,${y*.28}px,0)`}
+    heads.forEach((hd,k)=>{const t=hr[k];if(t>vh+40||t<-200)return;const p=Math.min(1,Math.max(0,(vh-t)/(vh*.6)));hd.style.transform=`translate3d(${(1-p)*-24}px,0,0)`;hd.style.opacity=.35+.65*p});
+    if(orr<vh+40){const p=Math.min(1,Math.max(0,(vh-orr)/(vh*.8)));ov.style.transform=`scale(${.92+.08*p})`;ov.style.opacity=.4+.6*p}};
+  addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});run()})();
+
+/* cursor: native cursor kept, one hairline ring that follows with soft lag */
+if(fine){
+  const ring=document.createElement("div");ring.className="cring";ring.setAttribute("aria-hidden","true");ring.innerHTML="<span></span>";document.body.append(ring);document.documentElement.classList.add("ccur");
+  let mx=-100,my=-100,rx=-100,ry=-100,raf=0;const lab=ring.firstChild;
+  const DARK=".hero,.gwrap,.foot,nav,.drawer .head,.tray,.lb,.bot header,.tour .tspot";
+  const READ="p,dd,li,blockquote,.lead,.quote,.ans,h2,h3";
+  const step=()=>{raf=0;if(reduce){rx=mx;ry=my}else{rx+=(mx-rx)*.2;ry+=(my-ry)*.2}ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;if(Math.abs(mx-rx)>.1||Math.abs(my-ry)>.1)raf=requestAnimationFrame(step)};
+  addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;mx=e.clientX;my=e.clientY;ring.classList.remove("off");if(!raf)raf=requestAnimationFrame(step);
+    const t=e.target;let mode="",txt="";
+    if(t.closest("#gcv")){mode="big";txt=T("curDrag")}
+    else if(t.closest(".card .art,.tlr,#dHead img")){mode="big";txt=t.closest("#dHead")?"⤢":T("curView")}
+    else if(t.closest(".ttrack a,.nitem")){mode="big";txt=T("curOpen")}
+    else if(t.closest("a,button,select,label,summary,[role=button],[role=option],.card"))mode="hov";
+    else if(t.closest("input,textarea"))mode="read";
+    else if(t.closest(READ))mode="read";
+    if(ring.dataset.m!==mode)ring.dataset.m=mode;if(lab.textContent!==txt)lab.textContent=txt;
+    ring.classList.toggle("dk",!!t.closest(DARK)&&!t.closest(".drawer .body,.ttip,.qs-in"));
+    if(reduce)return;
+    const m=t.closest(".btn,.chip,.next,.gps,.vseg button,#botBtn,.totop");if(window.__mag&&window.__mag!==m){window.__mag.style.translate="";window.__mag=null}
+    if(m){window.__mag=m;const r=m.getBoundingClientRect();m.style.translate=`${(mx-r.left-r.width/2)*.14}px ${(my-r.top-r.height/2)*.22}px`}},{passive:true});
+  document.addEventListener("mouseleave",()=>ring.classList.add("off"));document.addEventListener("mouseenter",()=>ring.classList.remove("off"));
+  addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")ring.style.scale=".85"},{passive:true});addEventListener("pointerup",()=>{ring.style.scale=""},{passive:true});
+}
+
+
+/* gestures: long-press quick sheet, drag to compare, drawer swipes, globe pinch + buttons */
+function quickSheet(id){
+  const e=DATA.find(x=>x.id===id);if(!e)return;const url=safeUrl(e.url),s=$("#qsheet");buzz(18);
+  s.innerHTML=`<div class="qs-in" role="dialog" aria-label="${T("qsTitle")}"><b>${esc(NM(e))}</b><button type="button" data-q="fav">${favs.has(id)?"★ "+T("qsUnfav"):"☆ "+T("qsFav")}</button>${status(e)!=="ended"?`<button type="button" data-q="cmp">${CMP.includes(id)?T("qsUncmp"):"＋ "+T("qsCmp")}</button><button type="button" data-q="rem">⏰ ${T("qsRem")}</button>`:""}${url?`<a href="${esc(url)}" target="_blank" rel="noopener">↗ ${T("qsSite")}</a>`:""}<button type="button" data-q="x" class="qx">${T("qsCancel")}</button></div>`;
+  s.classList.add("open");
+  s.onclick=ev=>{const b=ev.target.closest("[data-q]");if(ev.target===s||b?.dataset.q==="x"){s.classList.remove("open");return}if(!b)return;const q=b.dataset.q;s.classList.remove("open");
+    if(q==="fav"){favs.has(id)?favs.delete(id):favs.add(id);saveFav();toast(favs.has(id)?T("t_fav"):T("t_unfav"));chips();cards();if(favs.has(id))burst($(`.star[data-star="${id}"]`))}
+    else if(q==="cmp"){if(toggleCmp(id))cards();else shake($("#tray"))}
+    else if(q==="rem"){openD(id);setTimeout(()=>$("#secRem")?.scrollIntoView({behavior:reduce?"auto":"smooth"}),450)}};
+}
+(()=>{let tm=null,sx=0,sy=0,fired=false;const g=$("#grid");
+  g.addEventListener("touchstart",e=>{const c=e.target.closest(".card");if(!c||e.target.closest("button"))return;fired=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY;c.classList.add("pressing");tm=setTimeout(()=>{fired=true;c.classList.remove("pressing");quickSheet(c.dataset.id)},480)},{passive:true});
+  const cancel=()=>{clearTimeout(tm);g.querySelectorAll(".pressing").forEach(n=>n.classList.remove("pressing"))};
+  g.addEventListener("touchmove",e=>{if(Math.hypot(e.touches[0].clientX-sx,e.touches[0].clientY-sy)>10)cancel()},{passive:true});
+  g.addEventListener("touchend",e=>{cancel();if(fired){e.preventDefault();fired=false}});
+  g.addEventListener("contextmenu",e=>{if(e.target.closest(".card")&&matchMedia("(pointer:coarse)").matches)e.preventDefault()});
+  if(fine){
+    g.addEventListener("dragstart",e=>{const c=e.target.closest(".card");if(!c)return;e.dataTransfer.setData("text/plain",c.dataset.id);e.dataTransfer.effectAllowed="copy";const t=$("#tray");t.classList.add("show","drop");if(!CMP.length)t.innerHTML=`<span class="tn">${T("dropHere")}</span>`});
+    g.addEventListener("dragend",()=>{$("#tray").classList.remove("drop","over");tray()});
+    const t=$("#tray");t.addEventListener("dragover",e=>{e.preventDefault();t.classList.add("over")});t.addEventListener("dragleave",()=>t.classList.remove("over"));
+    t.addEventListener("drop",e=>{e.preventDefault();const id=e.dataTransfer.getData("text/plain");t.classList.remove("over","drop");if(id&&!CMP.includes(id)){if(toggleCmp(id)){cards();burst(t);toast("＋ "+T("cmpAdd"))}else shake(t)}else tray()});
+  }
+})();
+(()=>{const dr=$("#drawer");let sx=0,sy=0,head=false,dx=0,dy=0;
+  dr.addEventListener("touchstart",e=>{head=!!e.target.closest("#dHead");sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=dy=0},{passive:true});
+  dr.addEventListener("touchmove",e=>{dx=e.touches[0].clientX-sx;dy=e.touches[0].clientY-sy;if(head&&Math.abs(dx)>Math.abs(dy)){const h=$("#dHead");if(h)h.style.transform=`translateX(${dx*.35}px)`}},{passive:true});
+  dr.addEventListener("touchend",()=>{const h=$("#dHead");if(h)h.style.transform="";if(head&&curId){if(dx<-70&&Math.abs(dy)<60){buzz(8);stepD(1)}else if(dx>70&&Math.abs(dy)<60){buzz(8);stepD(-1)}else if(dy>110&&Math.abs(dx)<60)closeD()}},{passive:true});
+})();
+(()=>{const w=$("#gl");if(!w)return;
+  w.insertAdjacentHTML("beforeend",`<div class="gzoom"><button type="button" data-z="1" aria-label="+">＋</button><button type="button" data-z="-1" aria-label="−">－</button></div>`);
+  const setK=k=>{G.k=Math.max(1,Math.min(12,k));G.pauseUntil=G.k>1?Infinity:performance.now()+3000;$("#gReset").hidden=G.k===1;G.dirty=true};
+  w.querySelector(".gzoom").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;setK(G.k*(+b.dataset.z>0?1.5:1/1.5))};
+  let d0=0,k0=1;w.addEventListener("touchstart",e=>{if(e.touches.length===2){d0=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);k0=G.k;G.drag=null}},{passive:true});
+  w.addEventListener("touchmove",e=>{if(e.touches.length===2&&d0){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);setK(k0*d/d0)}},{passive:false});
+  w.addEventListener("touchend",e=>{if(e.touches.length<2)d0=0},{passive:true});
+})();
+
+/* onboarding tour */
+let TI=0;
+function tour(start){
+  const steps=T("tour").filter(s=>document.querySelector(s[0])),o=$("#tour");if(start!=null)TI=start;
+  if(TI>=steps.length||TI<0){o.classList.remove("open");store.set("cxTour","1");return}
+  const [sel,ti,tx]=steps[TI],el=document.querySelector(sel);el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+  setTimeout(()=>{const r=el.getBoundingClientRect(),pad=8,sp=$("#tspot"),tip=$("#ttip");
+    sp.style.cssText=`left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${Math.min(r.height+pad*2,innerHeight*.7)}px`;
+    tip.innerHTML=`<small>${T("tOf")(TI+1,steps.length)}</small><b>${esc(ti)}</b><p>${esc(tx)}</p><div class="tb"><button type="button" class="linkbtn" data-t="skip">${T("tSkip")}</button><span></span>${TI?`<button type="button" class="btn ghost" data-t="prev">${T("tPrev")}</button>`:""}<button type="button" class="btn" data-t="next">${TI===steps.length-1?T("tDone"):T("tNext")}</button></div>`;
+    const below=r.bottom+16+200<innerHeight,tw=Math.min(360,innerWidth-24);tip.style.width=tw+"px";
+    tip.style.left=Math.max(12,Math.min(innerWidth-tw-12,r.left))+"px";tip.style.top=(below?Math.min(r.bottom+16,innerHeight-220):Math.max(12,r.top-16-tip.offsetHeight))+"px";
+    o.classList.add("open");tip.querySelector("[data-t=next]").focus()},reduce?0:450);
+}
+$("#tour").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;if(b.dataset.t==="skip"){TI=99;tour()}else{TI+=b.dataset.t==="next"?1:-1;tour()}};
+document.addEventListener("keydown",e=>{if($("#tour").classList.contains("open")&&e.key==="Escape"){TI=99;tour()}});
+addEventListener("resize",()=>{if($("#tour").classList.contains("open"))tour()});
+
+/* conversational helper */
+let BA={};
+function botSay(html,delay){const log=$("#botLog");const typ=document.createElement("div");typ.className="msg bm typing";typ.innerHTML="<i></i><i></i><i></i>";log.appendChild(typ);log.scrollTop=log.scrollHeight;
+  return new Promise(res=>setTimeout(()=>{typ.remove();const m=document.createElement("div");m.className="msg bm";m.innerHTML=html;log.appendChild(m);log.scrollTop=log.scrollHeight;res(m)},reduce?0:(delay??650)))}
+function userSay(t){const m=document.createElement("div");m.className="msg me";m.textContent=t;$("#botLog").appendChild(m);$("#botLog").scrollTop=1e9}
+const qr=(key,opts)=>`<div class="bq" data-k="${key}">${opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}">${esc(l)}</button>`).join("")}</div>`;
+async function botStart(){BA={};$("#botLog").innerHTML="";await botSay(esc(T("botHi")),400);await botSay(esc(T("botQ1"))+qr("cat",[...Object.keys(TX.zh.CATS).map(k=>[k,T("CATS")[k]]),["all",T("botAll")]]))}
+async function botResult(){
+  const lim={"3":90,"6":182,"12":366}[BA.when]||366;
+  const r=DATA.filter(e=>{const s=status(e);if(s==="ended")return false;if(BA.cat&&BA.cat!=="all"&&!e.cats.includes(BA.cat))return false;if(BA.region&&BA.region!=="any"&&e.region!==BA.region)return false;if(BA.aud==="public"&&e.reg?.aud==="pro")return false;if(!e.tba&&dayN(e.start)-dayN(today)>lim)return false;return true}).sort((a,b)=>a.start.localeCompare(b.start));
+  await botSay(`${esc(T("botFound")(r.length))}${r.slice(0,4).map(e=>`<button type="button" class="bres" data-open="${esc(e.id)}"><b>${esc(NM(e))}</b><small>${esc(when(e))}・${esc(F(e,"city"))}</small></button>`).join("")}`+qr("end",[...(r.length?[["apply",T("botApply")]]:[]),["again",T("botAgain")],["tour",T("botTour")]]),800);
+}
+$("#botLog").addEventListener("click",async e=>{
+  const o=e.target.closest("[data-open]");if(o){openD(o.dataset.open);return}
+  const b=e.target.closest(".bq button");if(!b||b.closest(".bq").classList.contains("used"))return;const box=b.closest(".bq"),k=box.dataset.k,v=b.dataset.v;box.classList.add("used");b.classList.add("pick");userSay(b.textContent);
+  if(k==="cat"){BA.cat=v;await botSay(esc(T("botQ2"))+qr("region",[["domestic",T("botTw")],["intl",T("botAbroad")],["any",T("botAny")]]))}
+  else if(k==="region"){BA.region=v;await botSay(esc(T("botQ3"))+qr("aud",[["public",T("botPub")],["pro",T("botPro")],["any",T("botUnsure")]]))}
+  else if(k==="aud"){BA.aud=v;await botSay(esc(T("botQ4"))+qr("when",[["3",T("bot3m")],["6",T("bot6m")],["12",T("bot12m")]]))}
+  else if(k==="when"){BA.when=v;await botResult()}
+  else if(k==="end"){if(v==="again")botStart();else if(v==="tour"){$("#bot").classList.remove("open");tour(0)}else{S.cats=BA.cat&&BA.cat!=="all"?new Set([BA.cat]):new Set();S.region=BA.region==="domestic"||BA.region==="intl"?BA.region:"all";S.aud=BA.aud==="public"?"public":"all";S.status="active";S.favOnly=false;S.shown=9;update();$("#bot").classList.remove("open");$("#list").scrollIntoView({behavior:reduce?"auto":"smooth"});toast(T("botApplied"))}}
+});
+$("#botForm").onsubmit=async e=>{e.preventDefault();const q=$("#botIn").value.trim();if(!q){shake($("#botIn"));return}$("#botIn").value="";userSay(q);
+  const ws=q.toLowerCase().split(/[\s,，、]+/).filter(Boolean);const hay=x=>{const en=x.i18n?.en||{};return (x.name+x.en+x.city+x.country+x.venue+x.desc+(en.name||"")+(en.city||"")+(en.country||"")+x.cats.map(c=>TX.zh.CATS[c]+TX.en.CATS[c]).join("")).toLowerCase()};
+  const r=DATA.filter(x=>status(x)!=="ended"&&ws.every(w=>hay(x).includes(w)));
+  await botSay(esc(T("botKw")(q,r.length))+r.slice(0,4).map(x=>`<button type="button" class="bres" data-open="${esc(x.id)}"><b>${esc(NM(x))}</b><small>${esc(when(x))}・${esc(F(x,"city"))}</small></button>`).join(""))};
+function botUI(){$("#botBtn").innerHTML=`<span class="bdot"></span>${T("botBtn")}`;$("#botHead").textContent=T("botTitle");$("#botIn").placeholder=T("botPh");$("#botSendB").textContent=T("botSend")}
+$("#botBtn").onclick=()=>{const b=$("#bot"),open=!b.classList.contains("open");b.classList.toggle("open",open);$("#botBtn").setAttribute("aria-expanded",open);if(open&&!$("#botLog").children.length)botStart();if(open)setTimeout(()=>$("#botIn").focus({preventScroll:true}),300)};
+$("#botX").onclick=()=>{$("#bot").classList.remove("open");$("#botBtn").setAttribute("aria-expanded","false")};
+
+/* ---------- polish: back to top, scrollspy, shortcut ---------- */
+$("#toTop").onclick=()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+$("#toTop").setAttribute("aria-label",L==="en"?"Back to top":"回到頂部");
+const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){document.querySelectorAll("nav .l a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
+["about","list","foot"].forEach(id=>{const n=document.getElementById(id);if(n)spy.observe(n)});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|select|textarea/i.test(document.activeElement.tagName)&&!$("#drawer").classList.contains("open")){e.preventDefault();$("#list").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(()=>$("#q").focus({preventScroll:true}),350)}});
+/* ---------- v7: dark mode, autocomplete, lightbox, drawer tabs, read aloud, feedback, faq ---------- */
+Object.assign(TX.zh,{dmLabOn:"淺色閱讀",dmLabOff:"深色閱讀",dmOn:"切換成淺色模式",dmOff:"切換成深色模式",t_dark:"已切換成深色模式",t_light:"已切換成淺色模式",
+ acExpo:"展覽",acPlace:"城市與國家",acCat:"領域",acNone:"沒有符合的建議，按 Enter 直接搜尋",acCity:n=>n+" 場展覽",acCatS:"篩選這個領域",
+ tabInfo:"基本資訊",tabAcc:"交通",tabReg:"報名",tabBooth:"攤位",tabPrep:"準備",tabRem:"提醒",
+ ttsPlay:"朗讀",ttsStop:"停止",ttsPause:"暫停",ttsResume:"繼續",ttsAria:"朗讀這場展覽的重點",t_ttsBusy:"目前無法朗讀，請稍後再試",t_ttsWait:"朗讀次數有點多，請稍等一下再試",
+ ttsDate:"展期",ttsPlace:"地點",ttsReg:"報名方式",ttsFee:"費用",
+ fbQ:"這個資訊有幫助嗎",fbUp:"有幫助",fbDown:"需要改進",fbWhy:"哪裡需要改進",fbR:{date:"日期或地點",reg:"報名資訊",booth:"攤位資訊",other:"其他"},
+ fbThanks:"謝謝你的回饋，我們會參考它持續修正資料",fbLocal:"謝謝你，目前的檢視模式無法把回饋送出，只記錄在你的瀏覽器裡",fbOwn:(u,d)=>`站長檢視・有幫助 ${u}・需要改進 ${d}`,
+ lbZoom:"點擊放大",lbClose:"關閉",lbPrev:"上一張",lbNext:"下一張",
+ faqH:"常見問題",faqHint:"第一次使用，先從這裡開始",
+ FAQ:[
+  ["展覽資料從哪裡來","每一筆都取自主辦單位官方網站或官方公告，詳情頁都附上官方連結；不同來源的日期若有出入，一律以主辦單位最新公告為準"],
+  ["資料多久更新一次","展覽資料每週自動核對一次官方來源，新聞跑馬燈每天更新；網頁開著的時候，新資料也會即時同步進來，不用重新整理"],
+  ["怎麼設定展覽提醒","打開任一場展覽，在「提醒」區選擇要提醒的事項，例如報名截止或開展日，就能一鍵加入 Google 日曆、Outlook、LINE 或 Apple 提醒事項，也可以直接複製文字"],
+  ["為什麼 Apple 提醒事項要先設定","網頁沒辦法直接寫入 iPhone 的提醒事項，需要先安裝一次「加入展覽提醒」捷徑；裝好之後，每次只要點一下就會自動加入"],
+  ["我的定位會被保存或上傳嗎","只有在你同意之後才會取得定位，用途是找出離你最近的展覽；位置只存在你自己的瀏覽器裡，不會上傳；不同意也沒關係，可以從國家再到城市自己挑選"],
+  ["一般民眾可以去參觀嗎","每場展覽的參觀對象不同，有些只開放業界人士；詳情頁會標示「一般民眾可參觀」或「限業界人士」，並整理報名方式、費用與需要攜帶的證件"],
+  ["攤位資訊為什麼有些展覽沒有","我們只列出能在官方展商名單或官方新聞稿查證的攤位，查不到就不列，避免提供錯誤資訊；有官方完整名單的展覽，會附上名單連結"],
+  ["展覽照片從哪裡來","每張照片都標示來源與拍攝年度，沒有合法使用依據的照片不會上架；還沒有照片的展覽，會以「領域示意圖」呈現"]]});
+Object.assign(TX.en,{dmLabOn:"Light",dmLabOff:"Dark",dmOn:"Switch to light mode",dmOff:"Switch to dark mode",t_dark:"Dark mode on",t_light:"Light mode on",
+ acExpo:"Exhibitions",acPlace:"Cities and countries",acCat:"Fields",acNone:"No suggestions, press Enter to search",acCity:n=>n+(n>1?" shows":" show"),acCatS:"Filter this field",
+ tabInfo:"Overview",tabAcc:"Getting there",tabReg:"Register",tabBooth:"Booths",tabPrep:"Prepare",tabRem:"Remind",
+ ttsPlay:"Listen",ttsStop:"Stop",ttsPause:"Pause",ttsResume:"Resume",ttsAria:"Read this exhibition aloud",t_ttsBusy:"Reading aloud is not available right now",t_ttsWait:"Too many requests, please try again shortly",
+ ttsDate:"Dates",ttsPlace:"Venue",ttsReg:"How to register",ttsFee:"Fee",
+ fbQ:"Was this information helpful",fbUp:"Helpful",fbDown:"Needs work",fbWhy:"What needs work",fbR:{date:"Dates or venue",reg:"Registration",booth:"Booths",other:"Other"},
+ fbThanks:"Thank you, your feedback helps us keep the data accurate",fbLocal:"Thank you, feedback cannot be sent in this viewing mode, so it is kept in your browser only",fbOwn:(u,d)=>`Owner view · helpful ${u} · needs work ${d}`,
+ lbZoom:"Tap to enlarge",lbClose:"Close",lbPrev:"Previous",lbNext:"Next",
+ faqH:"FAQ",faqHint:"New here, start with these",
+ FAQ:[
+  ["Where does the data come from","Every entry comes from the organizer's official website or announcement, and each detail page links to it; if sources disagree on dates, the organizer's latest notice wins"],
+  ["How often is it updated","Exhibition data is checked against official sources every week and the news ticker updates daily; while the page is open, new data syncs in live without a reload"],
+  ["How do I set a reminder","Open any exhibition, choose what to be reminded of in the Remind section, such as the registration deadline or opening day, then add it to Google Calendar, Outlook, LINE or Apple Reminders, or copy the text"],
+  ["Why does Apple Reminders need a setup step","A web page cannot write to iPhone Reminders directly, so you install the “加入展覽提醒” shortcut once; after that, one tap adds the reminder"],
+  ["Is my location stored or uploaded","Location is read only after you agree, to find the exhibitions nearest you; it stays in your own browser and is never uploaded, and if you decline you can pick a country and city yourself"],
+  ["Can the general public attend","It depends on the show, some are trade only; each detail page marks it as open to the public or trade only, with how to register, fees and what ID to bring"],
+  ["Why do some shows have no booth list","We only list booths we can verify in official exhibitor lists or press releases, and leave out anything we cannot confirm; where an official full list exists, we link to it"],
+  ["Where do the photos come from","Every photo carries its source and year, and photos without a lawful basis for use are not published; shows without photos use a labelled field illustration"]]});
+
+/* dark mode */
+(()=>{const b=$("#dmBtn");const set=(on,anim)=>{const h=document.documentElement;if(anim&&!reduce){h.classList.add("dk-anim");setTimeout(()=>h.classList.remove("dk-anim"),600)}h.classList.toggle("dark",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",T(on?"dmOn":"dmOff"));b.title=T(on?"dmOn":"dmOff");{const l=b.querySelector(".dl");if(l)l.textContent=T(on?"dmLabOn":"dmLabOff")}store.set("cxDark",on?"1":"0")};
+  const saved=store.get("cxDark");set(saved?saved==="1":!!matchMedia("(prefers-color-scheme: dark)").matches,false);
+  b.onclick=()=>{const on=!document.documentElement.classList.contains("dark");set(on,true);toast(T(on?"t_dark":"t_light"))};
+  window.dmLabel=()=>{const on=document.documentElement.classList.contains("dark");{const l=b.querySelector(".dl");if(l)l.textContent=T(on?"dmLabOn":"dmLabOff")}b.setAttribute("aria-label",T(on?"dmOn":"dmOff"));b.title=T(on?"dmOn":"dmOff")}})();
+
+/* faq accordion */
+function faq(){const box=$("#faqList");const open=[...box.querySelectorAll(".qa.open")].map(n=>n.dataset.i);
+  box.innerHTML=T("FAQ").map(([q,a],i)=>`<div class="qa${open.includes(String(i))?" open":""}" data-i="${i}"><button type="button" id="fq${i}" aria-expanded="${open.includes(String(i))}" aria-controls="fa${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span>${esc(q)}</span><span class="pm" aria-hidden="true"></span></button><div class="ans" id="fa${i}" role="region" aria-labelledby="fq${i}"><div><p>${esc(a)}</p></div></div></div>`).join("")}
+$("#faqList").addEventListener("click",ev=>{const b=ev.target.closest(".qa>button");if(!b)return;const q=b.parentElement,on=!q.classList.contains("open");q.classList.toggle("open",on);b.setAttribute("aria-expanded",on)});
+$("#faqList").addEventListener("keydown",ev=>{const bs=[...$("#faqList").querySelectorAll(".qa>button")],i=bs.indexOf(document.activeElement);if(i<0)return;let j=-1;if(ev.key==="ArrowDown")j=(i+1)%bs.length;else if(ev.key==="ArrowUp")j=(i-1+bs.length)%bs.length;else if(ev.key==="Home")j=0;else if(ev.key==="End")j=bs.length-1;if(j>=0){ev.preventDefault();bs[j].focus()}});
+
+/* search autocomplete */
+(()=>{const q=$("#q"),ac=$("#ac");let items=[],sel=-1;
+  const norm=s=>String(s||"").toLowerCase();
+  const hi=(s,k)=>{const i=norm(s).indexOf(norm(k));return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+k.length))+"</mark>"+esc(s.slice(i+k.length))};
+  const close=()=>{ac.classList.remove("open");q.setAttribute("aria-expanded","false");q.removeAttribute("aria-activedescendant");sel=-1};
+  const build=()=>{const k=q.value.trim();if(!k){close();return}
+    const ex=DATA.filter(e=>[NM(e),SUB(e),e.name,e.en,F(e,"org")].some(v=>norm(v).includes(norm(k)))).sort((a,b)=>{const r=x=>({ongoing:0,upcoming:1,tba:2,ended:3})[status(x)];return r(a)-r(b)||a.start.localeCompare(b.start)}).slice(0,5);
+    const pm=new Map();DATA.forEach(e=>{[[F(e,"city"),"city"],[F(e,"country"),"country"]].forEach(([v,t])=>{if(v&&norm(v).includes(norm(k))){const m=pm.get(v)||{v,t,n:0};m.n++;pm.set(v,m)}})});
+    const pl=[...pm.values()].sort((a,b)=>b.n-a.n).slice(0,4);
+    const ct=Object.entries(T("CATS")).filter(([c,n])=>norm(n).includes(norm(k))||norm(TX.en.CATS[c]).includes(norm(k))||norm(TX.zh.CATS[c]).includes(norm(k)));
+    items=[...ex.map(e=>({k:"e",id:e.id,h:hi(NM(e),k),s:md(e.start)})),...pl.map(p=>({k:"p",v:p.v,h:hi(p.v,k),s:T("acCity")(p.n)})),...ct.map(([c,n])=>({k:"c",c,h:hi(n,k),s:T("acCatS")}))];
+    let html="",n=0;const grp=(lab,kk,ico)=>{const l=items.filter(x=>x.k===kk);if(!l.length)return;html+=`<div class="grp">${lab}</div>`+l.map(x=>`<button type="button" role="option" id="ac${n}" data-n="${n++}" aria-selected="false"><span class="ico">${ico}</span><span>${x.h}</span><small>${esc(x.s)}</small></button>`).join("")};
+    grp(T("acExpo"),"e","◆");grp(T("acPlace"),"p","⌖");grp(T("acCat"),"c","#");
+    items=[...items.filter(x=>x.k==="e"),...items.filter(x=>x.k==="p"),...items.filter(x=>x.k==="c")];
+    ac.innerHTML=html||`<div class="none">${T("acNone")}</div>`;ac.classList.add("open");q.setAttribute("aria-expanded","true");sel=-1};
+  const mark=()=>{ac.querySelectorAll("[data-n]").forEach(b=>b.setAttribute("aria-selected",+b.dataset.n===sel));if(sel>=0){q.setAttribute("aria-activedescendant","ac"+sel);$("#ac"+sel)?.scrollIntoView({block:"nearest"})}else q.removeAttribute("aria-activedescendant")};
+  const pick=i=>{const x=items[i];if(!x)return;close();
+    if(x.k==="e"){openD(x.id)}
+    else if(x.k==="p"){q.value=x.v;S.q=x.v;S.shown=9;$("#sbox").classList.add("has");cards()}
+    else{q.value="";S.q="";$("#sbox").classList.remove("has");S.cats.add(x.c);S.shown=9;update()}};
+  q.addEventListener("input",build);q.addEventListener("focus",()=>{const r=$("#sbox").getBoundingClientRect();if(r.top>innerHeight*.42)scrollBy({top:r.top-110,behavior:reduce?"auto":"smooth"});if(q.value.trim())build()});
+  q.addEventListener("keydown",ev=>{const open=ac.classList.contains("open"),n=items.length;
+    if(ev.key==="ArrowDown"){ev.preventDefault();if(!open)build();else if(n){sel=(sel+1)%n;mark()}}
+    else if(ev.key==="ArrowUp"&&open&&n){ev.preventDefault();sel=(sel-1+n)%n;mark()}
+    else if(ev.key==="Enter"){if(open&&sel>=0){ev.preventDefault();pick(sel)}else close()}
+    else if(ev.key==="Escape"&&open){ev.preventDefault();ev.stopPropagation();close()}});
+  ac.addEventListener("mousedown",ev=>ev.preventDefault());
+  ac.addEventListener("click",ev=>{const b=ev.target.closest("[data-n]");if(b)pick(+b.dataset.n)});
+  ac.addEventListener("mousemove",ev=>{const b=ev.target.closest("[data-n]");if(b&&+b.dataset.n!==sel){sel=+b.dataset.n;mark()}});
+  q.addEventListener("blur",()=>setTimeout(close,120));
+  window.acClose=close})();
+
+/* lightbox */
+const LB={list:[],i:0,open:false};
+function lbList(e){if(!e)return[];if(!/^\/_blob\//.test(e.img||"")&&(e.gallery||[]).length)return e.gallery.map(g=>({src:g.src,alt:L==="en"&&g.altEn?g.altEn:g.alt||"",cap:galCredit(g)}));
+  const im=$("#dHead img");if(!im)return[];const lbl=$("#dHead .ilbl")?.textContent||"";
+  return [{src:im.getAttribute("src"),alt:im.alt||"",cap:/^\/_blob\//.test(e.img||"")&&(e.imgMeta?.credit||e.imgMeta?.sourceUrl)?`${T("credit")}：${safeUrl(e.imgMeta.sourceUrl)?`<a href="${esc(e.imgMeta.sourceUrl)}" target="_blank" rel="noopener">${esc(e.imgMeta.credit||e.imgMeta.sourceUrl)}</a>`:esc(e.imgMeta.credit)}・${esc(lbl)}`:esc(lbl)}]}
+function lbShow(i,dir){const n=LB.list.length;if(!n)return;LB.i=(i+n)%n;const it=LB.list[LB.i],im=$("#lbImg");
+  const go=()=>{im.src=it.src;im.alt=it.alt;$("#lbCap").innerHTML=(n>1?`<b>${LB.i+1} / ${n}</b>`:"")+it.cap;requestAnimationFrame(()=>im.classList.remove("sw"))};
+  if(dir&&!reduce){im.classList.add("sw");setTimeout(go,180)}else go();
+  $("#lbP").hidden=$("#lbN").hidden=n<2}
+function lbOpen(e,i){LB.list=lbList(e);if(!LB.list.length)return;const cr=document.querySelector(".cring");if(cr){cr.dataset.m="";cr.firstChild.textContent=""}LB.open=true;LB.back=document.activeElement;$("#lbX").setAttribute("aria-label",T("lbClose"));$("#lbP").setAttribute("aria-label",T("lbPrev"));$("#lbN").setAttribute("aria-label",T("lbNext"));lbShow(i||0);$("#lb").classList.add("open");$("#lbX").focus()}
+function lbClose(){if(!LB.open)return;LB.open=false;$("#lb").classList.remove("open");LB.back?.focus?.()}
+$("#lbX").onclick=lbClose;$("#lbP").onclick=()=>lbShow(LB.i-1,-1);$("#lbN").onclick=()=>lbShow(LB.i+1,1);
+$("#lb").addEventListener("click",ev=>{if(ev.target.id==="lbFig"||ev.target.id==="lb")lbClose()});
+addEventListener("keydown",ev=>{if(!LB.open)return;if(ev.key==="Escape"){ev.preventDefault();ev.stopImmediatePropagation();lbClose()}else if(ev.key==="ArrowRight"){ev.stopImmediatePropagation();lbShow(LB.i+1,1)}else if(ev.key==="ArrowLeft"){ev.stopImmediatePropagation();lbShow(LB.i-1,-1)}else if(ev.key==="Tab"){const f=[...$("#lb").querySelectorAll("button:not([hidden]),a")];const a=f.indexOf(document.activeElement);ev.preventDefault();f[(a+(ev.shiftKey?-1:1)+f.length)%f.length].focus()}},true);
+(()=>{let sx=0,sy=0;const f=$("#lbFig");f.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  f.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)lbShow(LB.i+(dx<0?1:-1),dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))lbClose()},{passive:true})})();
+
+/* read aloud */
+let TTS=null,ttsState="idle";
+function ttsLines(e){const R=e.reg||{},o=[];const p=s=>nd(String(s||"")).trim();
+  o.push({text:p(NM(e)),id:"t"});
+  o.push({text:`${T("ttsDate")}，${when(e)}；${T("ttsPlace")}，${F(e,"venue")}，${F(e,"city")}，${F(e,"country")}`.replace(/，/g,L==="en"?", ":"，").replace(/；/g,L==="en"?". ":"；"),id:"w"});
+  const d=p(F(e,"desc"));if(d)o.push({text:d.slice(0,1800),id:"d"});
+  if(status(e)!=="ended"){const how=p(RF(e,"how")),fee=p(RF(e,"fee"));if(how||fee)o.push({text:[how&&`${T("ttsReg")}，${how}`,fee&&`${T("ttsFee")}，${fee}`].filter(Boolean).join(L==="en"?". ":"；").slice(0,1900),id:"r"})}
+  return o.filter(x=>x.text)}
+function ttsUI(){const b=$("#ttsB"),p=$("#ttsP");if(!b)return;if(!TTS){b.hidden=true;if(p)p.hidden=true;return}b.hidden=false;
+  const on=ttsState!=="idle";b.setAttribute("aria-pressed",on);b.innerHTML=`<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${on?T("ttsStop"):T("ttsPlay")}`;b.setAttribute("aria-label",on?T("ttsStop"):T("ttsAria"));
+  if(p){p.hidden=!on;p.textContent=ttsState==="paused"?T("ttsResume"):T("ttsPause")}}
+(async()=>{if(!window.claude||!claude.use)return;try{const t=await claude.use("tts");if(!t)return;TTS=t;t.onState(({state,reason})=>{ttsState=state;if(state==="idle"&&(reason==="not_granted"||reason==="unavailable"))TTS=null;ttsUI()});ttsUI()}catch(x){}})();
+function ttsToggle(e){if(!TTS)return;if(ttsState!=="idle"){TTS.stop().catch(()=>{});return}
+  TTS.speak(ttsLines(e),{language:L==="en"?"en":"zh-TW"}).catch(err=>{const c=err?.code;if(c==="not_granted"||c==="unavailable"){TTS=null;ttsUI()}else if(c==="rate_limited")toast(T("t_ttsWait"));else if(c==="busy"||c==="upstream_error"||c==="no_gesture")toast(T("t_ttsBusy"))})}
+function ttsStop(){if(TTS&&ttsState!=="idle")TTS.stop().catch(()=>{})}
+
+/* feedback */
+let FBV={};try{FBV=JSON.parse(store.get("cxFbV")||"{}")||{}}catch(x){}
+let FBAGG=null,FBSUB=false,USERID=null;
+async function fbSend(){if(!DB)return false;try{if(!USERID){const u=await claude.use("user");USERID=u?await u.id():null}if(!USERID)return false;await DB.doc("feedback/"+USERID).set({v:FBV,at:new Date().toISOString()});return true}catch(x){return false}}
+function fbSub(){if(FBSUB||!DB)return;FBSUB=true;try{DB.collection("feedback").onSnapshot(s=>{const a={};s.docs.forEach(d=>{const v=(d.data()||{}).v;if(v&&typeof v==="object")Object.entries(v).forEach(([id,o])=>{const r=a[id]||(a[id]={up:0,down:0});if(o&&o.r==="up")r.up++;else if(o&&o.r==="down")r.down++})});FBAGG=a;fbOwn()},()=>{FBAGG=null})}catch(x){}}
+function fbOwn(){const b=$("#fbOwn");if(!b||!curId)return;const a=FBAGG?.[curId];if(!FBAGG){b.hidden=true;return}b.hidden=false;b.textContent=T("fbOwn")(a?.up||0,a?.down||0)}
+function fbHtml(e){const v=FBV[e.id]||{};return `<div class="fb" id="fbBox"><p>${T("fbQ")}</p><div class="fbb"><button type="button" data-fb="up" aria-pressed="${v.r==="up"}">${T("fbUp")}</button><button type="button" data-fb="down" aria-pressed="${v.r==="down"}">${T("fbDown")}</button></div>
+  <div class="why" id="fbWhy" ${v.r==="down"?"":"hidden"}><span class="fbmsg" style="flex-basis:auto;margin-right:4px">${T("fbWhy")}</span>${Object.entries(T("fbR")).map(([k,n])=>`<button type="button" data-fw="${k}" aria-pressed="${(v.w||[]).includes(k)}">${n}</button>`).join("")}</div>
+  <p class="fbmsg" id="fbMsg" aria-live="polite"></p><div class="fbown" id="fbOwn" hidden></div></div>`}
+function fbWire(e){const box=$("#fbBox");if(!box)return;fbSub();fbOwn();
+  box.onclick=async ev=>{const b=ev.target.closest("[data-fb],[data-fw]");if(!b)return;const cur=FBV[e.id]||{};
+    if(b.dataset.fb){const r=b.dataset.fb;FBV[e.id]=cur.r===r?null:{r,w:r==="down"?(cur.w||[]):[]};if(!FBV[e.id])delete FBV[e.id];if(FBV[e.id]?.r==="up")burst(b)}
+    else{const w=new Set(cur.w||[]);w.has(b.dataset.fw)?w.delete(b.dataset.fw):w.add(b.dataset.fw);FBV[e.id]={r:"down",w:[...w]}}
+    store.set("cxFbV",JSON.stringify(FBV));const v=FBV[e.id]||{};
+    box.querySelectorAll("[data-fb]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.fb===v.r));box.querySelectorAll("[data-fw]").forEach(x=>x.setAttribute("aria-pressed",(v.w||[]).includes(x.dataset.fw)));$("#fbWhy").hidden=v.r!=="down";
+    const ok=await fbSend();const m=$("#fbMsg");if(m&&curId===e.id)m.textContent=v.r?(ok?T("fbThanks"):T("fbLocal")):""}}
+
+/* drawer: tabs + scrollspy + lightbox hook */
+let spyOff=null;
+function enhanceD(id){const e=DATA.find(x=>x.id===id);const body=$("#dBody .body");if(!e||!body||!$("#dHead"))return;
+  {const dl=body.querySelector(".dl");if(dl&&!body.querySelector("#secAcc")&&status(e)!=="ended")dl.insertAdjacentHTML("afterend",accHtml(e));if(dl&&!body.querySelector("#secDual")&&status(e)!=="ended")dl.insertAdjacentHTML("afterend",dualHtml(e));const ac=body.querySelector("#secAcc");if(ac&&!body.querySelector("#secIntel"))ac.insertAdjacentHTML("afterend",intelHtml(e))}
+  const secs=[...body.querySelectorAll(":scope > .sec")];const st=status(e);
+  const ids=[["dTitle","tabInfo"],...($("#secDual")?[["secDual","tabDual"]]:[]),...($("#secAcc")?[["secAcc","tabAcc"]]:[]),...($("#secIntel")?[["secIntel","tabIntel"]]:[]),["secReg","tabReg"]];secs.forEach(s=>{if(s.id)return;const h=s.querySelector("h3")?.textContent||"";if(h.startsWith(T("secBooth")))s.id="secBooth";else if(h.startsWith(T("secPrep")))s.id="secPrep"});
+  if($("#secBooth"))ids.push(["secBooth","tabBooth"]);if($("#secPrep"))ids.push(["secPrep","tabPrep"]);if($("#secRem"))ids.push(["secRem","tabRem"]);
+  const nav=document.createElement("nav");nav.className="dtabs";nav.setAttribute("aria-label",L==="en"?"Sections":"段落");
+  nav.innerHTML=ids.map(([s,k],i)=>`<a href="#${s}" data-s="${s}" aria-current="${i===0}">${T(k)}</a>`).join("")+`<button type="button" class="tts" id="ttsB" hidden></button><button type="button" class="tts2" id="ttsP" hidden></button>`;
+  $("#dHead").after(nav);
+  nav.onclick=ev=>{const a=ev.target.closest("[data-s]");if(a){ev.preventDefault();$("#"+a.dataset.s)?.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}};
+  $("#ttsB").onclick=()=>ttsToggle(e);$("#ttsP").onclick=()=>{if(!TTS)return;(ttsState==="paused"?TTS.resume():TTS.pause()).catch(()=>{})};ttsUI();
+  body.insertAdjacentHTML("beforeend",fbHtml(e));const note=body.querySelector(":scope > p.note:last-of-type");if(note)body.append(note);fbWire(e);
+  const dr=$("#drawer");spyOff?.();const spy=()=>{const top=nav.getBoundingClientRect().bottom+24;let cur=ids[0][0];ids.forEach(([s])=>{const n=$("#"+s);if(n&&n.getBoundingClientRect().top<=top)cur=s});if(dr.scrollTop+dr.clientHeight>=dr.scrollHeight-4)cur=ids[ids.length-1][0];nav.querySelectorAll("[data-s]").forEach(a=>{const on=a.dataset.s===cur;if((a.getAttribute("aria-current")==="true")!==on){a.setAttribute("aria-current",on);if(on)a.scrollIntoView({block:"nearest",inline:"nearest"})}})};
+  let tk=0;const h=()=>{if(!tk){tk=requestAnimationFrame(()=>{tk=0;spy()})}};dr.addEventListener("scroll",h,{passive:true});spyOff=()=>dr.removeEventListener("scroll",h);
+  const head=$("#dHead");const im=head.querySelector("img");if(im){im.classList.add("zoomable");if(!head.querySelector(".zhint"))head.insertAdjacentHTML("beforeend",`<span class="zhint">⤢ ${T("lbZoom")}</span>`)}
+  head.onclick=ev=>{if(ev.target.closest("button"))return;if(head.querySelector("img"))lbOpen(e,GI)}}
+{const _o=openD;openD=function(id,gi){const was=curId;_o(id,gi);if(was!==id)ttsStop();enhanceD(id)}}
+{const _c=closeD;closeD=function(){if(LB.open)return;ttsStop();spyOff?.();_c()}}
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&$("#drawer").classList.contains("open")&&!LB.open&&ttsState!=="idle")ev.preventDefault()},true);
+
+$("#dBody").addEventListener("click",ev=>{const b=ev.target.closest("[data-goto]");if(b)openD(b.dataset.goto)});
+(()=>{const lk=document.querySelector(".lockup.hlogo"),nv=$("#nav");if(!lk||!nv)return;nv.classList.remove("brand");new IntersectionObserver(es=>nv.classList.toggle("brand",!es[0].isIntersecting),{rootMargin:"-70px 0px 0px 0px"}).observe(lk)})();
+/* dual-track summary: built only from verified fields (reg, booths, exhibitor list) and sourced tracks */
+Object.assign(TX.zh,{tabDual:"速讀",dualH:"重點速讀",famH:"給照護家屬",famS:"看展指南",proH:"給醫護與機構",proS:"專業情報",hiL:"必看亮點",tipL:"貼心提醒",infoL:"專業資訊",
+ famPro:"這場只開放業界人士，一般民眾與家屬無法入場",noHi:"主辦單位公布展區重點後，這裡會自動補上",noTip:"官方尚未公布更多參觀細節",exList:"官方參展商完整名單",srcL:"來源",
+ fFee:"費用",fHours:"開放時間",fAge:"年齡限制",fHow:"入場方式",fBring:"記得帶",fDl:"報名截止"});
+Object.assign(TX.en,{tabDual:"Quick read",dualH:"Quick read",famH:"For families & carers",famS:"Visitor guide",proH:"For clinicians & providers",proS:"Professional brief",hiL:"Don't miss",tipL:"Good to know",infoL:"Professional info",
+ famPro:"Trade visitors only, the public and families cannot enter",noHi:"Highlights will appear here once the organiser publishes them",noTip:"No further visitor details published yet",exList:"Official full exhibitor list",srcL:"source",
+ fFee:"Fee",fHours:"Hours",fAge:"Age",fHow:"Entry",fBring:"Bring",fDl:"Deadline"});
+function dualHtml(e){const R=e.reg||{},tr=e.tracks||{},a=R.aud,li=(t,u)=>`<li>${esc(t)}${safeUrl(u)?` <a class="src" href="${esc(u)}" target="_blank" rel="noopener">${T("srcL")}</a>`:""}</li>`;
+  const tx=x=>L==="en"&&x.tEn?x.tEn:x.t;const bt=b=>`${L==="en"?(b.en||b.name):b.name}${b.booth?`・${b.booth}`:""}${(L==="en"?b.noteEn:b.note)?`，${L==="en"?b.noteEn:b.note}`:""}`;
+  const booths=(e.booths||[]).slice(0,4);
+  const famHi=(tr.family?.hi||[]).map(x=>li(tx(x),x.src)).join("")||(a==="public"?booths.map(b=>li(bt(b),b.src)).join(""):"");
+  const famTip=[...(tr.family?.tips||[]).map(x=>li(tx(x),x.src)),...[["fFee","fee"],["fHours","hours"],["fAge","age"]].filter(([,k])=>RF(e,k)).map(([l,k])=>`<li><b>${T(l)}</b>${esc(nd(RF(e,k)))}</li>`),...(RF(e,"tips")?[`<li>${esc(nd(RF(e,"tips")))}</li>`]:[])].join("");
+  const proHi=(tr.pro?.hi||[]).map(x=>li(tx(x),x.src)).join("")||booths.map(b=>li(bt(b),b.src)).join("");
+  const bring=(RF(e,"bring")||[]).map(nd).join(L==="en"?", ":"、");
+  const proInfo=[...(tr.pro?.info||[]).map(x=>li(tx(x),x.src)),...(RF(e,"how")?[`<li><b>${T("fHow")}</b>${esc(nd(RF(e,"how")))}</li>`]:[]),...(bring?[`<li><b>${T("fBring")}</b>${esc(bring)}</li>`]:[]),...(R.deadline?[`<li><b>${T("fDl")}</b>${esc(fmtD(R.deadline))}</li>`]:[])].join("");
+  const ex=safeUrl(e.exhibitorsUrl)?`<a class="linkbtn" href="${esc(e.exhibitorsUrl)}" target="_blank" rel="noopener">${T("exList")} ↗</a>`:"";
+  const col=(cls,h,sub,blocks)=>`<div class="dcard ${cls}"><div class="dh"><b>${h}</b><span>${sub}</span></div>${blocks}</div>`;
+  const blk=(lab,items,empty)=>`<div class="db"><h4>${lab}</h4>${items?`<ul>${items}</ul>`:`<p class="dempty">${empty}</p>`}</div>`;
+  const fam=a==="pro"?`<p class="dpro">${T("famPro")}</p>`:blk(T("hiL"),famHi,T("noHi"))+blk(T("tipL"),famTip,T("noTip"));
+  const pro=blk(T("hiL"),proHi,T("noHi"))+blk(T("infoL"),proInfo,T("noTip"))+ex;
+  return `<div class="sec dual" id="secDual"><h3>${T("dualH")}</h3><div class="dgrid">${col("fam",T("famH"),T("famS"),fam)}${col("pro",T("proH"),T("proS"),pro)}</div></div>`}
+/* practical intel: domestic (subsidy, CE credits, calmer hours) and abroad (language, online, Taiwan pavilion, time zone) */
+const TZ={"拉斯維加斯":"America/Los_Angeles","杜拜":"Asia/Dubai","上海":"Asia/Shanghai","芝加哥":"America/Chicago","卡爾斯魯厄":"Europe/Berlin","巴塞隆納":"Europe/Madrid","杜塞道夫":"Europe/Berlin","東京":"Asia/Tokyo","奧蘭多":"America/New_York","大阪":"Asia/Tokyo","台北":"Asia/Taipei"};
+function tzOff(tz,d){try{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(d).map(x=>[x.type,x.value]));return (Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute)-d.getTime())/60000}catch(e){return null}}
+Object.assign(TX.zh,{iPend:"待公布",iBuy:"現場試用／購買",iFocus:"焦點展品",bTrial:"可現場試用",bConcept:"概念展示（無零售）",bDeal:"展場限定優惠",tabIntel:"情報",intelH:"實用情報",inLocalH:"在地照護情報",inAbroadH:"出國看展情報",iAt:"輔具中心駐點／評估",iCredit:"繼續教育積分",iTime:"建議時段",iTimeV:"大型展覽週末午後通常人潮最多，推輪椅或帶長輩可以考慮平日上午入場",iTimeTag:"一般建議",
+ iLang:"現場語言",iVirt:"線上看展",iPav:"台灣館／參訪團",iTz:"當地時間",iTzV:(h,lt)=>`${h} ・ 現在當地 ${lt}`,iAhead:h=>`比台灣快 ${h} 小時`,iBehind:h=>`比台灣慢 ${h} 小時`,iSame:"和台灣同時區",
+ iDl:(d,tw)=>`報名 ${d} 截止，以當地 23:59 計算是台灣時間 ${tw}`,iNone:"官方尚未公布，查到會自動補上"});
+Object.assign(TX.en,{iPend:"Pending",iBuy:"Try or buy on site",iFocus:"Spotlight",bTrial:"Hands-on trials",bConcept:"Concept showcase, no retail",bDeal:"Show-only offers",tabIntel:"Intel",intelH:"Practical intel",inLocalH:"Local care intel",inAbroadH:"Travelling to the show",iAt:"AT centre desk / assessment",iCredit:"CE credits",iTime:"Best time",iTimeV:"Big shows are usually busiest on weekend afternoons, so with a wheelchair or older relatives a weekday morning may be easier",iTimeTag:"general tip",
+ iLang:"Language on site",iVirt:"Online access",iPav:"Taiwan pavilion / delegation",iTz:"Local time",iTzV:(h,lt)=>`${h} · now ${lt} there`,iAhead:h=>`${h} h ahead of Taiwan`,iBehind:h=>`${h} h behind Taiwan`,iSame:"Same time zone as Taiwan",
+ iDl:(d,tw)=>`Registration closes ${d}, 23:59 local is ${tw} in Taiwan`,iNone:"Not announced yet, it will appear here once found"});
+function intelHtml(e){const it=e.intel||{},row=(lab,x,tag)=>`<div class="irow"><dt>${lab}${tag?`<em>${tag}</em>`:""}</dt><dd>${x}</dd></div>`;
+  const pend=[];const v=o=>{if(!o||(Array.isArray(o)&&!o.length))return null;const arr=Array.isArray(o)?o:[o];return arr.map(x=>`${esc(L==="en"&&x.tEn?x.tEn:x.t)}${safeUrl(x.src)?` <a class="src" href="${esc(x.src)}" target="_blank" rel="noopener">${T("srcL")}</a>`:""}`).join("<br>")};
+  let rows="";
+  const rv=(k,o)=>{const x=v(o);if(x==null){pend.push(T(k));return""}return row(T(k),x)};
+  if(e.region==="domestic"){rows+=rv("iAt",it.atCenter)+rv("iCredit",it.credits)+(e.reg?.aud!=="pro"?row(T("iTime"),esc(T("iTimeV")),T("iTimeTag")):"")}
+  else{rows+=rv("iLang",it.lang)+rv("iVirt",it.virtual)+rv("iPav",it.twPav);
+    const tz=TZ[e.city];if(tz){const now=new Date(),o=tzOff(tz,now),tw=tzOff("Asia/Taipei",now);if(o!=null&&tw!=null){const dh=(o-tw)/60,lt=new Intl.DateTimeFormat(L==="en"?"en-GB":"zh-TW",{timeZone:tz,month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now);
+      let txt=T("iTzV")(dh===0?T("iSame"):dh>0?T("iAhead")(dh):T("iBehind")(-dh),lt);
+      const dl=e.reg?.deadline;if(dl&&dl>=today){const loc=new Date(dl+"T23:59:00Z");const od=tzOff(tz,loc);const utc=new Date(loc.getTime()-od*60000);const twS=new Intl.DateTimeFormat(L==="en"?"en-GB":"zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(utc);txt+=`<br><b class="dlw">${esc(T("iDl")(md(dl),twS))}</b>`}
+      rows+=row(T("iTz"),txt)}}}
+  const bk={trial:T("bTrial"),concept:T("bConcept"),deal:T("bDeal")};
+  const buy=(it.buy||[]).filter(x=>bk[x.k]);if(buy.length)rows+=row(T("iBuy"),buy.map(x=>`<span class="mt ${x.k}">${bk[x.k]}</span>${safeUrl(x.src)?` <a class="src" href="${esc(x.src)}" target="_blank" rel="noopener">${T("srcL")}</a>`:""}`).join(" "));else pend.push(T("iBuy"));
+  const fo=it.focus||[];if(!fo.length)pend.push(T("iFocus"));else rows+=row(T("iFocus"),`<span class="fchips">${fo.slice(0,5).map(x=>`<span class="fchip">${esc(L==="en"&&x.tEn?x.tEn:x.t)}</span>`).join("")}</span>${fo.find(x=>safeUrl(x.src))?` <a class="src" href="${esc(fo.find(x=>safeUrl(x.src)).src)}" target="_blank" rel="noopener">${T("srcL")}</a>`:""}`);
+  if(pend.length)rows+=`<div class="irow pend"><dt>${T("iPend")}</dt><dd><span class="none">${esc(pend.join(L==="en"?", ":"、"))}</span><br><span class="none">${T("iNone")}</span></dd></div>`;
+  return `<div class="sec intel" id="secIntel"><h3>${T("intelH")} <small>${e.region==="domestic"?T("inLocalH"):T("inAbroadH")}</small></h3><dl class="idl">${rows}</dl></div>`}
+/* entry badge: only from the verified audience + fee text, never guessed */
+Object.assign(TX.zh,{enFree:"一般民眾免費",enTicket:"全館開放・需購票",enProPay:"業界限定・需購票",enProReg:"業界限定・需預登",enPro:"專業換證入場"});
+Object.assign(TX.en,{enFree:"Free for the public",enTicket:"Open to all · ticketed",enProPay:"Trade only · ticketed",enProReg:"Trade only · pre-register",enPro:"Trade badge entry"});
+function entry(e){const R=e.reg||{},f=(R.fee||"")+" "+(e.i18n?.en?.reg?.fee||"");if(!R.aud)return null;
+  if(R.aud==="public")return /免費|free/i.test(f)?["free",T("enFree")]:/購票|售票|付費|ticket|paid/i.test(f)?["tix",T("enTicket")]:null;
+  if(R.aud==="pro")return /購票|售票|付費|ticket|paid/i.test(f)?["pro",T("enProPay")]:/預登|pre-?reg/i.test(f)?["pro",T("enProReg")]:["pro",T("enPro")];return null}
+/* who is it for: derived only from the verified audience and fields */
+Object.assign(TX.zh,{rPub:"家屬・照顧者可參觀",rPro:"業界・B2B 採購",rLtc:"長照機構",rAtU:"輔具使用者",rAtB:"輔具業者",rMed:"醫療院所",
+ accH:"交通與無障礙",accMrt:"大眾運輸",accNav:"Google 地圖導航",accNavS:"用大眾運輸規劃路線",accChk:"出發前建議向展館確認",accChkL:["輪椅借用與數量","無障礙停車位與入口","無障礙廁所與電梯位置"],accSite:"展館官方網站",accNote:"輪椅借用、無障礙停車等細節，各展覽現場安排不同，我們查不到官方明確資料的項目不會直接寫上，請以展館公告為準"});
+Object.assign(TX.en,{rPub:"Open to families & carers",rPro:"Trade & B2B buyers",rLtc:"Care providers",rAtU:"AT users",rAtB:"AT suppliers",rMed:"Hospitals & clinics",
+ accH:"Getting there & accessibility",accMrt:"Public transport",accNav:"Navigate in Google Maps",accNavS:"Plan a public transport route",accChk:"Worth checking with the venue first",accChkL:["Wheelchair loan and availability","Accessible parking and entrances","Accessible toilets and lifts"],accSite:"Venue website",accNote:"Wheelchair loan, accessible parking and similar details vary by show, and we only list what official sources confirm, so please follow the venue's own notices"});
+function roles(e){const a=e.reg?.aud,c=e.cats||[],o=[];if(a==="public")o.push(["pub",T("rPub")]);else if(a==="pro")o.push(["pro",T("rPro")]);
+  const f=c.includes("ltc")?T("rLtc"):c.includes("assistive")?(a==="public"?T("rAtU"):T("rAtB")):(c.includes("smart")||c.includes("tele"))?T("rMed"):"";if(f)o.push(["f",f]);return o.slice(0,2)}
+function roleHtml(e){const r=roles(e);return r.length?`<div class="roles">${r.map(([k,t])=>`<span class="role ${k}">${esc(t)}</span>`).join("")}</div>`:""}
+/* venue transport facts we could verify; everything else is a checklist, never a claim */
+const VENUE={"南港展覽館一館":{mrt:{zh:"捷運文湖線、板南線「南港展覽館站」，1 號出口沿左側即可抵達一館",en:"MRT Wenhu or Bannan line to Taipei Nangang Exhibition Center station, exit 1, then keep left to Hall 1"},site:"https://www.tainex.com.tw/",q:"台北南港展覽館1館"},
+ "南港展覽館（預計）":{mrt:{zh:"捷運文湖線、板南線「南港展覽館站」",en:"MRT Wenhu or Bannan line to Taipei Nangang Exhibition Center station"},site:"https://www.tainex.com.tw/",q:"台北南港展覽館"}};
+function accHtml(e){const v=VENUE[e.venue]||{},q=v.q||(e.venue+" "+e.city);const nav=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}&travelmode=transit`;
+  return `<div class="sec acc" id="secAcc"><h3>${T("accH")}</h3><div class="accg">
+   ${v.mrt?`<div class="acci"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 17l-2 4M15 17l2 4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></svg></i><div><b>${T("accMrt")}</b><span>${esc(L==="en"?v.mrt.en:v.mrt.zh)}</span></div></div>`:""}
+   <a class="acci nav" href="${esc(nav)}" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg></i><div><b>${T("accNav")} ↗</b><span>${T("accNavS")}</span></div></a>
+   <div class="acci chk"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4.5" r="1.6"/><path d="M11 7v6h5l2 5"/><path d="M8 10.5a5 5 0 1 0 6.5 7"/></svg></i><div><b>${T("accChk")}</b><ul>${T("accChkL").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${v.site?`<a class="linkbtn" href="${esc(v.site)}" target="_blank" rel="noopener">${T("accSite")} ↗</a>`:""}</div></div>
+  </div><p class="accn">${T("accNote")}</p></div>`}
+/* ---------- controls ---------- */
+let qt;$("#q").addEventListener("input",e=>{$("#sbox").classList.toggle("has",!!e.target.value);clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;S.shown=9;cards();if(S.q&&!filtered().length)shake($("#sbox"))},280)});
+$("#qClr").onclick=e=>{e.preventDefault();$("#q").value="";$("#sbox").classList.remove("has");S.q="";cards();$("#q").focus()};
+$("#reset").onclick=()=>{Object.assign(S,{q:"",aud:"all",region:"all",status:"active",month:null,favOnly:false,shown:9});S.cats.clear();$("#q").value="";$("#sbox").classList.remove("has");update();toast(T("t_reset"))};
+$("#jumpSearch").addEventListener("click",()=>setTimeout(()=>$("#q").focus({preventScroll:true}),500));
+$("#favBtn").onclick=()=>{S.favOnly=true;S.shown=9;update();$("#list").scrollIntoView({behavior:reduce?"auto":"smooth"})};
+addEventListener("scroll",()=>{window.__scrollT=performance.now();$("#nav").classList.toggle("scrolled",scrollY>30);$("#toTop").classList.toggle("show",scrollY>innerHeight)},{passive:true});
+document.querySelectorAll(".reveal").forEach(n=>reduce?n.classList.add("in"):io.observe(n));
+const setFs=on=>{document.documentElement.classList.toggle("big",on);$("#fsBtn").setAttribute("aria-pressed",on);store.set("cxFs",on?"1":"");staticText()};
+$("#fsBtn").onclick=()=>{setFs(!document.documentElement.classList.contains("big"));toast(document.documentElement.classList.contains("big")?T("t_big"):T("t_norm"))};
+$("#langBtn").onclick=()=>{L=L==="en"?"zh":"en";store.set("cxLang",L);render();if(curId)openD(curId)};
+
+function render(){staticText();faq();window.dmLabel?.();botUI();ticker();stats();tray();if(typeof needPhotos==="function")needPhotos();tiles();nextUp();nearUI();chips();if(!$("#moreF").hidden)timeline();cards();viewUI();if(G.refresh){G.refresh();const g=cityGroups().find(x=>x.city===G.focus);if(g)gnow(g)}}
+try{const p=JSON.parse(sessionStorage.getItem("cxS3")||"null");if(p){Object.assign(S,p,{cats:new Set(p.cats||[]),shown:9});$("#q").value=S.q||"";$("#sbox").classList.toggle("has",!!S.q);if(S.aud!=="all"||S.month||S.region!=="all"||S.status!=="active"){advOpen(true)}}}catch(e){}
+document.documentElement.classList.toggle("big",!!store.get("cxFs"));
+saveFav();render();
+loadGlobe();
+if(!store.get("cxTour")&&!location.hash)setTimeout(()=>{if(!$("#drawer").classList.contains("open"))tour(0)},2600);
+const fromHash=()=>{const m=location.hash.match(/^#e-([a-z0-9-]+)$/);if(m)openD(m[1])};fromHash();addEventListener("hashchange",fromHash);
+
+/* ---------- live data ---------- */
+(async()=>{
+  if(!window.claude||!claude.use)return;
+  const db=await claude.use("db");if(!db)return;DB=db;
+  claude.use("assets").then(a=>{ASSETS=a;needPhotos();if(a&&curId){const x=DATA.find(d=>d.id===curId);if(x)ownerTools(x)}}).catch(()=>{});
+  const timer=setTimeout(()=>{syncOff=true;staticText()},10000);
+  const ok=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+  const str=v=>typeof v==="string"?v:"";
+  const cleanReg=o=>o&&typeof o==="object"?{aud:["public","pro"].includes(o.aud)?o.aud:"",fee:str(o.fee),how:str(o.how),hours:str(o.hours),tips:str(o.tips),age:str(o.age),url:str(o.url),deadline:ok(o.deadline)?o.deadline:"",deadlineLabel:str(o.deadlineLabel),bring:Array.isArray(o.bring)?o.bring.map(String).slice(0,8):[]}:null;
+  const cleanEn=o=>{if(!o||typeof o!=="object")return null;const r={};["name","city","country","venue","org","desc"].forEach(k=>r[k]=str(o[k]));r.reg=o.reg&&typeof o.reg==="object"?{fee:str(o.reg.fee),how:str(o.reg.how),hours:str(o.reg.hours),tips:str(o.reg.tips),age:str(o.reg.age),deadlineLabel:str(o.reg.deadlineLabel),bring:Array.isArray(o.reg.bring)?o.reg.bring.map(String).slice(0,8):[]}:null;return r};
+  const its=a=>(Array.isArray(a)?a:a&&typeof a==="object"?[a]:[]).filter(x=>x&&typeof x==="object"&&x.t&&/^https:\/\//.test(String(x.src||""))).slice(0,6).map(x=>({t:nd(str(x.t)),tEn:str(x.tEn),src:str(x.src),k:str(x.k)}));
+  const cleanTr=o=>o&&typeof o==="object"?{family:{hi:its(o.family?.hi),tips:its(o.family?.tips)},pro:{hi:its(o.pro?.hi),info:its(o.pro?.info)}}:null;
+  const cleanIn=o=>{if(!o||typeof o!=="object")return null;const r={};["atCenter","credits","lang","virtual","twPav","buy","focus"].forEach(k=>{const v=its(o[k]);if(v.length)r[k]=v});return r};
+  const clean=d=>{const o=d.data()||{};const cats=Array.isArray(o.cats)?o.cats.filter(c=>TX.zh.CATS[c]):[];
+    if(!o.name||!ok(o.start)||!ok(o.end)||!cats.length)return null;
+    return {id:d.id,name:nd(o.name),en:str(o.en),region:o.region==="domestic"?"domestic":"intl",country:str(o.country),city:str(o.city),venue:str(o.venue),start:o.start,end:o.end,tba:!!o.tba,cats,org:str(o.org),desc:nd(o.desc),url:str(o.url),img:okImg(o.img)?o.img:"",imgMeta:o.imgMeta&&typeof o.imgMeta==="object"&&o.imgMeta.licenseStatus==="confirmed"?{imageType:str(o.imgMeta.imageType),photoYear:str(o.imgMeta.photoYear),credit:str(o.imgMeta.credit),sourceUrl:str(o.imgMeta.sourceUrl),alt:str(o.imgMeta.alt),licenseStatus:"confirmed",verifiedAt:str(o.imgMeta.verifiedAt)}:null,exhibitorsUrl:str(o.exhibitorsUrl),booths:Array.isArray(o.booths)?o.booths.slice(0,40).filter(b=>b&&typeof b==="object"&&b.name).map(b=>({name:str(b.name),en:str(b.en),booth:str(b.booth),note:str(b.note),noteEn:str(b.noteEn),src:str(b.src)})):[],gallery:Array.isArray(o.gallery)?o.gallery.slice(0,3).filter(g=>g&&okImg(g.src)).map(g=>({src:g.src,imageType:str(g.imageType),photoYear:str(g.photoYear),credit:str(g.credit),sourceUrl:str(g.sourceUrl),alt:str(g.alt),altEn:str(g.altEn),fit:g.fit==="contain"?"contain":""})):[],geo:o.geo&&isFinite(o.geo.lat)&&isFinite(o.geo.lng)?{lat:+o.geo.lat,lng:+o.geo.lng}:null,reg:cleanReg(o.reg),tracks:cleanTr(o.tracks),intel:cleanIn(o.intel),i18n:{en:cleanEn(o.i18n?.en)}}};
+  try{
+    db.collection("expos").onSnapshot(snap=>{const rows=snap.docs.map(clean).filter(Boolean);if(!snap.metadata.fromCache){clearTimeout(timer);syncOff=false}if(rows.length){DATA=prep(rows);render();if(curId)openD(curId)}},()=>clearTimeout(timer));
+    db.collection("news").onSnapshot(snap=>{const rows=snap.docs.map(d=>{const o=d.data()||{};if(!o.zh||!safeUrl(o.src))return null;return {id:d.id,date:ok(o.date)?o.date:"",cat:TX.zh.CATS[o.cat]?o.cat:"smart",zh:nd(str(o.zh)),en:str(o.en),src:str(o.src),srcName:str(o.srcName)}}).filter(Boolean);if(rows.length){NEWS=rows;ticker()}},()=>{});
+    db.doc("meta/sync").onSnapshot(d=>{if(!d.exists)return;const o=d.data();const s=String(o?.lastUpdated||"").slice(0,10);if(ok(s)){syncDate=s;staticText()}},()=>{});
+  }catch(e){clearTimeout(timer)}
+})();
+}
+</script>
+</body>
+</html>

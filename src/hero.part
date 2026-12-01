@@ -1,0 +1,11 @@
+<div class="frame">
+    <svg viewBox="0 0 1000 430" aria-hidden="true">
+      <defs>
+        <linearGradient id="cardg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eadbd3"/><stop offset="1" stop-color="#dcc6bc"/></linearGradient>
+      </defs>
+      <clipPath id="cart"><path d="M70 46 Q60 14 104 16 L400 18 Q450 0 500 4 Q550 0 600 18 L896 16 Q940 14 930 46 L932 168 Q972 196 932 226 L930 384 Q940 416 896 414 L600 412 Q550 430 500 426 Q450 430 400 412 L104 414 Q60 416 70 384 L68 226 Q28 196 68 168 Z"/></clipPath>
+      <image href="img/hero.jpg" x="0" y="0" width="1000" height="430" preserveAspectRatio="xMaxYMid slice" clip-path="url(#cart)"/>
+      <rect width="1000" height="430" fill="#4a0f16" opacity=".06" clip-path="url(#cart)"/>
+      <path d="M96 58 L904 58 L904 372 L96 372 Z" fill="none" stroke="#f5eee9" stroke-width="1" opacity=".55"/>
+      </svg>
+  </div>

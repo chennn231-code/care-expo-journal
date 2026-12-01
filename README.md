@@ -1,0 +1,81 @@
+<p align="center"><img src="brand/cx-logo-preview.png" width="640" alt="Care Expo Journal"></p>
+
+# 照護科技展覽誌 Care Expo Journal
+
+只整理「展覽資訊」的網站，聚焦四個領域：輔具、長期照護、遠距醫療、智慧醫療，涵蓋台灣與國外展覽，有中文與英文兩種模式
+
+- 線上版本：發布在 Claude 的 artifact（目前只有擁有者看得到）
+- 資料原則：網站上每一筆日期、地點、報名方式、攤位、亮點都必須有可查證的公開來源，查不到就不寫
+
+## 網站有什麼
+
+| 區塊 | 內容 |
+| --- | --- |
+| 首頁 | CX 字母組合、跑馬燈最新消息、下一場展覽倒數 |
+| 數字概覽 | 即將舉行場數、國內外場數、下一場倒數 |
+| 四大領域 | 輔具、長照、遠距醫療、智慧醫療，點了直接篩選 |
+| 展覽地球儀 | 3D 地球自動旋轉，城市光點、展期弧線、離你最近的展覽 |
+| 找展覽 | 搜尋與自動完成、領域篩選、進階篩選（時間、地區、對象、月份）、清單／時間軸、排序 |
+| 展覽卡片 | 狀態標籤、入場徽章、適合誰、一句話重點、收藏、比較 |
+| 詳情頁 | 速讀（家屬／醫護雙欄）、交通與無障礙、實用情報、參觀與報名、攤位、準備清單、提醒 |
+| 提醒 | Google 日曆、Outlook、LINE、Apple 提醒事項、複製文字 |
+| 其他 | 常見問題、小幫手、語音朗讀、深淺色閱讀、字級放大、英文模式、回饋 |
+
+## 資料夾
+
+```
+care-expo-journal/
+├─ index.html          由 tools/build.py 產生，不要直接改
+├─ src/                網站原始碼，分成四個片段
+│  ├─ head.part        <head> 與全部 CSS
+│  ├─ body.part        頁面結構（__HERO__ 會換成 hero.part）
+│  ├─ hero.part        首頁主視覺的 SVG 外框
+│  └─ script.part      全部 JavaScript（__NEWS__、__SEED__ 會換成資料）
+├─ data/
+│  ├─ seed.json        展覽資料（內建版本，線上會被資料庫的最新資料取代）
+│  ├─ news.json        跑馬燈消息（內建版本）
+│  └─ world.json       地球儀用的世界地圖（world-atlas 110m）
+├─ img/                首頁、領域、提醒圖示、logo
+│  └─ ev/              各展覽照片（都要有來源與年度）
+├─ brand/              CX 字母組合向量檔與預覽
+├─ tools/
+│  ├─ build.py         組合出 index.html
+│  └─ check.py         發布前檢查
+└─ docs/
+   ├─ ARCHITECTURE.md  架構、資料流、執行環境能力
+   ├─ DATA.md          展覽與消息的資料欄位
+   ├─ DESIGN.md        色彩、字體、元件、互動原則
+   └─ AUTOMATION.md    每週展覽更新與每日消息更新的排程任務
+```
+
+## 怎麼修改與發布
+
+```bash
+# 1 修改 src/ 或 data/ 裡的檔案
+# 2 組合
+python3 tools/build.py
+# 3 檢查
+python3 tools/check.py
+# 4 本機預覽
+python3 -m http.server 8765   # 打開 http://localhost:8765
+```
+
+發布到 Claude artifact 時，上傳 `index.html` 和有變動的 `img/`、`data/world.json`
+
+## 寫作規則
+
+- 中文不使用句點「。」，句子之間用逗號
+- 英文也不要用句號分隔多句
+- 中英文內容要一致，英文是翻譯不是另寫
+
+## 圖片規則
+
+- 沒有合法使用依據的圖片不公開上架
+- 每張展覽照片都要標示來源（credit、sourceUrl）與年度（photoYear）
+- 沒有照片的展覽顯示「領域示意圖」
+- 同一系列的下一屆沒有照片時，會自動沿用上一屆照片並標示「歷屆展覽照片」
+- 照片上的文字底色使用 `linear-gradient(to top, rgba(73,16,21,.85), transparent 65%)`
+
+## 授權
+
+這個倉庫目前是私人倉庫，程式碼與文件的授權尚未決定；展覽照片的著作權屬於各來源，詳見每張照片的 credit

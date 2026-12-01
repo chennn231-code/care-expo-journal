@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 30 680 680" width="680" height="680">
+<defs>
+ <mask id="cm"><rect width="640" height="720" fill="#fff"/>
+  <ellipse cx="318" cy="352" rx="168" ry="268" fill="#000"/>
+  <rect x="455" y="0" width="300" height="720" fill="#000"/>
+ </mask>
+ <clipPath id="cut"><rect width="640" height="720"/></clipPath>
+</defs>
+
+<g fill="#4a0f16">
+ <!-- C : vertical stress, thick left, hairline top and bottom -->
+ <ellipse cx="290" cy="352" rx="214" ry="290" mask="url(#cm)"/>
+ <!-- C top terminal: hairline beak -->
+ <rect x="449" y="112" width="7" height="112"/>
+ <!-- C bottom terminal: tapered hairline lip -->
+ 
+ <g transform="translate(46,6)"><!-- X thick stroke with cradle swash -->
+ <path d="M206 268 L276 268 L452 560 C478 602 512 630 556 636 C584 640 606 632 622 616 L626 620 C606 648 574 664 536 662 C478 658 438 624 410 578 Z"/>
+ <!-- X top-left serif -->
+ <path d="M178 262 L300 262 L300 268 L178 268 Z"/>
+ <!-- X hairline stroke -->
+ <path d="M446 258 L454 262 L276 566 L268 566 Z"/>
+ <!-- top-right serif -->
+ <circle cx="452" cy="250" r="15"/>
+ <!-- bottom-left serif with small bracket -->
+ <path d="M224 560 L318 560 L318 566 L224 566 Z"/>
+ </g><!-- care dot: small diamond where strokes meet -->
+ <path d="M352 404 L364 418 L352 432 L340 418 Z" fill="#4a0f16" opacity="0"/>
+</g></svg>
