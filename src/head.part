@@ -999,6 +999,15 @@ html.dark .st b{color:#d8be96!important}
 .gframe img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:right center;border-radius:16px}
 .gframe::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 40px rgba(35,8,14,.25);pointer-events:none}
 @media(max-width:560px){.gframe::before{inset:-8px;border-radius:20px}.gframe{aspect-ratio:4/3}.gframe img{object-position:68% center}}
+/* phones: the stretched lace looked distorted, so use a clean double-hairline arch instead */
+@media(max-width:560px){
+ .oval svg#lace{display:none}
+ .oval{aspect-ratio:auto!important;padding:clamp(64px,18vw,84px) 0 52px;margin:0 6px}
+ .oval::before,.oval::after{content:"";position:absolute;pointer-events:none;border-radius:999px 999px 18px 18px}
+ .oval::before{inset:0;border:1px solid rgba(216,190,150,.55)}
+ .oval::after{inset:9px;border:1px solid rgba(216,190,150,.22)}
+ .oval blockquote{padding:0 11%!important}
+}
 /* footer oval on phones: taller ellipse, smaller lockup and quote so nothing touches the lace */
 @media(max-width:560px){
  .oval{aspect-ratio:.78/1!important}
