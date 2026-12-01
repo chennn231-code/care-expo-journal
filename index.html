@@ -1277,8 +1277,7 @@ function staticText(){
 }
 
 function tiles(){
-  const c={};DATA.forEach(e=>e.cats.forEach(k=>c[k]=(c[k]||0)+1));
-  $("#cats").innerHTML=Object.keys(TX.zh.CATS).map(k=>`<button class="tile" data-k="${k}" type="button" aria-label="${esc(T("tileAria")(T("CATS")[k]))}"><img src="img/${k}.jpg" alt="" loading="lazy"><span class="go">${T("tileGo")}</span><span class="cap"><b>${T("CATS")[k]}</b><span>${T("tileN")(c[k]||0)}</span></span></button>`).join("");
+  $("#cats").innerHTML=Object.keys(TX.zh.CATS).map(k=>`<button class="tile" data-k="${k}" type="button" aria-label="${esc(T("tileAria")(T("CATS")[k]))}"><img src="img/${k}.jpg" alt="" loading="lazy"><span class="go">${T("tileGo")}</span><span class="cap"><b>${T("CATS")[k]}</b></span></button>`).join("");
 }
 $("#cats").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;S.cats=new Set([b.dataset.k]);S.status="active";S.favOnly=false;S.shown=9;update();$("#list").scrollIntoView({behavior:reduce?"auto":"smooth"})});
 
