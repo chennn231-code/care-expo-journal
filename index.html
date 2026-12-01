@@ -897,12 +897,80 @@ html.dark .irow .dlw{color:#d6bc94}
 html.dark .ab-head h2{color:var(--ink)}html.dark .ab-flow li::before{background:#d6bc94;color:#3b121b}
 @media(max-width:900px){.ab-pr{grid-template-columns:1fr 1fr}.ab-flow ol{grid-template-columns:1fr;gap:18px}.ab-flow li{padding:0 0 0 46px}.ab-flow li::after{left:15px;right:auto;top:36px;bottom:-14px;width:1px;height:auto}.ab-two{grid-template-columns:1fr}}
 @media(max-width:560px){.ab-pr{grid-template-columns:1fr}}
+/* ===== v12: card skeleton ===== */
+.grid{gap:clamp(24px,2.4vw,32px)!important;align-items:stretch}
+.card{background:#fffdfb;border:1px solid rgba(74,15,22,.08);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(43,6,10,.03);transition:opacity .6s ease,transform .6s var(--ease),border-color .4s var(--ease),box-shadow .5s var(--ease)!important}
+.card:hover{border-color:rgba(184,151,104,.6);box-shadow:0 18px 40px -18px rgba(43,6,10,.22)}
+.card .art{margin:0!important;border-radius:0!important;aspect-ratio:16/10;box-shadow:none!important}
+.card:hover .art{box-shadow:none!important}
+.card .ilbl,.card .entry{display:none!important}
+.cbody{flex:1;display:flex;flex-direction:column;padding:22px 26px 22px}
+.card .roles{margin:0 0 12px}
+.role.e-free{border-color:rgba(79,107,58,.5);color:#4f6b3a;background:rgba(79,107,58,.07)}
+.role.e-pro{border-color:rgba(74,15,22,.28);color:var(--wine);background:rgba(74,15,22,.04)}
+.role.e-tix{border-color:rgba(184,151,104,.55);color:#7a5a2e}
+.card h3{font-weight:500!important;font-size:20.5px;line-height:1.5}
+.card .en{margin:4px 0 12px!important}
+.card .tk{-webkit-line-clamp:2!important;margin:0 0 16px!important;font-size:15px;line-height:1.8;opacity:.78}
+.card .facts{gap:6px;margin-bottom:18px;font-size:15.5px}
+.card .facts>span{display:flex;align-items:center;gap:10px}
+.card .facts svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--champ);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card .facts .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card .facts .dist{font-style:normal;margin-left:8px;font-size:13.5px;color:var(--mute)}
+.cfoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
+.cfoot .cats{font-size:13.5px;color:var(--mute);letter-spacing:.08em}
+.cfoot .cats i{font-style:normal;margin:0 7px;color:var(--champ)}
+.cfoot .cmpb{margin-left:0;border-style:solid;border-color:rgba(184,151,104,.45);flex:none}
+/* only two things sit on the photo: status and star */
+.card .badge{background:rgba(43,12,18,.55)!important;color:#ead7b6!important;border:1px solid rgba(216,190,150,.35);backdrop-filter:blur(8px) saturate(1.2);-webkit-backdrop-filter:blur(8px) saturate(1.2);box-shadow:none!important}
+.card .badge.soon{background:rgba(74,15,22,.82)!important;color:#f3e2c4!important;border-color:rgba(216,190,150,.6)}
+.card .badge.ongoing{background:rgba(52,72,38,.72)!important;color:#eef2e4!important;border-color:rgba(201,227,168,.35)}
+.card .badge.ended{background:rgba(40,34,35,.7)!important;color:#efe8e2!important}
+.card .star{top:10px;right:10px;width:40px;height:40px;background:rgba(43,12,18,.4);backdrop-filter:blur(8px);color:#f5efea}
+.card .star:hover{background:rgba(43,12,18,.6)}
+/* typographic magazine cover when a show has no photo yet */
+.mcover{position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 10%,#6b2230 0%,#4a0f16 55%,#330910 100%);color:#f5efea;overflow:hidden}
+.mcover::before{content:"";position:absolute;inset:12px;border:1px solid rgba(216,190,150,.5);border-radius:8px;pointer-events:none}
+.mcover .wm{position:absolute;right:-6%;bottom:-14%;height:92%;width:auto;opacity:.09;pointer-events:none}
+.mcover .mk{position:absolute;left:28px;bottom:28px;font:500 10.5px Jost,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:rgba(216,190,150,.85)}
+.mcover .md{position:absolute;left:26px;top:50%;transform:translateY(-62%);font:italic 500 clamp(52px,6vw,72px)/1 "Cormorant Garamond",serif;letter-spacing:.01em;color:#f5efea}
+.mcover .my{position:absolute;left:30px;top:50%;transform:translateY(80%);font:500 13px Jost,sans-serif;letter-spacing:.3em;color:#d8be96}
+.mcover .mc{position:absolute;right:28px;bottom:28px;font:500 10.5px Jost,"Noto Sans TC",sans-serif;letter-spacing:.24em;color:rgba(245,239,234,.75)}
+.card:hover .mcover .wm{opacity:.13;transition:opacity .6s}
+.drawer .head .mcover .md{font-size:84px}
+html.dark .card{background:#2a171c;border-color:rgba(239,232,226,.08)}
+html.dark .role.e-free{color:#b9cf9c;border-color:rgba(185,207,156,.4)}html.dark .role.e-pro{color:#e4b6ad}html.dark .role.e-tix{color:#d8be96}
+@media(max-width:560px){.cbody{padding:20px 20px 18px}}
+.cfoot .cats{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px;min-width:0}
+.cfoot .cats span{white-space:nowrap}
+.cfoot .cmpb{font-size:13.5px;padding:2px 12px;min-height:32px}
+.mcover .mtx{position:absolute;left:28px;right:28px;bottom:24px;display:flex;flex-direction:column;gap:4px}
+.mcover .md{position:static!important;transform:none!important;font-size:clamp(44px,4.6vw,60px)!important;line-height:.95!important}
+.mcover .my{position:static!important;transform:none!important;font-size:11.5px!important;letter-spacing:.34em!important}
+.mcover .mc{position:static!important;margin-top:6px;font-size:10.5px!important;letter-spacing:.26em!important}
+.drawer .head .mcover .md{font-size:80px!important}
+.cfoot .cats i{display:none}
+.cfoot .cats span+span::before{content:"·";margin:0 7px;color:var(--champ)}
+.cfoot .cats{flex:1;flex-wrap:nowrap!important;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.about{gap:0!important}
+.ab-tg{margin-top:22px;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(184,151,104,.5);background:transparent;color:var(--wine);border-radius:999px;padding:0 20px;min-height:46px;font:400 15px "Noto Sans TC",sans-serif;letter-spacing:.12em;cursor:pointer;transition:background .25s,border-color .25s}
+.ab-tg:hover{border-color:var(--champ);background:rgba(184,151,104,.08)}
+.ab-tg .car{width:7px;height:7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .4s var(--ease)}
+.ab-tg[aria-expanded=true] .car{transform:translateY(2px) rotate(225deg)}
+.ab-col{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.ab-col.open{grid-template-rows:1fr}
+.ab-in{overflow:hidden;min-height:0;display:grid;gap:clamp(36px,4.5vw,56px)}
+.ab-col.open .ab-in{padding-top:clamp(36px,4.5vw,56px)}
+.ab-in>*{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .6s var(--ease)}
+.ab-col.open .ab-in>*{opacity:1;transform:none}
+.ab-col.open .ab-in>*:nth-child(2){transition-delay:.06s}.ab-col.open .ab-in>*:nth-child(3){transition-delay:.12s}.ab-col.open .ab-in>*:nth-child(4){transition-delay:.18s}.ab-col.open .ab-in>*:nth-child(5){transition-delay:.24s}
+html.dark .ab-tg{color:#d6bc94}
 </style>
 </head>
 <body>
 <div class="page">
 <nav id="nav">
-  <div class="l"><a href="#list" data-t="navList"></a><a href="#about" data-t="navCats"></a><a href="#foot" data-t="navAbout"></a></div>
+  <div class="l"><a href="#list" data-t="navList"></a><a href="#about" data-t="navCats"></a><a href="#aboutMore" data-t="navAbout"></a></div>
   <a class="logo" href="#top" data-ta="toTop"><img src="img/mark-cream.png" alt="Care Expo Journal"></a>
   <div class="r"><button class="fs" id="dmBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span class="dl"></span></button><button class="fs" id="langBtn" type="button"></button><button class="fs" id="fsBtn" type="button" aria-pressed="false"></button><a href="#list" id="jumpSearch" data-t="navSearch"></a><button id="favBtn" type="button"><span data-t="navFav"></span><span class="fav-n" id="favN">0</span></button></div>
 <div class="prog" id="prog"></div></nav>
@@ -938,17 +1006,6 @@ html.dark .ab-head h2{color:var(--ink)}html.dark .ab-flow li::before{background:
     <div class="tiles" id="cats"></div>
   </section>
 
-  <section class="about reveal" id="aboutMore" aria-labelledby="abH">
-    <div class="ab-head"><p class="ab-k">About</p><h2 id="abH" data-t="abH"></h2><p class="ab-lead" data-t="abLead"></p></div>
-    <div class="ab-why"><h3 data-t="abWhyH"></h3><p data-t="abWhy1"></p><p data-t="abWhy2"></p></div>
-    <div class="ab-pr" id="abPr"></div>
-    <div class="ab-flow"><h3 data-t="abFlowH"></h3><ol id="abFlow"></ol></div>
-    <div class="ab-two">
-      <div class="ab-box"><h3 data-t="abForH"></h3><ul id="abFor"></ul></div>
-      <div class="ab-box"><h3 data-t="abPhotoH"></h3><p data-t="abPhoto"></p><h3 data-t="abFixH" style="margin-top:22px"></h3><p data-t="abFix"></p></div>
-    </div>
-    <p class="ab-note" data-t="abNote"></p>
-  </section>
 
   <section class="gsec" id="globe">
     <div class="sec-h reveal"><h2><span data-t="globeH"></span><span class="script">Around the World</span></h2><p data-t="globeHint"></p></div>
@@ -985,6 +1042,19 @@ html.dark .ab-head h2{color:var(--ink)}html.dark .ab-flow li::before{background:
   <section class="faq" id="faq">
     <div class="sec-h reveal"><h2><span data-t="faqH"></span><span class="script">Questions</span></h2><p data-t="faqHint"></p></div>
     <div id="faqList"></div>
+  </section>
+  <section class="about reveal" id="aboutMore" aria-labelledby="abH">
+    <div class="ab-head"><p class="ab-k">About</p><h2 id="abH" data-t="abH"></h2><p class="ab-lead" data-t="abLead"></p><button type="button" class="ab-tg" id="abTg" aria-expanded="false" aria-controls="abBody"><span id="abTgL"></span><i class="car" aria-hidden="true"></i></button></div>
+    <div class="ab-col" id="abBody"><div class="ab-in">
+    <div class="ab-why"><h3 data-t="abWhyH"></h3><p data-t="abWhy1"></p><p data-t="abWhy2"></p></div>
+    <div class="ab-pr" id="abPr"></div>
+    <div class="ab-flow"><h3 data-t="abFlowH"></h3><ol id="abFlow"></ol></div>
+    <div class="ab-two">
+      <div class="ab-box"><h3 data-t="abForH"></h3><ul id="abFor"></ul></div>
+      <div class="ab-box"><h3 data-t="abPhotoH"></h3><p data-t="abPhoto"></p><h3 data-t="abFixH" style="margin-top:22px"></h3><p data-t="abFix"></p></div>
+    </div>
+    <p class="ab-note" data-t="abNote"></p>
+    </div></div>
   </section>
 </main>
 
@@ -1145,17 +1215,13 @@ tele:`<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="ro
 smart:`<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M58 44l4-24h36l4 24M58 116l4 24h36l4-24"/><rect x="48" y="44" width="64" height="72" rx="16"/><path d="M58 82h10l5-10l8 20l6-14l4 4h11" stroke-width="1.8"/><path d="M112 72h6" stroke-width="3"/></g>`};
 const mini=k=>`<svg viewBox="0 0 160 160" aria-hidden="true">${(ICON[k]||"").replace(/stroke-width="2.2"/,'stroke-width="7"')}</svg>`;
 const okImg=u=>typeof u==="string"&&(/^\/_blob\/[A-Za-z0-9_-]+$/.test(u)||/^img\/(ev\/)?[a-z0-9-]+\.(jpg|png|webp)$/.test(u));
-function cover(e,avoid){
-  let k=pick(e);if(avoid&&k===avoid){const alt=e.cats.find(c=>c!==avoid);k=alt||(avoid==="smart"?"tele":"smart")}cover.last=k;const h=hashOf(e.id),pos=["center","30% center","70% center"][h%3];
-  const label=(F(e,"city")||"");
-  return `<img src="img/${k}.jpg" alt="" loading="lazy" style="object-position:${pos}"><svg class="cover" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sh${h}" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#491015" stop-opacity="0"/><stop offset="1" stop-color="#491015" stop-opacity=".85"/></linearGradient></defs><rect width="400" height="300" fill="url(#sh${h})"/>
-   <text x="24" y="256" fill="#f5eee9" font-family="Cormorant Garamond,serif" font-style="italic" font-size="56">${e.start.slice(0,4)}</text>
-   <text x="26" y="281" fill="#f5eee9" opacity=".9" font-family="Noto Sans TC,sans-serif" font-size="15" letter-spacing="1.5">${esc(label)}</text></svg>`;
-}
+function cover(e,avoid){cover.last=null;const h=hashOf(e.id),y=e.start.slice(0,4),m=e.start.slice(5,7),d=e.start.slice(8,10);
+  const city=(e.i18n?.en?.city||"").toUpperCase(),cc=(typeof CC2!=="undefined"&&CC2[e.country])||"";const big=e.tba?y:`${m}.${d}`;const sub=e.tba?(L==="en"?"DATES TBA":"日期待公告"):y;
+  return `<div class="mcover" aria-hidden="true"><img class="wm" src="img/mark-cream.png" alt=""><div class="mtx"><span class="my">${esc(sub)}</span><span class="md">${esc(big)}</span><span class="mc">${esc([city||F(e,"city"),cc].filter(Boolean).join(" · "))}</span></div></div>`}
 const imgAlt=e=>e.imgMeta?.alt||NM(e);
 const galImg=(g,lazy)=>`<img src="${esc(g.src)}" alt="${esc(L==="en"&&g.altEn?g.altEn:g.alt||"")}" ${lazy?'loading="lazy"':''} class="${g.fit==="contain"?"fitc":""}"><span class="ilbl">${esc(imgKind({imgMeta:g}))}</span>`;
 const art=(e,avoid,gi)=>{if(okImg(e.img)&&/^\/_blob\//.test(e.img)){cover.last=null;return `<img src="${esc(e.img)}" alt="${esc(imgAlt(e))}" loading="lazy"><span class="ilbl">${esc(imgKind(e))}</span>`}
-  const gl=e.gallery||[];if(gl.length){cover.last=null;return galImg(gl[Math.min(gi||0,gl.length-1)],true)}return cover(e,avoid)+`<span class="ilbl">${T("illus")}</span>`};
+  const gl=e.gallery||[];if(gl.length){cover.last=null;return galImg(gl[Math.min(gi||0,gl.length-1)],true)}return cover(e,avoid)};
 function galCredit(g){if(!g)return"";const u=safeUrl(g.sourceUrl);return `${T("credit")}：${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(g.credit||u)}</a>`:esc(g.credit||"")}・${esc(imgKind({imgMeta:g}))}`}
 function imgKind(e){const m=e.imgMeta||{};if(m.imageType==="official")return T("kOfficial");if(m.imageType==="history")return m.photoYear?T("kHistY")(m.photoYear):T("kHist");if(m.imageType==="media")return m.photoYear?T("kMediaY")(m.photoYear):T("kMedia");return T("kPhoto")}
 
@@ -1251,11 +1317,16 @@ function cards(){
     const left=dayN(e.end)-dayN(today);
     const lab=st==="upcoming"?(d<=60?T("inDays")(d):T("STATUS").upcoming):st==="ongoing"?T("onLeft")(left):st==="ended"?T("endAgo")(-left):T("STATUS")[st];
     const soon=st==="upcoming"&&d<=14;const name=NM(e),aud=e.reg?.aud;
+    const en=st==="ended"?null:entry(e),fr=roles(e).find(r=>r[0]==="f");
+    const ico=(d)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
     return `<article class="card ${st==="ended"?"ended-c":""}" data-id="${esc(e.id)}" tabindex="0" ${fine?'draggable="true"':""} style="transition-delay:${Math.min(i,8)*50}ms">
-      <div class="art">${(()=>{const a=art(e,prevK);prevK=cover.last;return a})()}<span class="badge ${st}${soon?" soon":""}">${st==="ongoing"?'<i class="live"></i>':""}${esc(lab)}</span>${st==="ended"?`<span class="stamp"><b>${T("STATUS").ended}</b><small>${esc(T("stampSub")(md(e.end)))}</small></span>`:""}${(()=>{const x=st==="ended"?null:entry(e);return x?`<span class="entry ${x[0]}">${esc(x[1])}</span>`:""})()}<button class="star" type="button" data-star="${esc(e.id)}" aria-pressed="${favs.has(e.id)}" aria-label="${esc(T("starAria")(name))}"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button></div>
-      ${roleHtml(e)}<h3>${esc(name)}</h3><div class="en">${esc(SUB(e))}</div>${F(e,"desc")?`<p class="tk" title="${esc(F(e,"desc"))}">${esc(F(e,"desc"))}</p>`:""}${st==="ended"?`<p class="endnote">${esc(T("endNote")(md(dropDay(e))))}</p>`:""}
-      <div class="facts"><span><i>${T("f_date")}</i>${esc(when(e))}</span><span><i>${T("f_place")}</i>${esc(F(e,"city"))}${L==="en"?", ":"，"}${esc(F(e,"country"))}</span>${myLL()&&distOf(e)!=null?`<span><i>${T("f_dist")}</i>${esc(fmtKm(distOf(e)))}</span>`:""}</div>
-      <div class="tags">${e.cats.map(c=>`<span class="tag">${T("CATS")[c]||""}</span>`).join("")}<span class="tag">${T(e.region==="domestic"?"dom":"intl")}</span>${st!=="ended"?`<button type="button" class="cmpb" data-cmp="${esc(e.id)}" aria-pressed="${CMP.includes(e.id)}">${CMP.includes(e.id)?"✓ "+T("cmpOn"):"＋ "+T("cmpAdd")}</button>`:""}</div></article>`}).join("")
+      <div class="art">${(()=>{const a=art(e,prevK);prevK=cover.last;return a})()}<span class="badge ${st}${soon?" soon":""}">${st==="ongoing"?'<i class="live"></i>':""}${esc(lab)}</span>${st==="ended"?`<span class="stamp"><b>${T("STATUS").ended}</b><small>${esc(T("stampSub")(md(e.end)))}</small></span>`:""}<button class="star" type="button" data-star="${esc(e.id)}" aria-pressed="${favs.has(e.id)}" aria-label="${esc(T("starAria")(name))}"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button></div>
+      <div class="cbody">
+      ${en||fr?`<div class="roles">${en?`<span class="role e-${en[0]}">${esc(en[1])}</span>`:""}${fr?`<span class="role f">${esc(fr[1])}</span>`:""}</div>`:""}
+      <h3>${esc(name)}</h3><div class="en">${esc(SUB(e))}</div>${F(e,"desc")?`<p class="tk" title="${esc(F(e,"desc"))}">${esc(F(e,"desc"))}</p>`:""}${st==="ended"?`<p class="endnote">${esc(T("endNote")(md(dropDay(e))))}</p>`:""}
+      <div class="facts"><span title="${esc(T("f_date"))}">${ico('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>')}<span class="sr">${T("f_date")}</span>${esc(when(e))}</span><span title="${esc(T("f_place"))}">${ico('<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/>')}<span class="sr">${T("f_place")}</span>${esc(F(e,"city"))}${L==="en"?", ":"，"}${esc(F(e,"country"))}${myLL()&&distOf(e)!=null?`<em class="dist">${esc(fmtKm(distOf(e)))}</em>`:""}</span></div>
+      <div class="cfoot"><span class="cats">${e.cats.map(c=>T("CATS")[c]||"").filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</span>${st!=="ended"?`<button type="button" class="cmpb" data-cmp="${esc(e.id)}" aria-pressed="${CMP.includes(e.id)}">${CMP.includes(e.id)?"✓ "+T("cmpShortOn"):"＋ "+T("cmpShort")}</button>`:""}</div>
+      </div></article>`}).join("")
     +(r.length>S.shown?`<div class="more"><button class="btn ghost" id="moreB" type="button">${T("more9")(r.length-S.shown)}</button></div>`:"")
     :`<div class="empty"><span class="serif">No exhibitions found</span>${S.favOnly?T("emptyFav"):T("empty")}</div>`;
   $("#grid").querySelectorAll(".card").forEach(c=>reduce?c.classList.add("in"):io.observe(c));
@@ -1833,7 +1904,7 @@ $("#botX").onclick=()=>{$("#bot").classList.remove("open");$("#botBtn").setAttri
 $("#toTop").onclick=()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"});
 $("#toTop").setAttribute("aria-label",L==="en"?"Back to top":"回到頂部");
 const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){document.querySelectorAll("nav .l a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
-["about","list","foot"].forEach(id=>{const n=document.getElementById(id);if(n)spy.observe(n)});
+["about","list","aboutMore"].forEach(id=>{const n=document.getElementById(id);if(n)spy.observe(n)});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|select|textarea/i.test(document.activeElement.tagName)&&!$("#drawer").classList.contains("open")){e.preventDefault();$("#list").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(()=>$("#q").focus({preventScroll:true}),350)}});
 /* ---------- v7: dark mode, autocomplete, lightbox, drawer tabs, read aloud, feedback, faq ---------- */
 Object.assign(TX.zh,{dmLabOn:"淺色閱讀",dmLabOff:"深色閱讀",dmOn:"切換成淺色模式",dmOff:"切換成深色模式",t_dark:"已切換成深色模式",t_light:"已切換成淺色模式",
@@ -1853,7 +1924,7 @@ Object.assign(TX.zh,{dmLabOn:"淺色閱讀",dmLabOff:"深色閱讀",dmOn:"切換
   ["我的定位會被保存或上傳嗎","只有在你同意之後才會取得定位，用途是找出離你最近的展覽；位置只存在你自己的瀏覽器裡，不會上傳；不同意也沒關係，可以從國家再到城市自己挑選"],
   ["一般民眾可以去參觀嗎","每場展覽的參觀對象不同，有些只開放業界人士；詳情頁會標示「一般民眾可參觀」或「限業界人士」，並整理報名方式、費用與需要攜帶的證件"],
   ["攤位資訊為什麼有些展覽沒有","我們只列出能在官方展商名單或官方新聞稿查證的攤位，查不到就不列，避免提供錯誤資訊；有官方完整名單的展覽，會附上名單連結"],
-  ["展覽照片從哪裡來","每張照片都標示來源與拍攝年度，沒有合法使用依據的照片不會上架；還沒有照片的展覽，會以「領域示意圖」呈現"]]});
+  ["展覽照片從哪裡來","每張照片都標示來源與拍攝年度，沒有合法使用依據的照片不會上架；還沒有照片的展覽，會以只寫日期與城市的文字封面呈現"]]});
 Object.assign(TX.en,{dmLabOn:"Light",dmLabOff:"Dark",dmOn:"Switch to light mode",dmOff:"Switch to dark mode",t_dark:"Dark mode on",t_light:"Light mode on",
  acExpo:"Exhibitions",acPlace:"Cities and countries",acCat:"Fields",acNone:"No suggestions, press Enter to search",acCity:n=>n+(n>1?" shows":" show"),acCatS:"Filter this field",
  tabInfo:"Overview",tabAcc:"Getting there",tabReg:"Register",tabBooth:"Booths",tabPrep:"Prepare",tabRem:"Remind",
@@ -1871,7 +1942,7 @@ Object.assign(TX.en,{dmLabOn:"Light",dmLabOff:"Dark",dmOn:"Switch to light mode"
   ["Is my location stored or uploaded","Location is read only after you agree, to find the exhibitions nearest you; it stays in your own browser and is never uploaded, and if you decline you can pick a country and city yourself"],
   ["Can the general public attend","It depends on the show, some are trade only; each detail page marks it as open to the public or trade only, with how to register, fees and what ID to bring"],
   ["Why do some shows have no booth list","We only list booths we can verify in official exhibitor lists or press releases, and leave out anything we cannot confirm; where an official full list exists, we link to it"],
-  ["Where do the photos come from","Every photo carries its source and year, and photos without a lawful basis for use are not published; shows without photos use a labelled field illustration"]]});
+  ["Where do the photos come from","Every photo carries its source and year, and photos without a lawful basis for use are not published; shows without photos get a simple typographic cover with the date and city"]]});
 
 /* dark mode */
 (()=>{const b=$("#dmBtn");const set=(on,anim)=>{const h=document.documentElement;if(anim&&!reduce){h.classList.add("dk-anim");setTimeout(()=>h.classList.remove("dk-anim"),600)}h.classList.toggle("dark",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",T(on?"dmOn":"dmOff"));b.title=T(on?"dmOn":"dmOff");{const l=b.querySelector(".dl");if(l)l.textContent=T(on?"dmLabOn":"dmLabOff")}store.set("cxDark",on?"1":"0")};
@@ -2042,9 +2113,9 @@ function entry(e){const R=e.reg||{},f=(R.fee||"")+" "+(e.i18n?.en?.reg?.fee||"")
   if(R.aud==="public")return /免費|free/i.test(f)?["free",T("enFree")]:/購票|售票|付費|ticket|paid/i.test(f)?["tix",T("enTicket")]:null;
   if(R.aud==="pro")return /購票|售票|付費|ticket|paid/i.test(f)?["pro",T("enProPay")]:/預登|pre-?reg/i.test(f)?["pro",T("enProReg")]:["pro",T("enPro")];return null}
 /* who is it for: derived only from the verified audience and fields */
-Object.assign(TX.zh,{rPub:"家屬・照顧者可參觀",rPro:"業界・B2B 採購",rLtc:"長照機構",rAtU:"輔具使用者",rAtB:"輔具業者",rMed:"醫療院所",
+Object.assign(TX.zh,{cmpShort:"比較",cmpShortOn:"已加入",rPub:"家屬・照顧者可參觀",rPro:"業界・B2B 採購",rLtc:"長照機構",rAtU:"輔具使用者",rAtB:"輔具業者",rMed:"醫療院所",
  accH:"交通與無障礙",accMrt:"大眾運輸",accNav:"Google 地圖導航",accNavS:"用大眾運輸規劃路線",accChk:"出發前建議向展館確認",accChkL:["輪椅借用與數量","無障礙停車位與入口","無障礙廁所與電梯位置"],accSite:"展館官方網站",accNote:"輪椅借用、無障礙停車等細節，各展覽現場安排不同，我們查不到官方明確資料的項目不會直接寫上，請以展館公告為準"});
-Object.assign(TX.en,{rPub:"Open to families & carers",rPro:"Trade & B2B buyers",rLtc:"Care providers",rAtU:"AT users",rAtB:"AT suppliers",rMed:"Hospitals & clinics",
+Object.assign(TX.en,{cmpShort:"Compare",cmpShortOn:"Added",rPub:"Open to families & carers",rPro:"Trade & B2B buyers",rLtc:"Care providers",rAtU:"AT users",rAtB:"AT suppliers",rMed:"Hospitals & clinics",
  accH:"Getting there & accessibility",accMrt:"Public transport",accNav:"Navigate in Google Maps",accNavS:"Plan a public transport route",accChk:"Worth checking with the venue first",accChkL:["Wheelchair loan and availability","Accessible parking and entrances","Accessible toilets and lifts"],accSite:"Venue website",accNote:"Wheelchair loan, accessible parking and similar details vary by show, and we only list what official sources confirm, so please follow the venue's own notices"});
 function roles(e){const a=e.reg?.aud,c=e.cats||[],o=[];if(a==="public")o.push(["pub",T("rPub")]);else if(a==="pro")o.push(["pro",T("rPro")]);
   const f=c.includes("ltc")?T("rLtc"):c.includes("assistive")?(a==="public"?T("rAtU"):T("rAtB")):(c.includes("smart")||c.includes("tele"))?T("rMed"):"";if(f)o.push(["f",f]);return o.slice(0,2)}
@@ -2059,25 +2130,28 @@ function accHtml(e){const v=VENUE[e.venue]||{},q=v.q||(e.venue+" "+e.city);const
    <div class="acci chk"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4.5" r="1.6"/><path d="M11 7v6h5l2 5"/><path d="M8 10.5a5 5 0 1 0 6.5 7"/></svg></i><div><b>${T("accChk")}</b><ul>${T("accChkL").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${v.site?`<a class="linkbtn" href="${esc(v.site)}" target="_blank" rel="noopener">${T("accSite")} ↗</a>`:""}</div></div>
   </div><p class="accn">${T("accNote")}</p></div>`}
 /* about page, long form */
-Object.assign(TX.zh,{abH:"關於照護科技展覽誌",abLead:"一個只整理照護科技展覽的地方，讓找展覽這件事變得簡單、可靠、看得懂",
+Object.assign(TX.zh,{abMore:"展開完整介紹",abLess:"收合介紹",abH:"關於照護科技展覽誌",abLead:"一個只整理照護科技展覽的地方，讓找展覽這件事變得簡單、可靠、看得懂",
  abWhyH:"為什麼要做這個網站",abWhy1:"輔具、長照、遠距醫療和智慧醫療的展覽，資訊分散在各個主辦單位的網站，日期常常變動，報名方式和入場資格也各不相同，想去看展的人往往要開好幾個分頁才拼得出完整的樣子",
  abWhy2:"照護家屬想知道能不能帶長輩去、現場能不能試用輔具；醫護與機構人員想知道要不要換證、有沒有積分、哪些廠商會參展，這裡把這些資訊集中整理，讓每一種讀者都能用最短的時間，判斷這場展覽值不值得去",
  abPr:[["只收錄展覽","不放產品廣告，也不放與展覽無關的消息，跑馬燈只收和四個領域相關、附有來源的公告"],["每一筆都有來源","日期、地點、報名方式、攤位、亮點都來自主辦單位官網、政府機關或可信媒體，查不到就不寫，也不猜測"],["每週自動核對","每週一自動搜尋官方公告，新增展覽、更新日期與報名資訊，每天另外更新最新消息"],["為兩種讀者設計","同一場展覽分成「給照護家屬」與「給醫護與機構」兩種角度整理，各取所需"]],
  abFlowH:"資料怎麼來",abFlow:[["搜尋","每週搜尋國內外主辦單位的官方公告、報名頁與參展商名單"],["查證","比對官網、政府公告與媒體報導，來源互相矛盾的地方會標記，交給站長人工確認"],["整理","寫成中英文對照的展覽資料，日期、入場方式、攤位分欄整理，不使用公關稿原文"],["同步","資料寫入後網站即時更新，不需要重新整理"],["下架","展覽結束後保留 30 天方便回顧，之後自動移除，下一屆公布後接續上架"]],
  abForH:"適合誰使用",abFor:["想帶長輩試用輔具、了解補助的照護家屬","在找新技術、新廠商的醫護人員與長照機構","需要掌握國內外展期的輔具與醫療科技業者","關心高齡照護與智慧醫療發展的學生與研究者"],
- abPhotoH:"關於展覽照片",abPhoto:"每張照片都標示來源與拍攝年度，沒有合法使用依據的照片不會上架；還沒有照片的展覽會以「領域示意圖」呈現，並清楚標示",
+ abPhotoH:"關於展覽照片",abPhoto:"每張照片都標示來源與拍攝年度，沒有合法使用依據的照片不會上架；還沒有照片的展覽會以酒紅色的文字封面呈現，只寫日期與城市，不會拿其他展覽或來源不明的照片代替",
  abFixH:"發現資料有誤",abFix:"每場展覽的詳情頁最下方都有「這個資訊有幫助嗎」，選「需要改進」並勾選有問題的地方，我們會在下次更新時重新查證",
  abNote:"本站為非營利的資訊整理，不收取刊登費用，展覽內容與規定一律以主辦單位最新公告為準"});
-Object.assign(TX.en,{abH:"About Care Expo Journal",abLead:"One place for care technology exhibitions, so finding the right show is simple, reliable and easy to understand",
+Object.assign(TX.en,{abMore:"Read the full story",abLess:"Show less",abH:"About Care Expo Journal",abLead:"One place for care technology exhibitions, so finding the right show is simple, reliable and easy to understand",
  abWhyH:"Why this site exists",abWhy1:"Shows on assistive technology, long-term care, telehealth and smart health are scattered across organisers' websites, dates shift often, and registration and entry rules differ, so visitors end up stitching the picture together from many tabs",
  abWhy2:"Families want to know if they can bring an older relative and try equipment on site, while clinicians and care providers want to know about badges, CE credits and exhibitors, this site brings that together so every reader can decide quickly whether a show is worth the trip",
  abPr:[["Exhibitions only","No product ads and nothing unrelated, the ticker only carries sourced news from the four fields"],["Every entry is sourced","Dates, venues, registration, booths and highlights come from organisers, government bodies or credible media, if we cannot verify it we leave it out"],["Checked every week","Every Monday official announcements are searched to add shows and update dates and registration, and news is refreshed daily"],["Built for two readers","Each show is summarised twice, once for families and carers, once for clinicians and providers"]],
  abFlowH:"Where the data comes from",abFlow:[["Search","Official announcements, registration pages and exhibitor lists are searched every week"],["Verify","Organisers, government notices and media are compared, and conflicts are flagged for the editor to confirm"],["Write","Entries are written in Chinese and English, with dates, entry rules and booths in clear fields, never copied press text"],["Sync","Once saved, the site updates live without a reload"],["Archive","Closed shows stay for 30 days for reference, then they are removed, and the next edition takes their place"]],
  abForH:"Who it is for",abFor:["Families who want to try assistive devices and learn about subsidies","Clinicians and care providers looking for new technology and suppliers","Assistive and medical technology companies planning their show calendar","Students and researchers following ageing care and digital health"],
- abPhotoH:"About the photos",abPhoto:"Every photo carries its source and year, photos without a lawful basis for use are not published, and shows without photos use a clearly labelled field illustration",
+ abPhotoH:"About the photos",abPhoto:"Every photo carries its source and year, photos without a lawful basis for use are not published, and shows without photos get a wine-red typographic cover with just the date and city, never a stand-in photo from elsewhere",
  abFixH:"Spotted a mistake",abFix:"At the bottom of each exhibition page, choose Needs work in Was this information helpful and tick what is wrong, it will be re-checked in the next update",
  abNote:"This is a non-profit listing with no paid placements, and the organiser's latest notice always takes precedence"});
-function aboutMore(){const pr=$("#abPr");if(!pr)return;pr.innerHTML=T("abPr").map(([h,t],i)=>`<div class="abp"><span class="n">${String(i+1).padStart(2,"0")}</span><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join("");
+function abOpen(on){const b=$("#abBody"),t=$("#abTg");if(!b)return;b.classList.toggle("open",on);b.inert=!on;t.setAttribute("aria-expanded",on);$("#abTgL").textContent=T(on?"abLess":"abMore")}
+$("#abTg").onclick=()=>abOpen(!$("#abBody").classList.contains("open"));
+document.querySelectorAll('a[href="#aboutMore"]').forEach(a=>a.addEventListener("click",()=>abOpen(true)));
+function aboutMore(){const pr=$("#abPr");if(!pr)return;$("#abTgL").textContent=T($("#abBody").classList.contains("open")?"abLess":"abMore");pr.innerHTML=T("abPr").map(([h,t],i)=>`<div class="abp"><span class="n">${String(i+1).padStart(2,"0")}</span><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join("");
   $("#abFlow").innerHTML=T("abFlow").map(([h,t])=>`<li><b>${esc(h)}</b><span>${esc(t)}</span></li>`).join("");
   $("#abFor").innerHTML=T("abFor").map(t=>`<li>${esc(t)}</li>`).join("")}
 /* ---------- controls ---------- */
@@ -2092,7 +2166,7 @@ const setFs=on=>{document.documentElement.classList.toggle("big",on);$("#fsBtn")
 $("#fsBtn").onclick=()=>{setFs(!document.documentElement.classList.contains("big"));toast(document.documentElement.classList.contains("big")?T("t_big"):T("t_norm"))};
 $("#langBtn").onclick=()=>{L=L==="en"?"zh":"en";store.set("cxLang",L);render();if(curId)openD(curId)};
 
-function render(){staticText();faq();aboutMore();window.dmLabel?.();botUI();ticker();stats();tray();if(typeof needPhotos==="function")needPhotos();tiles();nextUp();nearUI();chips();if(!$("#moreF").hidden)timeline();cards();viewUI();if(G.refresh){G.refresh();const g=cityGroups().find(x=>x.city===G.focus);if(g)gnow(g)}}
+function render(){staticText();faq();aboutMore();if($("#abBody")&&!$("#abBody").classList.contains("open"))$("#abBody").inert=true;window.dmLabel?.();botUI();ticker();stats();tray();if(typeof needPhotos==="function")needPhotos();tiles();nextUp();nearUI();chips();if(!$("#moreF").hidden)timeline();cards();viewUI();if(G.refresh){G.refresh();const g=cityGroups().find(x=>x.city===G.focus);if(g)gnow(g)}}
 try{const p=JSON.parse(sessionStorage.getItem("cxS3")||"null");if(p){Object.assign(S,p,{cats:new Set(p.cats||[]),shown:9});$("#q").value=S.q||"";$("#sbox").classList.toggle("has",!!S.q);if(S.aud!=="all"||S.month||S.region!=="all"||S.status!=="active"){advOpen(true)}}}catch(e){}
 document.documentElement.classList.toggle("big",!!store.get("cxFs"));
 saveFav();render();

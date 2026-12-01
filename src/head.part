@@ -897,5 +897,73 @@ html.dark .irow .dlw{color:#d6bc94}
 html.dark .ab-head h2{color:var(--ink)}html.dark .ab-flow li::before{background:#d6bc94;color:#3b121b}
 @media(max-width:900px){.ab-pr{grid-template-columns:1fr 1fr}.ab-flow ol{grid-template-columns:1fr;gap:18px}.ab-flow li{padding:0 0 0 46px}.ab-flow li::after{left:15px;right:auto;top:36px;bottom:-14px;width:1px;height:auto}.ab-two{grid-template-columns:1fr}}
 @media(max-width:560px){.ab-pr{grid-template-columns:1fr}}
+/* ===== v12: card skeleton ===== */
+.grid{gap:clamp(24px,2.4vw,32px)!important;align-items:stretch}
+.card{background:#fffdfb;border:1px solid rgba(74,15,22,.08);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(43,6,10,.03);transition:opacity .6s ease,transform .6s var(--ease),border-color .4s var(--ease),box-shadow .5s var(--ease)!important}
+.card:hover{border-color:rgba(184,151,104,.6);box-shadow:0 18px 40px -18px rgba(43,6,10,.22)}
+.card .art{margin:0!important;border-radius:0!important;aspect-ratio:16/10;box-shadow:none!important}
+.card:hover .art{box-shadow:none!important}
+.card .ilbl,.card .entry{display:none!important}
+.cbody{flex:1;display:flex;flex-direction:column;padding:22px 26px 22px}
+.card .roles{margin:0 0 12px}
+.role.e-free{border-color:rgba(79,107,58,.5);color:#4f6b3a;background:rgba(79,107,58,.07)}
+.role.e-pro{border-color:rgba(74,15,22,.28);color:var(--wine);background:rgba(74,15,22,.04)}
+.role.e-tix{border-color:rgba(184,151,104,.55);color:#7a5a2e}
+.card h3{font-weight:500!important;font-size:20.5px;line-height:1.5}
+.card .en{margin:4px 0 12px!important}
+.card .tk{-webkit-line-clamp:2!important;margin:0 0 16px!important;font-size:15px;line-height:1.8;opacity:.78}
+.card .facts{gap:6px;margin-bottom:18px;font-size:15.5px}
+.card .facts>span{display:flex;align-items:center;gap:10px}
+.card .facts svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--champ);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card .facts .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card .facts .dist{font-style:normal;margin-left:8px;font-size:13.5px;color:var(--mute)}
+.cfoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
+.cfoot .cats{font-size:13.5px;color:var(--mute);letter-spacing:.08em}
+.cfoot .cats i{font-style:normal;margin:0 7px;color:var(--champ)}
+.cfoot .cmpb{margin-left:0;border-style:solid;border-color:rgba(184,151,104,.45);flex:none}
+/* only two things sit on the photo: status and star */
+.card .badge{background:rgba(43,12,18,.55)!important;color:#ead7b6!important;border:1px solid rgba(216,190,150,.35);backdrop-filter:blur(8px) saturate(1.2);-webkit-backdrop-filter:blur(8px) saturate(1.2);box-shadow:none!important}
+.card .badge.soon{background:rgba(74,15,22,.82)!important;color:#f3e2c4!important;border-color:rgba(216,190,150,.6)}
+.card .badge.ongoing{background:rgba(52,72,38,.72)!important;color:#eef2e4!important;border-color:rgba(201,227,168,.35)}
+.card .badge.ended{background:rgba(40,34,35,.7)!important;color:#efe8e2!important}
+.card .star{top:10px;right:10px;width:40px;height:40px;background:rgba(43,12,18,.4);backdrop-filter:blur(8px);color:#f5efea}
+.card .star:hover{background:rgba(43,12,18,.6)}
+/* typographic magazine cover when a show has no photo yet */
+.mcover{position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 10%,#6b2230 0%,#4a0f16 55%,#330910 100%);color:#f5efea;overflow:hidden}
+.mcover::before{content:"";position:absolute;inset:12px;border:1px solid rgba(216,190,150,.5);border-radius:8px;pointer-events:none}
+.mcover .wm{position:absolute;right:-6%;bottom:-14%;height:92%;width:auto;opacity:.09;pointer-events:none}
+.mcover .mk{position:absolute;left:28px;bottom:28px;font:500 10.5px Jost,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:rgba(216,190,150,.85)}
+.mcover .md{position:absolute;left:26px;top:50%;transform:translateY(-62%);font:italic 500 clamp(52px,6vw,72px)/1 "Cormorant Garamond",serif;letter-spacing:.01em;color:#f5efea}
+.mcover .my{position:absolute;left:30px;top:50%;transform:translateY(80%);font:500 13px Jost,sans-serif;letter-spacing:.3em;color:#d8be96}
+.mcover .mc{position:absolute;right:28px;bottom:28px;font:500 10.5px Jost,"Noto Sans TC",sans-serif;letter-spacing:.24em;color:rgba(245,239,234,.75)}
+.card:hover .mcover .wm{opacity:.13;transition:opacity .6s}
+.drawer .head .mcover .md{font-size:84px}
+html.dark .card{background:#2a171c;border-color:rgba(239,232,226,.08)}
+html.dark .role.e-free{color:#b9cf9c;border-color:rgba(185,207,156,.4)}html.dark .role.e-pro{color:#e4b6ad}html.dark .role.e-tix{color:#d8be96}
+@media(max-width:560px){.cbody{padding:20px 20px 18px}}
+.cfoot .cats{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px;min-width:0}
+.cfoot .cats span{white-space:nowrap}
+.cfoot .cmpb{font-size:13.5px;padding:2px 12px;min-height:32px}
+.mcover .mtx{position:absolute;left:28px;right:28px;bottom:24px;display:flex;flex-direction:column;gap:4px}
+.mcover .md{position:static!important;transform:none!important;font-size:clamp(44px,4.6vw,60px)!important;line-height:.95!important}
+.mcover .my{position:static!important;transform:none!important;font-size:11.5px!important;letter-spacing:.34em!important}
+.mcover .mc{position:static!important;margin-top:6px;font-size:10.5px!important;letter-spacing:.26em!important}
+.drawer .head .mcover .md{font-size:80px!important}
+.cfoot .cats i{display:none}
+.cfoot .cats span+span::before{content:"·";margin:0 7px;color:var(--champ)}
+.cfoot .cats{flex:1;flex-wrap:nowrap!important;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.about{gap:0!important}
+.ab-tg{margin-top:22px;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(184,151,104,.5);background:transparent;color:var(--wine);border-radius:999px;padding:0 20px;min-height:46px;font:400 15px "Noto Sans TC",sans-serif;letter-spacing:.12em;cursor:pointer;transition:background .25s,border-color .25s}
+.ab-tg:hover{border-color:var(--champ);background:rgba(184,151,104,.08)}
+.ab-tg .car{width:7px;height:7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .4s var(--ease)}
+.ab-tg[aria-expanded=true] .car{transform:translateY(2px) rotate(225deg)}
+.ab-col{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.ab-col.open{grid-template-rows:1fr}
+.ab-in{overflow:hidden;min-height:0;display:grid;gap:clamp(36px,4.5vw,56px)}
+.ab-col.open .ab-in{padding-top:clamp(36px,4.5vw,56px)}
+.ab-in>*{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .6s var(--ease)}
+.ab-col.open .ab-in>*{opacity:1;transform:none}
+.ab-col.open .ab-in>*:nth-child(2){transition-delay:.06s}.ab-col.open .ab-in>*:nth-child(3){transition-delay:.12s}.ab-col.open .ab-in>*:nth-child(4){transition-delay:.18s}.ab-col.open .ab-in>*:nth-child(5){transition-delay:.24s}
+html.dark .ab-tg{color:#d6bc94}
 </style>
 </head>

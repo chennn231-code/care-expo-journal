@@ -1,7 +1,7 @@
 <body>
 <div class="page">
 <nav id="nav">
-  <div class="l"><a href="#list" data-t="navList"></a><a href="#about" data-t="navCats"></a><a href="#foot" data-t="navAbout"></a></div>
+  <div class="l"><a href="#list" data-t="navList"></a><a href="#about" data-t="navCats"></a><a href="#aboutMore" data-t="navAbout"></a></div>
   <a class="logo" href="#top" data-ta="toTop"><img src="img/mark-cream.png" alt="Care Expo Journal"></a>
   <div class="r"><button class="fs" id="dmBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span class="dl"></span></button><button class="fs" id="langBtn" type="button"></button><button class="fs" id="fsBtn" type="button" aria-pressed="false"></button><a href="#list" id="jumpSearch" data-t="navSearch"></a><button id="favBtn" type="button"><span data-t="navFav"></span><span class="fav-n" id="favN">0</span></button></div>
 <div class="prog" id="prog"></div></nav>
@@ -27,17 +27,6 @@
     <div class="tiles" id="cats"></div>
   </section>
 
-  <section class="about reveal" id="aboutMore" aria-labelledby="abH">
-    <div class="ab-head"><p class="ab-k">About</p><h2 id="abH" data-t="abH"></h2><p class="ab-lead" data-t="abLead"></p></div>
-    <div class="ab-why"><h3 data-t="abWhyH"></h3><p data-t="abWhy1"></p><p data-t="abWhy2"></p></div>
-    <div class="ab-pr" id="abPr"></div>
-    <div class="ab-flow"><h3 data-t="abFlowH"></h3><ol id="abFlow"></ol></div>
-    <div class="ab-two">
-      <div class="ab-box"><h3 data-t="abForH"></h3><ul id="abFor"></ul></div>
-      <div class="ab-box"><h3 data-t="abPhotoH"></h3><p data-t="abPhoto"></p><h3 data-t="abFixH" style="margin-top:22px"></h3><p data-t="abFix"></p></div>
-    </div>
-    <p class="ab-note" data-t="abNote"></p>
-  </section>
 
   <section class="gsec" id="globe">
     <div class="sec-h reveal"><h2><span data-t="globeH"></span><span class="script">Around the World</span></h2><p data-t="globeHint"></p></div>
@@ -74,6 +63,19 @@
   <section class="faq" id="faq">
     <div class="sec-h reveal"><h2><span data-t="faqH"></span><span class="script">Questions</span></h2><p data-t="faqHint"></p></div>
     <div id="faqList"></div>
+  </section>
+  <section class="about reveal" id="aboutMore" aria-labelledby="abH">
+    <div class="ab-head"><p class="ab-k">About</p><h2 id="abH" data-t="abH"></h2><p class="ab-lead" data-t="abLead"></p><button type="button" class="ab-tg" id="abTg" aria-expanded="false" aria-controls="abBody"><span id="abTgL"></span><i class="car" aria-hidden="true"></i></button></div>
+    <div class="ab-col" id="abBody"><div class="ab-in">
+    <div class="ab-why"><h3 data-t="abWhyH"></h3><p data-t="abWhy1"></p><p data-t="abWhy2"></p></div>
+    <div class="ab-pr" id="abPr"></div>
+    <div class="ab-flow"><h3 data-t="abFlowH"></h3><ol id="abFlow"></ol></div>
+    <div class="ab-two">
+      <div class="ab-box"><h3 data-t="abForH"></h3><ul id="abFor"></ul></div>
+      <div class="ab-box"><h3 data-t="abPhotoH"></h3><p data-t="abPhoto"></p><h3 data-t="abFixH" style="margin-top:22px"></h3><p data-t="abFix"></p></div>
+    </div>
+    <p class="ab-note" data-t="abNote"></p>
+    </div></div>
   </section>
 </main>
 
