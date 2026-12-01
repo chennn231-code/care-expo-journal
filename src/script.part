@@ -703,7 +703,7 @@ function burst(el){if(reduce||!el)return;const r=el.getBoundingClientRect(),cx=r
 function shake(el){if(!el)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");buzz([20,40,20])}
 
 /* parallax & scroll-driven */
-(()=>{if(reduce)return;const fr=$(".frame"),h1=$(".hero h1"),lg=$(".hlogo"),zh=$(".hero .zh"),ov=$(".oval"),heads=[...document.querySelectorAll(".sec-h h2")];let tk=false;
+(()=>{if(reduce||matchMedia("(pointer:coarse)").matches||innerWidth<760)return;const fr=$(".frame"),h1=$(".hero h1"),lg=$(".hlogo"),zh=$(".hero .zh"),ov=$(".oval"),heads=[...document.querySelectorAll(".sec-h h2")];let tk=false;
   const run=()=>{tk=false;const y=scrollY,vh=innerHeight;
     const hr=heads.map(hd=>hd.getBoundingClientRect().top),orr=ov.getBoundingClientRect().top;
     if(y<vh*1.4){fr.style.transform=`translate3d(0,${y*-.06}px,0) scale(${1+y*.00008})`;h1.style.transform=`translate3d(0,${y*.22}px,0)`;h1.style.opacity=Math.max(0,1-y/(vh*.75));zh.style.transform=`translate3d(0,${y*.16}px,0)`;zh.style.opacity=Math.max(0,1-y/(vh*.6));lg.style.transform=`translate3d(0,${y*.28}px,0)`}

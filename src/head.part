@@ -1025,5 +1025,16 @@ html.dark .st b{color:#d8be96!important}
  .gwrap{margin-left:calc(-1 * clamp(18px,5vw,72px));margin-right:calc(-1 * clamp(18px,5vw,72px));border-radius:0!important;padding:28px 18px 26px!important;box-shadow:none!important}
  .gwrap .gnow{margin:0 2px}
 }
+/* touch screens: no scroll-linked parallax and no live blur over moving content, both stutter on iOS */
+@media(hover:none),(pointer:coarse),(max-width:760px){
+ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(74,15,22,.985)!important}
+ .botbtn,.totop,.card .badge,.card .star,.gnow,.gzoom button,.zhint,.ilbl{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .botbtn,.totop{background:rgba(74,15,22,.94)!important}
+ .card .badge{background:rgba(43,12,18,.82)!important}.card .star{background:rgba(43,12,18,.6)!important}
+ .gnow{background:rgba(43,12,18,.9)!important}
+ .tview{-webkit-mask-image:none;mask-image:none}
+ .ttrack{will-change:transform;transform:translateZ(0)}
+ .reveal{transition-duration:.5s}
+}
 </style>
 </head>
