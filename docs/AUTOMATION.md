@@ -4,8 +4,10 @@
 
 | 任務 | 時間（台北） | 寫入 | 完成後 |
 | --- | --- | --- | --- |
-| 展覽誌每週自動更新 | 每週一 07:20 | expos/*、meta/sync | 手機通知週報 |
-| 展覽誌每日消息更新 | 每天 06:50 | news/* | 不通知 |
+| 展覽誌每週自動更新 | 每週一 07:20 | expos/*、meta/sync，再同步到這個倉庫的 data/seed.json | 手機通知週報 |
+| 展覽誌每日消息更新 | 每天 06:50 | news/*，再同步到這個倉庫的 data/news.json | 不通知 |
+
+公開網站（GitHub Pages）沒有資料庫，所以兩個任務寫完資料庫後，會把最新資料匯出到 data/，執行 tools/build.py 與 tools/check.py，再 commit 並 push 到 main，GitHub Pages 會在幾分鐘內自動更新
 
 共同原則：
 - 每一筆資訊都要有可查證的公開來源，查不到就不寫

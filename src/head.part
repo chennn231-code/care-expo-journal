@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>照護科技展覽誌</title>
+<title>照護科技展覽誌｜輔具・長照・遠距醫療・智慧醫療展覽資訊 Care Expo Journal</title>
+<meta name="description" content="整理台灣與國際的輔具、長期照護、遠距醫療、智慧醫療展覽，日期、地點、報名方式、入場資格與攤位資訊每週核對官方來源更新，並提供提醒、交通與無障礙資訊">
+<meta name="theme-color" content="#4a0f16">
+<link rel="canonical" href="https://chennn231-code.github.io/care-expo-journal/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="照護科技展覽誌 Care Expo Journal">
+<meta property="og:title" content="照護科技展覽誌｜輔具・長照・遠距醫療・智慧醫療展覽資訊">
+<meta property="og:description" content="國內外照護科技展覽一次看，每筆資料都附官方來源，每週自動更新">
+<meta property="og:url" content="https://chennn231-code.github.io/care-expo-journal/">
+<meta property="og:image" content="https://chennn231-code.github.io/care-expo-journal/img/og.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">__JSONLD__</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+TC:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Pinyon+Script&family=Jost:wght@400;500&display=swap" rel="stylesheet">

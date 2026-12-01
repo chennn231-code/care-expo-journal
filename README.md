@@ -4,7 +4,8 @@
 
 只整理「展覽資訊」的網站，聚焦四個領域：輔具、長期照護、遠距醫療、智慧醫療，涵蓋台灣與國外展覽，有中文與英文兩種模式
 
-- 線上版本：發布在 Claude 的 artifact（目前只有擁有者看得到）
+- 公開網址：https://chennn231-code.github.io/care-expo-journal/（GitHub Pages，從 main 分支根目錄發布）
+- Claude 版本：artifact 版，多了資料庫即時同步、語音朗讀、回饋與擁有者上傳照片
 - 資料原則：網站上每一筆日期、地點、報名方式、攤位、亮點都必須有可查證的公開來源，查不到就不寫
 
 ## 網站有什麼
@@ -27,6 +28,9 @@
 ```
 care-expo-journal/
 ├─ index.html          由 tools/build.py 產生，不要直接改
+├─ sitemap.xml         由 tools/build.py 產生，給搜尋引擎
+├─ robots.txt          允許搜尋引擎收錄並指向 sitemap
+├─ .nojekyll           讓 GitHub Pages 直接提供檔案
 ├─ src/                網站原始碼，分成四個片段
 │  ├─ head.part        <head> 與全部 CSS
 │  ├─ body.part        頁面結構（__HERO__ 會換成 hero.part）
@@ -40,7 +44,8 @@ care-expo-journal/
 │  └─ ev/              各展覽照片（都要有來源與年度）
 ├─ brand/              CX 字母組合向量檔與預覽
 ├─ tools/
-│  ├─ build.py         組合出 index.html
+│  ├─ build.py         組合出 index.html 與 sitemap.xml
+│  ├─ jsonld.py        產生給 Google 的 schema.org 結構化資料
 │  └─ check.py         發布前檢查
 └─ docs/
    ├─ ARCHITECTURE.md  架構、資料流、執行環境能力
@@ -62,6 +67,12 @@ python3 -m http.server 8765   # 打開 http://localhost:8765
 ```
 
 發布到 Claude artifact 時，上傳 `index.html` 和有變動的 `img/`、`data/world.json`
+
+## 搜尋引擎
+
+- 標題、描述、canonical、Open Graph 分享圖（img/og.png）都寫在 src/head.part
+- 每次組合時，即將舉行的展覽會寫成 schema.org Event 結構化資料，Google 有機會在搜尋結果顯示活動日期與地點
+- 第一次上線後，到 Google Search Console 新增網站並提交 sitemap.xml，可以加快被收錄
 
 ## 寫作規則
 

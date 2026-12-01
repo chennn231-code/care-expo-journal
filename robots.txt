@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chennn231-code.github.io/care-expo-journal/sitemap.xml
