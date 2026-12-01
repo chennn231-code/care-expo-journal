@@ -979,5 +979,18 @@ html.dark .role.e-free{color:#b9cf9c;border-color:rgba(185,207,156,.4)}html.dark
 .ab-col.open .ab-in>*{opacity:1;transform:none}
 .ab-col.open .ab-in>*:nth-child(2){transition-delay:.06s}.ab-col.open .ab-in>*:nth-child(3){transition-delay:.12s}.ab-col.open .ab-in>*:nth-child(4){transition-delay:.18s}.ab-col.open .ab-in>*:nth-child(5){transition-delay:.24s}
 html.dark .ab-tg{color:#d6bc94}
+/* stats: always visible numbers, champagne serif */
+.st b{color:#8a6a3c!important;font-size:clamp(42px,4.6vw,58px)!important;font-weight:500!important;min-height:1em}
+html.dark .st b{color:#d8be96!important}
+.st span{letter-spacing:.12em}
+/* tiles: deep wine gradient so captions always read */
+.tile::after{background:linear-gradient(to top,rgba(35,8,14,.9) 0%,rgba(35,8,14,.55) 30%,rgba(35,8,14,0) 62%)!important}
+.tile .cap b{color:#f5efea;font-weight:500!important;letter-spacing:.12em;text-shadow:0 1px 10px rgba(20,4,8,.45)}
+.tile .cap span{color:#d8be96;opacity:1!important;letter-spacing:.08em}
+/* editorial sign-off */
+.sig{align-items:center!important;border-top:1px solid rgba(184,151,104,.35)!important;padding-top:24px!important}
+.sig img.dot{height:52px!important;align-self:center}
+.sig>div{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.sig .script{font-size:28px!important;line-height:1!important}
 </style>
 </head>

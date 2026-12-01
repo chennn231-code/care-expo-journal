@@ -626,9 +626,9 @@ function stats(){
   const up=DATA.filter(e=>status(e)!=="ended"),dom=up.filter(e=>e.region==="domestic").length,nx=up.filter(e=>!e.tba).sort((a,b)=>a.start.localeCompare(b.start))[0];
   const nd2=nx?Math.max(0,dayN(nx.start)-dayN(today)):0;
   const items=[[up.length,"stUp"],[dom,"stDom"],[up.length-dom,"stIntl"],[nd2,"stNext"]];
-  $("#stats").innerHTML=items.map(([n,k])=>`<div class="st"><b data-n="${n}">${reduce?n:0}</b><span>${T(k)}</span></div>`).join("");
-  if(!reduce){const go=()=>document.querySelectorAll("#stats b").forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
-    const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){go();o.disconnect()}},{threshold:.4});o.observe($("#stats"))}
+  $("#stats").innerHTML=items.map(([n,k])=>`<div class="st"><b data-n="${n}">${n}</b><span>${T(k)}</span></div>`).join("");
+  if(!reduce&&!window.__statsDone){const go=()=>{window.__statsDone=true;document.querySelectorAll("#stats b").forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
+    const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){go();o.disconnect()}},{threshold:.15});o.observe($("#stats"))}
 }
 
 /* view toggle: list / timeline */
