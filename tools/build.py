@@ -5,6 +5,7 @@
 import datetime, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from jsonld import jsonld
+from pages import build_pages, BASE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, DATA = ROOT / "src", ROOT / "data"
@@ -16,14 +17,20 @@ def embed(name):
 today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d")
 seed = json.loads((DATA / "seed.json").read_text("utf-8"))
 # 給 Google 的結構化資料：網站資訊加上即將舉行的展覽（schema.org Event）
-head = (SRC / "head.part").read_text("utf-8").replace("__JSONLD__", jsonld(seed, today))
+ALT = (f'<link rel="alternate" hreflang="zh-Hant" href="{BASE}">\n'
+       f'<link rel="alternate" hreflang="en" href="{BASE}en/">\n'
+       f'<link rel="alternate" hreflang="x-default" href="{BASE}">')
+# 建置日期就是公開網站上顯示的「最近一次自動更新」
+head = (SRC / "head.part").read_text("utf-8").replace("__JSONLD__", jsonld(seed, today)).replace("__BUILT__", today).replace("__ALT__", ALT)
 body = (SRC / "body.part").read_text("utf-8").replace("__HERO__", (SRC / "hero.part").read_text("utf-8"))
 script = (SRC / "script.part").read_text("utf-8").replace("__NEWS__", embed("news.json")).replace("__SEED__", embed("seed.json"))
-(ROOT / "index.html").write_text(head + body + script, "utf-8")
+page = head + body + script
+(ROOT / "index.html").write_text(page, "utf-8")
+# 英文版首頁與每個展覽的獨立頁
+extra = build_pages(ROOT, seed, today, page)
 # sitemap 的最後更新日跟著資料走
-(ROOT / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://chennn231-code.github.io/care-expo-journal/</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-</urlset>
-""", "utf-8")
+rows = [f"  <url><loc>{BASE}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>"]
+rows += [f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>{'0.9' if u.endswith('/en/') else '0.7'}</priority></url>" for u in extra]
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n", "utf-8")
+print("pages:", len(extra))
 print("index.html built,", (ROOT / "index.html").stat().st_size // 1024, "KB")

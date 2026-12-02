@@ -15,7 +15,7 @@ const dayN=s=>Math.round(Date.parse(s+"T00:00:00Z")/864e5);
 const store={get(k){try{return localStorage.getItem(k)}catch(x){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(x){}}};
 
 /* ---------- language ---------- */
-let L=store.get("cxLang")==="en"?"en":"zh";
+let L=window.__LANG||(store.get("cxLang")==="en"?"en":"zh");
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const TX={
 zh:{navList:"展覽總覽",navCats:"四大領域",navAbout:"關於本站",navSearch:"搜尋展覽",navFav:"我的收藏",toTop:"回到頂部",lang:"EN",langAria:"Switch to English",fsOn:"字級 A",fsOff:"字級 A+",fsAria:"放大字體",
@@ -54,7 +54,7 @@ zh:{navList:"展覽總覽",navCats:"四大領域",navAbout:"關於本站",navSea
  photoH:"展覽照片",photoS:"只有你這個擁有者看得到這一區",photoP:"從官網或媒體專區存下照片後，在這裡上傳，所有訪客都會看到這張專屬照片",photoUp:"上傳照片",photoRm:"改回預設照片",photoIng:"上傳中，請稍候",photoDone:"已更新照片",photoBig:"照片太大，請換一張小一點的",photoType:"只支援 JPG、PNG、WebP 格式",photoFail:"上傳沒有成功，請稍後再試",
  t_fav:"已加入收藏",t_unfav:"已取消收藏",t_copy:"已複製提醒文字",t_nocopy:"這個瀏覽器不允許複製",t_reset:"已清除篩選",t_big:"已放大字體",t_norm:"已恢復標準字體",t_apple:"正在開啟「捷徑」，加入提醒事項",t_apOk:"設定完成，現在可以一鍵加入提醒事項",t_photo:"已更新展覽照片",t_rm:"已改回預設照片",t_fail:"沒有成功，請稍後再試",
  sticky:{reg:"報名",rem:"提醒我",fav:"收藏"},
- footQ:"<span class=\"ph\">好的照護，</span><span class=\"ph\">往往只差<em>一次相遇</em></span><br><span class=\"ph\">我們先替你記下</span><span class=\"ph\">每一次相遇的時間</span>",footCite:"照護科技展覽誌　編輯室",footSrc:"資料來源為各展會官方網站與公開新聞稿，日期以主辦單位公告為準",srcN:n=>`目前收錄 ${n} 場展覽`,
+ footQ:"<span class=\"ph\">好的照護，</span><span class=\"ph\">往往只差<em>一次相遇</em></span><br><span class=\"ph\">我們先替你記下</span><span class=\"ph\">每一次相遇的時間</span>",footCite:"照護科技展覽誌　編輯室",fixLink:"發現資料有誤？回報更正 ↗",footSrc:"資料來源為各展會官方網站與公開新聞稿，日期以主辦單位公告為準",srcN:n=>`目前收錄 ${n} 場展覽`,
  remTextHead:"【展覽提醒】",remDate:"日期",remPlace:"地點",remFee:"入場",remReg:"報名",remFrom:"（來自 照護科技展覽誌）",close:"關閉",
  CATS:{assistive:"輔具",ltc:"長照",tele:"遠距醫療",smart:"智慧醫療"}},
 en:{navList:"Exhibitions",navCats:"Four fields",navAbout:"About",navSearch:"Search",navFav:"Saved",toTop:"Back to top",lang:"中文",langAria:"切換成中文",fsOn:"Text A",fsOff:"Text A+",fsAria:"Larger text",
@@ -93,7 +93,7 @@ en:{navList:"Exhibitions",navCats:"Four fields",navAbout:"About",navSearch:"Sear
  photoH:"Exhibition photo",photoS:"Only you, the owner, can see this section",photoP:"Save a photo from the official site or press kit and upload it here, every visitor will see it",photoUp:"Upload photo",photoRm:"Use default photo",photoIng:"Uploading, one moment",photoDone:"Photo updated",photoBig:"That photo is too large, try a smaller one",photoType:"JPG, PNG or WebP only",photoFail:"Upload failed, please try again later",
  t_fav:"Saved",t_unfav:"Removed from saved",t_copy:"Reminder text copied",t_nocopy:"This browser doesn't allow copying",t_reset:"Filters cleared",t_big:"Larger text on",t_norm:"Standard text size",t_apple:"Opening Shortcuts to add a reminder",t_apOk:"All set, Apple Reminders now works in one tap",t_photo:"Exhibition photo updated",t_rm:"Default photo restored",t_fail:"That didn't work, please try again later",
  sticky:{reg:"Register",rem:"Remind me",fav:"Save"},
- footQ:"Good care is often <em>one meeting</em> away<br>We keep track of when those meetings happen",footCite:"Care Expo Journal, Editors",footSrc:"Sources are organizers' websites and press releases, dates follow the organizers' announcements",srcN:n=>`${n} exhibitions listed`,
+ footQ:"Good care is often <em>one meeting</em> away<br>We keep track of when those meetings happen",footCite:"Care Expo Journal, Editors",fixLink:"Spot an error? Report a correction ↗",footSrc:"Sources are organizers' websites and press releases, dates follow the organizers' announcements",srcN:n=>`${n} exhibitions listed`,
  remTextHead:"[Exhibition reminder] ",remDate:"Dates",remPlace:"Venue",remFee:"Entry",remReg:"Register",remFrom:"(from Care Expo Journal)",close:"Close",
  CATS:{assistive:"Assistive Tech",ltc:"Long-term Care",tele:"Telehealth",smart:"Smart Health"}}};
 const T=k=>TX[L][k];
@@ -152,7 +152,7 @@ function imgKind(e){const m=e.imgMeta||{};if(m.imageType==="official")return T("
   $("#lace").innerHTML=s})();
 
 /* ---------- static text ---------- */
-let syncDate="",syncOff=false;
+let syncDate=/^\d{4}-\d{2}-\d{2}$/.test(window.__BUILT||"")?window.__BUILT:"",syncOff=false;
 function staticText(){
   document.documentElement.lang=L==="en"?"en":"zh-Hant";document.documentElement.classList.toggle("en",L==="en");
   document.querySelectorAll("[data-t]").forEach(n=>{const v=T(n.dataset.t);if(n.dataset.t==="heroSub")n.innerHTML=v;else n.textContent=v});
@@ -386,7 +386,7 @@ function openD(id,gi){
   $("#dClose").onclick=closeD;
   $("#favD").onclick=ev=>{favs.has(e.id)?favs.delete(e.id):favs.add(e.id);saveFav();const fb=ev.currentTarget;fb.textContent=favs.has(e.id)?T("favOn"):T("favAdd");if(favs.has(e.id))burst(fb);toast(favs.has(e.id)?T("t_fav"):T("t_unfav"));chips();cards()};
   if(!$("#drawer").classList.contains("open")){$("#drawer").scrollTop=0;$("#drawer").classList.add("open");$("#scrim").classList.add("open");document.body.style.overflow="hidden";$("#dClose").focus()}
-  try{history.replaceState(null,"","#e-"+e.id)}catch(x){}
+  try{history.replaceState(null,"",location.pathname+location.search+"#e-"+e.id)}catch(x){}
 }
 function closeD(){if(!$("#drawer").classList.contains("open"))return;$("#drawer").classList.remove("wide");curId=null;try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}$("#drawer").classList.remove("open");$("#scrim").classList.remove("open");document.body.style.overflow="";lastFocus?.focus?.()}
 $("#scrim").onclick=closeD;
@@ -815,7 +815,7 @@ $("#botForm").onsubmit=async e=>{e.preventDefault();const q=$("#botIn").value.tr
   const ws=q.toLowerCase().split(/[\s,，、]+/).filter(Boolean);const hay=x=>{const en=x.i18n?.en||{};return (x.name+x.en+x.city+x.country+x.venue+x.desc+(en.name||"")+(en.city||"")+(en.country||"")+x.cats.map(c=>TX.zh.CATS[c]+TX.en.CATS[c]).join("")).toLowerCase()};
   const r=DATA.filter(x=>status(x)!=="ended"&&ws.every(w=>hay(x).includes(w)));
   await botSay(esc(T("botKw")(q,r.length))+r.slice(0,4).map(x=>`<button type="button" class="bres" data-open="${esc(x.id)}"><b>${esc(NM(x))}</b><small>${esc(when(x))}・${esc(F(x,"city"))}</small></button>`).join(""))};
-function botUI(){$("#botBtn").innerHTML=`<span class="bdot"></span>${T("botBtn")}`;$("#botHead").textContent=T("botTitle");$("#botIn").placeholder=T("botPh");$("#botSendB").textContent=T("botSend")}
+function botUI(){$("#botBtn").innerHTML=`<span class="bdot"></span><svg class="bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.4" stroke-linecap="round"/></svg><span class="bt">${T("botBtn")}</span>`;$("#botBtn").setAttribute("aria-label",T("botTitle"));$("#botHead").textContent=T("botTitle");$("#botIn").placeholder=T("botPh");$("#botSendB").textContent=T("botSend")}
 $("#botBtn").onclick=()=>{const b=$("#bot"),open=!b.classList.contains("open");b.classList.toggle("open",open);$("#botBtn").setAttribute("aria-expanded",open);if(open&&!$("#botLog").children.length)botStart();if(open)setTimeout(()=>$("#botIn").focus({preventScroll:true}),300)};
 $("#botX").onclick=()=>{$("#bot").classList.remove("open");$("#botBtn").setAttribute("aria-expanded","false")};
 
@@ -1091,6 +1091,8 @@ document.documentElement.classList.toggle("big",!!store.get("cxFs"));
 saveFav();render();
 loadGlobe();
 if(!store.get("cxTour")&&!location.hash)setTimeout(()=>{if(!$("#drawer").classList.contains("open"))tour(0)},2600);
+if(window.__LANG)document.addEventListener("click",ev=>{const a=ev.target.closest?.('a[href^="#"]');if(!a)return;ev.preventDefault();const h=a.getAttribute("href");if(h==="#top"||h==="#"){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}const t=document.getElementById(h.slice(1));if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});try{history.replaceState(null,"",location.pathname+location.search+h)}catch(x){}}else location.hash=h});
+(()=>{let y0=scrollY,acc=0,tk=0;addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,d=y-y0;y0=y;if(innerWidth>560){document.documentElement.classList.remove("fabhide");return}acc=(Math.sign(d)===Math.sign(acc)?acc:0)+d;const open=$("#bot").classList.contains("open");if(!open&&acc>60&&y>300)document.documentElement.classList.add("fabhide");else if(acc<-30||y<200)document.documentElement.classList.remove("fabhide")})},{passive:true})})();
 const fromHash=()=>{const m=location.hash.match(/^#e-([a-z0-9-]+)$/);if(m)openD(m[1])};fromHash();addEventListener("hashchange",fromHash);
 
 /* ---------- live data ---------- */

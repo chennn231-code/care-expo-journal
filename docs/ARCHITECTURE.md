@@ -73,3 +73,13 @@ src/script.part┘  (__NEWS__ ← data/news.json，__SEED__ ← data/seed.json)
 - 支援 `prefers-reduced-motion`，動畫會關掉或變成瞬間切換
 - 觸控裝置不顯示自訂游標
 - 地球儀只在看得到時繪製，捲動時暫停，畫布解析度上限 1.5 倍
+
+## 產出的頁面
+
+| 路徑 | 來源 | 說明 |
+|---|---|---|
+| `index.html` | `tools/build.py` | 主站，繁中預設 |
+| `en/index.html` | `tools/pages.py` | 同一份主站，用 `<base href="../">` 指回資源，`window.__LANG="en"` 預設英文 |
+| `e/<id>/index.html` | `tools/pages.py` | 單一展覽的靜態頁，連回主站 `#e-<id>` 打開完整資訊 |
+
+`window.__BUILT` 是建置日期，公開網站沒有資料庫時，「最近一次自動更新」就顯示這個日期

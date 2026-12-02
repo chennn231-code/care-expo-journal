@@ -17,16 +17,17 @@
   "desc": "第十屆，匯聚逾 600 家醫療與科技機構，涵蓋醫學中心、AI 數位醫療與智慧醫院，並舉辦亞太醫療品質年會與國際一對一媒合會",
   "url": "https://ibmi.taiwan-healthcare.org/zh/index.php",
   "reg": {
-   "aud": "",
-   "fee": "入場資格以官網公告為準",
-   "how": "先到官網完成參觀登記，取得入場憑證",
+   "aud": "public",
+   "fee": "免費入場，需事先線上報名",
+   "how": "一般民眾加入官方 LINE 或填寫報名表單取得入場 QR Code，專業人士完成觀展報名後，展期出示 QR Code 並附 1 張名片至報到櫃台換證",
    "bring": [
-    "身分證件",
-    "手機上的登記 QR Code",
-    "名片（如需洽商）"
+    "入場 QR Code（紙本或手機）",
+    "名片或專業證件（專業人士換證用）"
    ],
    "tips": "部分醫院攤位開放預約專人導覽，名額有限",
-   "url": "https://ibmi.taiwan-healthcare.org/zh/index.php"
+   "url": "https://expo.taiwan-healthcare.org/visit-website/register",
+   "age": "基於安全考量，不開放 6 歲以下兒童入場",
+   "hours": "12/3–12/5 10:00–18:00，12/6 10:00–16:00"
   },
   "i18n": {
    "en": {
@@ -37,14 +38,15 @@
     "org": "Institute for Biotechnology and Medicine Industry (IBMI)",
     "desc": "The 10th edition brings together 600+ medical and tech organizations, from medical centers to AI digital health and smart hospitals, with an Asia-Pacific healthcare quality forum and international business matchmaking",
     "reg": {
-     "fee": "Admission rules as announced on the official site",
-     "how": "Complete visitor registration on the official site to get your entry pass",
+     "fee": "Free admission with online pre-registration",
+     "how": "The public registers via the official LINE account or web form to get an entry QR code, professionals register online then show the QR code and one business card at the desk to collect a badge",
      "bring": [
-      "Photo ID",
-      "Registration QR code on your phone",
-      "Business cards (for meetings)"
+      "Entry QR code (printed or on phone)",
+      "Business card or professional ID (for professional badges)"
      ],
-     "tips": "Some hospital booths offer guided tours by appointment, with limited spots"
+     "tips": "Some hospital booths offer guided tours by appointment, with limited spots",
+     "age": "For safety, children under 6 are not admitted",
+     "hours": "Dec 3 to 5, 10:00 to 18:00, Dec 6, 10:00 to 16:00"
     }
    }
   },
@@ -78,7 +80,90 @@
     "altEn": "Healthcare+ Expo Taiwan 2026 official key visual",
     "fit": "contain"
    }
-  ]
+  ],
+  "intel": {
+   "focus": [
+    {
+     "src": "https://expo.taiwan-healthcare.org/zh/",
+     "t": "智慧醫院",
+     "tEn": "Smart hospitals"
+    },
+    {
+     "src": "https://expo.taiwan-healthcare.org/zh/",
+     "t": "智慧醫療",
+     "tEn": "Digital health"
+    },
+    {
+     "src": "https://expo.taiwan-healthcare.org/zh/",
+     "t": "創新醫材",
+     "tEn": "Medical device innovation"
+    },
+    {
+     "src": "https://expo.taiwan-healthcare.org/zh/",
+     "t": "精準健康",
+     "tEn": "Precision health"
+    },
+    {
+     "src": "https://expo.taiwan-healthcare.org/zh/",
+     "t": "預防醫學",
+     "tEn": "Preventive medicine"
+    }
+   ]
+  },
+  "tracks": {
+   "family": {
+    "hi": [
+     {
+      "src": "https://expo.taiwan-healthcare.org/visit-website/homepage",
+      "t": "健康大檢測與醫療科技體驗，適合全家一起參加",
+      "tEn": "Health check-ups and hands-on medical tech experiences for the whole family"
+     },
+     {
+      "src": "https://expo.taiwan-healthcare.org/visit-website/register",
+      "t": "百大名醫現場解惑健康問題",
+      "tEn": "Leading doctors answer health questions on site"
+     },
+     {
+      "src": "https://expo.taiwan-healthcare.org/visit-website/homepage",
+      "t": "臨床技能實作體驗",
+      "tEn": "Hands-on clinical skills sessions"
+     }
+    ],
+    "tips": [
+     {
+      "src": "https://expo.taiwan-healthcare.org/visit-website/about",
+      "t": "一般民眾報名開放到 12/6，加入官方 LINE 就能取得 QR Code",
+      "tEn": "Public registration stays open until Dec 6, joining the official LINE account gets you a QR code"
+     },
+     {
+      "src": "https://expo.taiwan-healthcare.org/zh/",
+      "t": "6 歲以下兒童不開放入場，帶小孩的家庭要留意",
+      "tEn": "Children under 6 are not admitted, worth knowing for families"
+     }
+    ]
+   },
+   "pro": {
+    "hi": [
+     {
+      "src": "https://geneonline.news/2026-healthcare-expo-preview-snq-forum-series-034/",
+      "t": "第 3 屆亞太醫療品質年會，12/4 上午舉行",
+      "tEn": "3rd Asia-Pacific Healthcare Quality Conference, morning of Dec 4"
+     },
+     {
+      "src": "https://geneonline.news/2026-healthcare-expo-preview-snq-forum-series-034/",
+      "t": "SNQ 頂尖醫療系列研討會，一連五場",
+      "tEn": "SNQ top healthcare seminar series, five sessions"
+     }
+    ],
+    "info": [
+     {
+      "src": "https://expo.taiwan-healthcare.org/zh/visit/registration2026.php",
+      "t": "專業人士早鳥觀展報名可享展期 4 天免費入場，無名片可出示醫事人員證或學生證",
+      "tEn": "Early professional registration gives free entry on all 4 days, without a business card you can show a healthcare or student ID"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "ces-dhs-2027",
@@ -297,7 +382,7 @@
    "ltc"
   ],
   "org": "臺灣輔具暨長期照護基金會・展昭國際",
-  "desc": "全台規模最大的輔具長照專業展，2027 參展報名至 1 月 29 日截止，展期待主辦單位正式公告（往年於 4–5 月舉行）",
+  "desc": "全台規模最大的輔具長照專業展，2027 參展報名至 1 月 29 日截止，展期待主辦單位正式公告（往年於 4 到 5 月舉行）",
   "url": "https://www.chanchao.com.tw/ATLife/",
   "reg": {
    "aud": "public",
@@ -350,7 +435,25 @@
     "altEn": "GHG rollator display at ATLife 2026",
     "fit": ""
    }
-  ]
+  ],
+  "tracks": {
+   "pro": {
+    "hi": [
+     {
+      "src": "https://www.chanchao.com.tw/Atlife/downloads/2027ATLife%E8%87%BA%E7%81%A3%E7%A7%9F%E8%B3%83%E8%BC%94%E5%85%B7%E7%B2%BE%E5%93%81%E7%8D%8E-%E6%B4%BB%E5%8B%95%E8%BE%A6%E6%B3%95.pdf",
+      "t": "臺灣輔具暨長期照護基金會將在展中舉辦「2027 臺灣租賃輔具精品獎」，配合長照輔具以租賃為主的政策",
+      "tEn": "The foundation will host the 2027 Taiwan Rental Assistive Device Awards at the show, in line with the rental-first long-term care policy"
+     }
+    ],
+    "info": [
+     {
+      "src": "https://www.chanchao.com.tw/Atlife/downloads/2027ATLife%E8%87%BA%E7%81%A3%E7%A7%9F%E8%B3%83%E8%BC%94%E5%85%B7%E7%B2%BE%E5%93%81%E7%8D%8E-%E6%B4%BB%E5%8B%95%E8%BE%A6%E6%B3%95.pdf",
+      "t": "廠商參展報名至 2027 年 1 月 29 日截止",
+      "tEn": "Exhibitor registration closes January 29, 2027"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "cmef-2027",
@@ -420,7 +523,36 @@
     "altEn": "Full official invitation poster for the 95th CMEF",
     "fit": "contain"
    }
-  ]
+  ],
+  "intel": {
+   "focus": [
+    {
+     "src": "https://www.cmef.com.cn/",
+     "t": "康復及個人健康展 CRS",
+     "tEn": "Rehabilitation and personal health (CRS)"
+    },
+    {
+     "src": "https://www.cmef.com.cn/",
+     "t": "國際養老展 CECN",
+     "tEn": "Elderly care (CECN)"
+    },
+    {
+     "src": "https://www.cmef.com.cn/",
+     "t": "家用醫療展",
+     "tEn": "Home healthcare"
+    },
+    {
+     "src": "https://www.cmef.com.cn/",
+     "t": "國際智慧健康展",
+     "tEn": "Intelligent health"
+    },
+    {
+     "src": "https://www.cmef.com.cn/",
+     "t": "醫療器械製造展 ICMD",
+     "tEn": "Medical device manufacturing (ICMD)"
+    }
+   ]
+  }
  },
  {
   "id": "himss-2027",
