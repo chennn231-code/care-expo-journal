@@ -54,7 +54,7 @@ zh:{navList:"展覽總覽",navCats:"四大領域",navAbout:"關於本站",navSea
  photoH:"展覽照片",photoS:"只有你這個擁有者看得到這一區",photoP:"從官網或媒體專區存下照片後，在這裡上傳，所有訪客都會看到這張專屬照片",photoUp:"上傳照片",photoRm:"改回預設照片",photoIng:"上傳中，請稍候",photoDone:"已更新照片",photoBig:"照片太大，請換一張小一點的",photoType:"只支援 JPG、PNG、WebP 格式",photoFail:"上傳沒有成功，請稍後再試",
  t_fav:"已加入收藏",t_unfav:"已取消收藏",t_copy:"已複製提醒文字",t_nocopy:"這個瀏覽器不允許複製",t_reset:"已清除篩選",t_big:"已放大字體",t_norm:"已恢復標準字體",t_apple:"正在開啟「捷徑」，加入提醒事項",t_apOk:"設定完成，現在可以一鍵加入提醒事項",t_photo:"已更新展覽照片",t_rm:"已改回預設照片",t_fail:"沒有成功，請稍後再試",
  sticky:{reg:"報名",rem:"提醒我",fav:"收藏"},
- footQ:"<span class=\"ph\">好的照護，</span><span class=\"ph\">往往只差<em>一次相遇</em></span><br><span class=\"ph\">我們先替你記下</span><span class=\"ph\">每一次相遇的時間</span>",footCite:"照護科技展覽誌　編輯室",fixLink:"發現資料有誤？回報更正 ↗",footSrc:"資料來源為各展會官方網站與公開新聞稿，日期以主辦單位公告為準",srcN:n=>`目前收錄 ${n} 場展覽`,
+ footQ:"<span class=\"ph\">好的照護，</span><span class=\"ph\">往往只差<em>一次相遇</em></span><br><span class=\"ph\">我們先替你記下</span><span class=\"ph\">每一次相遇的時間</span>",footCite:"照護科技展覽誌　編輯室",subK:"行事曆訂閱",subH:"把所有展覽放進你的行事曆",subP:"訂閱一次就好，之後有新展覽或日期更新，你的行事曆會自動同步，展期未公布的展覽不會放進去",subG:"加到 Google 日曆",subA:"Apple 或 Outlook 行事曆",subC:"複製訂閱網址",subOk:"已複製訂閱網址",shareB:"分享這個展覽",shareOk:"已複製展覽網址",fixLink:"發現資料有誤？回報更正 ↗",footSrc:"資料來源為各展會官方網站與公開新聞稿，日期以主辦單位公告為準",srcN:n=>`目前收錄 ${n} 場展覽`,
  remTextHead:"【展覽提醒】",remDate:"日期",remPlace:"地點",remFee:"入場",remReg:"報名",remFrom:"（來自 照護科技展覽誌）",close:"關閉",
  CATS:{assistive:"輔具",ltc:"長照",tele:"遠距醫療",smart:"智慧醫療"}},
 en:{navList:"Exhibitions",navCats:"Four fields",navAbout:"About",navSearch:"Search",navFav:"Saved",toTop:"Back to top",lang:"中文",langAria:"切換成中文",fsOn:"Text A",fsOff:"Text A+",fsAria:"Larger text",
@@ -93,7 +93,7 @@ en:{navList:"Exhibitions",navCats:"Four fields",navAbout:"About",navSearch:"Sear
  photoH:"Exhibition photo",photoS:"Only you, the owner, can see this section",photoP:"Save a photo from the official site or press kit and upload it here, every visitor will see it",photoUp:"Upload photo",photoRm:"Use default photo",photoIng:"Uploading, one moment",photoDone:"Photo updated",photoBig:"That photo is too large, try a smaller one",photoType:"JPG, PNG or WebP only",photoFail:"Upload failed, please try again later",
  t_fav:"Saved",t_unfav:"Removed from saved",t_copy:"Reminder text copied",t_nocopy:"This browser doesn't allow copying",t_reset:"Filters cleared",t_big:"Larger text on",t_norm:"Standard text size",t_apple:"Opening Shortcuts to add a reminder",t_apOk:"All set, Apple Reminders now works in one tap",t_photo:"Exhibition photo updated",t_rm:"Default photo restored",t_fail:"That didn't work, please try again later",
  sticky:{reg:"Register",rem:"Remind me",fav:"Save"},
- footQ:"Good care is often <em>one meeting</em> away<br>We keep track of when those meetings happen",footCite:"Care Expo Journal, Editors",fixLink:"Spot an error? Report a correction ↗",footSrc:"Sources are organizers' websites and press releases, dates follow the organizers' announcements",srcN:n=>`${n} exhibitions listed`,
+ footQ:"Good care is often <em>one meeting</em> away<br>We keep track of when those meetings happen",footCite:"Care Expo Journal, Editors",subK:"Calendar feed",subH:"Put every exhibition in your calendar",subP:"Subscribe once and your calendar stays in sync as exhibitions are added or dates change, shows without confirmed dates are left out",subG:"Add to Google Calendar",subA:"Apple or Outlook calendar",subC:"Copy feed URL",subOk:"Feed URL copied",shareB:"Share this exhibition",shareOk:"Exhibition link copied",fixLink:"Spot an error? Report a correction ↗",footSrc:"Sources are organizers' websites and press releases, dates follow the organizers' announcements",srcN:n=>`${n} exhibitions listed`,
  remTextHead:"[Exhibition reminder] ",remDate:"Dates",remPlace:"Venue",remFee:"Entry",remReg:"Register",remFrom:"(from Care Expo Journal)",close:"Close",
  CATS:{assistive:"Assistive Tech",ltc:"Long-term Care",tele:"Telehealth",smart:"Smart Health"}}};
 const T=k=>TX[L][k];
@@ -191,7 +191,7 @@ document.querySelector(".panel").addEventListener("click",e=>{
   else return;S.shown=9;update();
 });
 function advN(){return (S.status!=="active"?1:0)+(S.region!=="all"?1:0)+(S.aud!=="all"?1:0)+(S.month?1:0)}
-function fUI(){const open=$("#moreF").classList.contains("open"),n=advN();$("#fBtnL").textContent=T("fBtn");$("#fBtn").setAttribute("aria-expanded",open);const c=$("#fCount");c.hidden=!n;c.textContent=n}
+function fUI(){const open=$("#moreF").classList.contains("open"),n=advN();$("#fBtnL").textContent=T("fBtn");$("#fBtn").setAttribute("aria-label",T("fBtn"));{const ss=$("#sortSel");if(ss)ss.setAttribute("aria-label",T("sortLab"))}$("#fBtn").setAttribute("aria-expanded",open);const c=$("#fCount");c.hidden=!n;c.textContent=n}
 function advOpen(on){const m=$("#moreF");m.classList.toggle("open",on);m.inert=!on;fUI();if(on)timeline()}
 $("#fBtn").onclick=()=>advOpen(!$("#moreF").classList.contains("open"));
 $("#moreF").inert=true;
@@ -281,8 +281,9 @@ function remItems(e){
   const dl=e.reg?.deadline;if(dl&&dl>=today){const s=addDays(dl,-2)>today?addDays(dl,-2):dl;out.push({k:"dl",l:T("remDl"),title:T("remDlTitle")(name,RF(e,"deadlineLabel")||T("remDl")),start:s,end:addDays(s,1)})}
   return out;
 }
+const SITE="https://chennn231-code.github.io/care-expo-journal/",pageUrl=e=>SITE+"e/"+e.id+"/";
 function remText(e){const reg=safeUrl(e.reg?.url)||safeUrl(e.url),c=L==="en"?": ":"：",fee=RF(e,"fee");
-  return `${T("remTextHead")}${NM(e)}\n${T("remDate")}${c}${when(e)}\n${T("remPlace")}${c}${F(e,"venue")}, ${F(e,"city")}, ${F(e,"country")}${fee?`\n${T("remFee")}${c}${nd(fee)}`:""}${reg?`\n${T("remReg")}${c}${reg}`:""}\n${T("remFrom")}`}
+  return `${T("remTextHead")}${NM(e)}\n${T("remDate")}${c}${when(e)}\n${T("remPlace")}${c}${F(e,"venue")}, ${F(e,"city")}, ${F(e,"country")}${fee?`\n${T("remFee")}${c}${nd(fee)}`:""}${reg?`\n${T("remReg")}${c}${reg}`:""}\n${T("remFrom")}\n${pageUrl(e)}`}
 function remLinks(e,it){
   const det=remText(e),loc=`${F(e,"venue")}, ${F(e,"city")}, ${F(e,"country")}`;
   return {g:`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(it.title)}&dates=${ymd(it.start)}/${ymd(it.end)}&details=${encodeURIComponent(det)}&location=${encodeURIComponent(loc)}`,
@@ -352,7 +353,7 @@ function openD(id,gi){
     :`<p class="lead">${T("regNone")}</p>${regUrl?`<div class="acts"><a class="btn ghost" href="${esc(regUrl)}" target="_blank" rel="noopener">${T("official")}</a></div>`:""}`;
   $("#dBody").innerHTML=`<div class="head" id="dHead">${art(e,null,GI)}<div class="dnav"><button type="button" id="dPrev" aria-label="${T("dPrevL")}" title="${T("kbdHint")}">‹</button><button type="button" id="dNext" aria-label="${T("dNextL")}" title="${T("kbdHint")}">›</button></div><button class="x" id="dClose" type="button" aria-label="${T("close")}">×</button></div>
    <div class="body">${!/^\/_blob\//.test(e.img||"")&&(e.gallery||[]).length?`${e.gallery.length>1?`<div class="thumbs">${e.gallery.map((g,i)=>`<button type="button" data-gi="${i}" aria-pressed="${i===GI}" aria-label="${i+1}"><img src="${esc(g.src)}" alt=""></button>`).join("")}</div>`:""}<p class="credit" id="gCredit">${galCredit(e.gallery[GI])}</p>`:""}${okImg(e.img)&&/^\/_blob\//.test(e.img)&&(e.imgMeta?.credit||e.imgMeta?.sourceUrl)?`<p class="credit">${T("credit")}：${safeUrl(e.imgMeta.sourceUrl)?`<a href="${esc(e.imgMeta.sourceUrl)}" target="_blank" rel="noopener">${esc(e.imgMeta.credit||e.imgMeta.sourceUrl)}</a>`:esc(e.imgMeta.credit)}・${esc(imgKind(e))}</p>`:""}<span class="badge ${st}">${T("STATUS")[st]}</span>${st==="ended"?(()=>{const nx=DATA.filter(x=>x!==e&&seriesOf(x)===seriesOf(e)&&x.start>e.end).sort((a,b)=>a.start.localeCompare(b.start))[0];return `<div class="endban" role="note"><b>${esc(T("banT")(fmtD(e.end)))}</b><span>${esc(T("banS")(md(dropDay(e))))}</span>${nx?`<button type="button" class="linkbtn" data-goto="${esc(nx.id)}">${esc(T("banNext")(NM(nx)))} →</button>`:""}</div>`})():""}
-   <h2 id="dTitle">${esc(NM(e))}</h2><div class="en">${esc(SUB(e))}</div>
+   <h2 id="dTitle">${esc(NM(e))}</h2><div class="en">${esc(SUB(e))}</div><button class="shareb" id="shareB" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${T("shareB")}</button>
    <div class="count">${big}</div>
    <dl class="dl"><dt>${T("f_date")}</dt><dd>${esc(when(e))}</dd><dt>${T("f_place")}</dt><dd>${esc(F(e,"venue"))}<br>${esc(F(e,"city"))}${c}${esc(F(e,"country"))}　<a href="${esc(map)}" target="_blank" rel="noopener" style="color:var(--wine)">${T("map")}</a></dd><dt>${T("f_org")}</dt><dd>${esc(nd(F(e,"org"))||T("unknown"))}</dd><dt>${T("f_cat")}</dt><dd>${e.cats.map(k=>T("CATS")[k]).join(L==="en"?", ":"、")}</dd><dt>${T("f_intro")}</dt><dd>${esc(nd(F(e,"desc")))}</dd></dl>
    <div class="sec" id="secReg"><h3>${T("secReg")}</h3>${regHtml}</div>
@@ -600,7 +601,7 @@ const newsSorted=()=>[...NEWS].sort((a,b)=>(b.date||"").localeCompare(a.date||""
 function ticker(){
   const items=newsSorted().slice(0,14);if(!items.length){$("#ticker").hidden=true;return}$("#ticker").hidden=false;
   const one=items.map(n=>{const u=safeUrl(n.src);return `<a href="${esc(u||"#")}" ${u?'target="_blank" rel="noopener"':""}><span class="c">${esc(T("CATS")[n.cat]||"")}</span><span class="h">${esc(nd(L==="en"&&n.en?n.en:n.zh))}</span><span class="s">${esc(n.srcName||"")}${n.date?"・"+esc(md(n.date)):""}</span></a><span class="sep">✦</span>`}).join("");
-  const tr=$("#ttrack");tr.innerHTML=one+`<span aria-hidden="true" style="display:inline-flex">${one}</span>`;
+  const tr=$("#ttrack");tr.innerHTML=one+`<span aria-hidden="true" style="display:inline-flex">${one}</span>`;tr.lastElementChild.querySelectorAll("a,button").forEach(x=>x.tabIndex=-1);
   requestAnimationFrame(()=>{const w=tr.scrollWidth/2;tr.style.setProperty("--dur",Math.max(43,w/38)+"s")});
   $("#tPause").textContent=tPaused?"▶":"❚❚";$("#tPause").setAttribute("aria-label",tPaused?T("newsPlay"):T("newsPause"));
 }
@@ -1089,10 +1090,15 @@ function render(){staticText();faq();aboutMore();if($("#abBody")&&!$("#abBody").
 try{const p=JSON.parse(sessionStorage.getItem("cxS3")||"null");if(p){Object.assign(S,p,{cats:new Set(p.cats||[]),shown:9});$("#q").value=S.q||"";$("#sbox").classList.toggle("has",!!S.q);if(S.aud!=="all"||S.month||S.region!=="all"||S.status!=="active"){advOpen(true)}}}catch(e){}
 document.documentElement.classList.toggle("big",!!store.get("cxFs"));
 saveFav();render();
-loadGlobe();
+$("#gcv")?.setAttribute("aria-label",T("gAria"));
+(()=>{let done=false;const go=()=>{if(done)return;done=true;io&&io.disconnect();loadGlobe()};const g=$("#globe");const io="IntersectionObserver" in window&&g?new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))go()},{rootMargin:"900px 0px"}):null;if(io)io.observe(g);else go();setTimeout(()=>{(window.requestIdleCallback||setTimeout)(go)},6000)})();
 if(!store.get("cxTour")&&!location.hash)setTimeout(()=>{if(!$("#drawer").classList.contains("open"))tour(0)},2600);
 if(window.__LANG)document.addEventListener("click",ev=>{const a=ev.target.closest?.('a[href^="#"]');if(!a)return;ev.preventDefault();const h=a.getAttribute("href");if(h==="#top"||h==="#"){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}const t=document.getElementById(h.slice(1));if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});try{history.replaceState(null,"",location.pathname+location.search+h)}catch(x){}}else location.hash=h});
 (()=>{let y0=scrollY,acc=0,tk=0;addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,d=y-y0;y0=y;if(innerWidth>560){document.documentElement.classList.remove("fabhide");return}acc=(Math.sign(d)===Math.sign(acc)?acc:0)+d;const open=$("#bot").classList.contains("open");if(!open&&acc>60&&y>300)document.documentElement.classList.add("fabhide");else if(acc<-30||y<200)document.documentElement.classList.remove("fabhide")})},{passive:true})})();
+(()=>{const feed=SITE.replace(/^https:/,"webcal:")+"calendar.ics";const g=$("#subG"),ap=$("#subA");if(g)g.href="https://calendar.google.com/calendar/render?cid="+encodeURIComponent(feed);if(ap)ap.href=feed;
+const cp=t=>(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove()});
+$("#subC")?.addEventListener("click",()=>cp(SITE+"calendar.ics").then(()=>toast(T("subOk"))));
+document.addEventListener("click",ev=>{if(!ev.target.closest?.("#shareB"))return;const e=DATA.find(x=>x.id===curId);if(!e)return;const u=SITE+"e/"+e.id+"/";if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:NM(e),text:NM(e)+"・"+when(e),url:u}).catch(()=>{})}else cp(u).then(()=>toast(T("shareOk")))})})();
 const fromHash=()=>{const m=location.hash.match(/^#e-([a-z0-9-]+)$/);if(m)openD(m[1])};fromHash();addEventListener("hashchange",fromHash);
 
 /* ---------- live data ---------- */

@@ -48,7 +48,7 @@ def event_ld(e):
                       "address": {"@type": "PostalAddress", "addressLocality": en.get("city") or e.get("city"),
                                   "addressCountry": en.get("country") or e.get("country")}},
          "description": e.get("desc"), "url": BASE + f"e/{e['id']}/",
-         "image": [BASE + g["src"] for g in (e.get("gallery") or [])][:1] or [BASE + "img/og.png"]}
+         "image": [BASE + g["src"] for g in (e.get("gallery") or [])][:1] or [BASE + "img/og.jpg"]}
     if not e.get("tba"):
         x["eventStatus"] = "https://schema.org/EventScheduled"
     if e.get("org"):
@@ -146,6 +146,13 @@ def show_page(e, today):
     cta = f'<a class="btn" href="../../#e-{esc(e["id"])}">在展覽誌查看完整資訊</a>'
     if e.get("url"):
         cta += f'<a class="btn o" href="{esc(e["url"])}" rel="noopener" target="_blank">前往官方網站 ↗</a>'
+    if not e.get("tba") and not ended:
+        import urllib.parse as up
+        nd_ = (datetime.date.fromisoformat(e["end"]) + datetime.timedelta(days=1)).strftime("%Y%m%d")
+        q = up.urlencode({"action": "TEMPLATE", "text": e["name"], "dates": e["start"].replace("-", "") + "/" + nd_,
+                          "location": "，".join(x for x in [e.get("venue"), e.get("city"), e.get("country")] if x),
+                          "details": (e.get("desc") or "") + "\n" + url})
+        cta += f'<a class="btn o" href="https://calendar.google.com/calendar/render?{esc(q)}" rel="noopener" target="_blank">加到 Google 日曆</a>'
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -162,7 +169,7 @@ def show_page(e, today):
 <meta property="og:title" content="{esc(e['name'])}｜{esc(dz)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE + g['src'] if g and g.get('src') else BASE + 'img/og.png'}">
+<meta property="og:image" content="{BASE + g['src'] if g and g.get('src') else BASE + 'img/og.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{event_ld(e)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,3 +231,40 @@ def build_pages(root, seed, today, index_html):
     (root / "en").mkdir(exist_ok=True)
     (root / "en" / "index.html").write_text(en, "utf-8")
     return [BASE + "en/"] + urls
+
+
+def _ics_text(s):
+    s = str(s or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    out, line = [], ""
+    for ch in s:  # 每行最多 75 bytes，超過要折行
+        if len((line + ch).encode("utf-8")) > 73:
+            out.append(line); line = " " + ch
+        else:
+            line += ch
+    out.append(line)
+    return "\r\n".join(out)
+
+
+def build_ics(root, seed, today):
+    """calendar.ics：可訂閱的展覽行事曆，展期未公布的不放進去"""
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    rows = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Care Expo Journal//ZH-TW", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+            "X-WR-CALNAME:" + _ics_text("照護科技展覽誌"), "X-WR-TIMEZONE:Asia/Taipei",
+            "X-WR-CALDESC:" + _ics_text("台灣與國際的輔具、長照、遠距醫療、智慧醫療展覽，每週依官方來源更新"),
+            "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"]
+    for e in seed:
+        if e.get("tba") or not visible(e, today):
+            continue
+        end = (datetime.date.fromisoformat(e["end"]) + datetime.timedelta(days=1)).strftime("%Y%m%d")
+        en = (e.get("i18n") or {}).get("en") or {}
+        page = BASE + f"e/{e['id']}/"
+        desc = "\n".join(x for x in [e.get("desc"), en.get("desc"), (e.get("reg") or {}).get("fee"),
+                                      "官方網站 " + e["url"] if e.get("url") else "", "詳細資訊 " + page,
+                                      "日期以主辦單位公告為準"] if x)
+        loc = "，".join(x for x in [e.get("venue"), e.get("city"), e.get("country")] if x)
+        rows += ["BEGIN:VEVENT", f"UID:{e['id']}@care-expo-journal", f"DTSTAMP:{stamp}",
+                 f"DTSTART;VALUE=DATE:{e['start'].replace('-', '')}", f"DTEND;VALUE=DATE:{end}",
+                 "SUMMARY:" + _ics_text(e["name"]), "LOCATION:" + _ics_text(loc),
+                 "DESCRIPTION:" + _ics_text(desc), "URL:" + page, "TRANSP:TRANSPARENT", "END:VEVENT"]
+    rows.append("END:VCALENDAR")
+    (root / "calendar.ics").write_text("\r\n".join(rows) + "\r\n", "utf-8", newline="")

@@ -14,7 +14,7 @@
 <meta property="og:title" content="照護科技展覽誌｜輔具・長照・遠距醫療・智慧醫療展覽資訊">
 <meta property="og:description" content="國內外照護科技展覽一次看，每筆資料都附官方來源，每週自動更新">
 <meta property="og:url" content="https://chennn231-code.github.io/care-expo-journal/">
-<meta property="og:image" content="https://chennn231-code.github.io/care-expo-journal/img/og.png">
+<meta property="og:image" content="https://chennn231-code.github.io/care-expo-journal/img/og.jpg">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">__JSONLD__</script>
@@ -1071,5 +1071,40 @@ html.dark .st b{color:#d8be96!important}
  .botbtn,.totop.show{transition:transform .4s var(--ease),opacity .3s,bottom .45s var(--ease)}
  html.fabhide .botbtn,html.fabhide .totop.show{transform:translateY(calc(100% + 90px));opacity:0;pointer-events:none}
 }
+
+/* v14 polish: spacing rhythm, closed drawer, reading column, typographic wrapping */
+#globe{margin-top:18px!important;padding-top:0!important}
+.drawer{transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .16s,visibility 0s linear .5s}
+.drawer:not(.open){visibility:hidden;box-shadow:none}
+.drawer.open{transition-delay:0s}
+h1,h2,h3,.quote,.card h3{text-wrap:balance}
+p,.lead,.faq .a,.cbody .d,li{text-wrap:pretty}
+.about{margin-top:clamp(40px,5vw,64px)!important}
+.faq,.about{max-width:820px;margin-left:auto;margin-right:auto}
+.about{padding-left:0!important;padding-right:0!important}
+@media(max-width:560px){.page{padding-bottom:0!important}}
+#list .card{content-visibility:auto;contain-intrinsic-size:auto 520px}
+@media print{nav,#ticker,.botbtn,.totop,.bot,.gsec,.hero .frame,#faq,.foot .oval,.tour,.needph,.scrim{display:none!important}.page,.paper{padding:0!important;background:#fff!important}.card{break-inside:avoid;box-shadow:none!important}body{background:#fff!important}}
+.subcal{margin:clamp(40px,6vw,64px) 0 0;padding:clamp(24px,4vw,36px) clamp(22px,4vw,40px);border:1px solid rgba(184,151,104,.45);border-radius:18px;background:linear-gradient(135deg,rgba(184,151,104,.08),rgba(74,15,22,.03));display:flex;gap:24px 40px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.subcal .sc-t{flex:1 1 380px;min-width:0}
+.subcal .sc-k{font:500 12px/1 Jost,"Noto Sans TC",sans-serif;letter-spacing:.2em;color:#8a6a3c}
+.subcal h3{font:500 clamp(20px,2.4vw,24px)/1.4 "Noto Serif TC",serif;color:var(--wine);margin:10px 0 8px}
+.subcal p{margin:0;color:var(--mute);font-size:15px;line-height:1.8}
+.subcal .sc-b{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.subcal .sc-b .linkbtn{font-size:14px}
+html.dark .subcal{background:rgba(214,188,148,.06);border-color:rgba(214,188,148,.3)}html.dark .subcal h3{color:#d6bc94}
+.shareb{display:inline-flex;align-items:center;gap:8px;margin:12px 0 4px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(184,151,104,.6);background:transparent;color:var(--wine);font:400 14px/1 "Noto Sans TC",sans-serif;cursor:pointer;transition:background .25s,border-color .25s}
+.shareb:hover{background:rgba(184,151,104,.12);border-color:#b89768}.shareb svg{width:16px;height:16px}
+html.dark .shareb{color:#d6bc94;border-color:rgba(214,188,148,.45)}
+@media(max-width:560px){.subcal .sc-b{width:100%}.subcal .sc-b .btn{flex:1 1 100%;justify-content:center}}
+.cfoot .cats span{flex:none}
+html.dark .role.e-pro{border-color:rgba(228,182,173,.4);background:rgba(228,182,173,.06)}
+html[lang=en] .cfoot .cats{flex-wrap:wrap!important;white-space:normal;-webkit-mask-image:none;mask-image:none;row-gap:4px}
+html[lang=en] .cfoot .cats span+span::before{content:none}
+html[lang=en] .cfoot .cats span:not(:last-child)::after{content:"·";margin:0 7px;color:var(--champ)}
+#todayL{color:#75625f}
+.ab-k{color:#8a6a3c}
+html.dark .subcal .sc-k,html.dark .ab-k{color:#d4b483}
+html.dark #todayL{color:#c4b5b1}
 </style>
 </head>

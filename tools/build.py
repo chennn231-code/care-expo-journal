@@ -5,7 +5,7 @@
 import datetime, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from jsonld import jsonld
-from pages import build_pages, BASE
+from pages import build_pages, build_ics, BASE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, DATA = ROOT / "src", ROOT / "data"
@@ -28,6 +28,8 @@ page = head + body + script
 (ROOT / "index.html").write_text(page, "utf-8")
 # 英文版首頁與每個展覽的獨立頁
 extra = build_pages(ROOT, seed, today, page)
+# 可訂閱的展覽行事曆
+build_ics(ROOT, seed, today)
 # sitemap 的最後更新日跟著資料走
 rows = [f"  <url><loc>{BASE}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>"]
 rows += [f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>{'0.9' if u.endswith('/en/') else '0.7'}</priority></url>" for u in extra]

@@ -58,6 +58,10 @@
     <div class="summary"><p id="resN" aria-live="polite"></p><div class="rtools"><button class="linkbtn" id="reset" type="button" hidden data-t="reset"></button><div class="vseg" id="vSeg" role="group"></div><label class="sortl"><span data-t="sortLab"></span><select id="sortSel"></select></label></div></div>
     <div class="grid" id="grid"></div>
     <div class="tlv" id="tlv" hidden></div>
+    <aside class="subcal reveal" aria-labelledby="subH">
+      <div class="sc-t"><span class="sc-k" data-t="subK"></span><h3 id="subH" data-t="subH"></h3><p data-t="subP"></p></div>
+      <div class="sc-b"><a class="btn" id="subG" target="_blank" rel="noopener" data-t="subG"></a><a class="btn ghost" id="subA" data-t="subA"></a><button class="linkbtn" id="subC" type="button" data-t="subC"></button></div>
+    </aside>
   </section>
 
   <section class="faq" id="faq">

@@ -11,7 +11,7 @@ def jsonld(seed,today):
            "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
            "location":{"@type":"Place","name":e.get("venue") or e.get("city"),"address":{"@type":"PostalAddress","addressLocality":en.get("city") or e.get("city"),"addressCountry":en.get("country") or e.get("country")}},
            "description":e.get("desc") or None,"url":e.get("url") or BASE+"#e-"+e["id"],
-           "image":[BASE+g["src"] for g in (e.get("gallery") or [])][:1] or [BASE+"img/og.png"]}
+           "image":[BASE+g["src"] for g in (e.get("gallery") or [])][:1] or [BASE+"img/og.jpg"]}
         if e.get("org") and e["org"]!="—": x["organizer"]={"@type":"Organization","name":e["org"]}
         if e.get("tba"): x.pop("eventStatus")
         ev.append({k:v for k,v in x.items() if v})

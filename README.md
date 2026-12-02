@@ -105,3 +105,12 @@ python3 -m http.server 8765   # 打開 http://localhost:8765
 ## 資料更正
 
 頁尾的「發現資料有誤？回報更正」連到本倉庫的 Issues，回報者需要 GitHub 帳號
+
+## 展覽行事曆訂閱
+
+建置時會產生 `calendar.ics`，網站上的「把所有展覽放進你的行事曆」可以一鍵加到 Google 日曆，或用 webcal 加到 Apple 與 Outlook 行事曆
+只放日期已確認、仍在顯示期間的展覽，每週資料更新後訂閱者的行事曆會自動同步
+
+## 自動更新要提交的檔案
+
+每週同步跑完 `tools/build.py` 後，請用 `git add -A` 一起提交，才會包含 `e/`、`en/`、`calendar.ics` 與 `sitemap.xml`
