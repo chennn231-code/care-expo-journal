@@ -487,7 +487,7 @@ function cityGroups(){const m=new Map();DATA.filter(e=>status(e)!=="ended").forE
 function gnow(g){
   const box=$("#gnow");if(!g){box.innerHTML="";return}
   const e=g.items[0],st=status(e),d=dayN(e.start)-dayN(today);
-  box.innerHTML=`<button type="button" class="gopen" data-open="${esc(e.id)}" aria-label="${esc(T("view"))}：${esc(NM(e))}">↗</button><div class="k">${T("nowK")}・${esc(F(e,"city"))}${L==="en"?", ":"，"}${esc(F(e,"country"))}</div><h4>${esc(NM(e))}</h4><p>${esc(when(e))}${st==="upcoming"?`・${esc(T("inDays")(d))}`:""}</p><p style="margin-top:4px;opacity:.7">${esc(T("nowMore")(g.items.length))}</p>
+  box.innerHTML=`<button type="button" class="gopen" data-open="${esc(e.id)}" aria-label="${esc(T("view"))}：${esc(NM(e))}">↗</button><div class="k">${T("nowK")}・${esc(F(e,"city"))}${L==="en"?", ":"，"}${esc(F(e,"country"))}</div><h4>${esc(NM(e))}</h4><p>${esc(when(e))}${st==="upcoming"?`・<span style="white-space:nowrap">${esc(T("inDays")(d))}</span>`:""}</p><p style="margin-top:4px;opacity:.7">${esc(T("nowMore")(g.items.length))}</p>
    <div class="row2">${g.items.slice(0,3).map((x,i)=>`<button type="button" data-open="${esc(x.id)}">${i===0?T("view")+" ↗":esc(NM(x).slice(0,24))}</button>`).join("")}</div>`;
 }
 $("#gnow").onclick=e=>{const b=e.target.closest("[data-open]");if(b)openD(b.dataset.open)};
