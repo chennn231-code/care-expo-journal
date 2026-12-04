@@ -1,4 +1,5 @@
 <body>
+<a class="skip" href="#list" data-t="skipL">跳到展覽列表</a>
 <div class="page">
 <nav id="nav">
   <div class="l"><a href="#list" data-t="navList"></a><a href="#about" data-t="navCats"></a><a href="#aboutMore" data-t="navAbout"></a></div>

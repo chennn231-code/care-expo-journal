@@ -268,3 +268,39 @@ def build_ics(root, seed, today):
                  "DESCRIPTION:" + _ics_text(desc), "URL:" + page, "TRANSP:TRANSPARENT", "END:VEVENT"]
     rows.append("END:VCALENDAR")
     (root / "calendar.ics").write_text("\r\n".join(rows) + "\r\n", "utf-8", newline="")
+
+
+def build_404(root, seed, today):
+    """404.html：網址打錯或展覽頁已移除時的引導頁，GitHub Pages 會自動使用"""
+    up = [e for e in seed if visible(e, today) and e.get("end", "") >= today][:4]
+    items_ = "".join(f'<li><a href="{BASE}e/{esc(e["id"])}/">{esc(e["name"])}</a><span class="sub">　{esc(dates(e)[0])}・{esc(e.get("city"))}</span></li>' for e in up)
+    css = CSS.replace("../../", BASE)
+    html_ = f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>找不到這個頁面｜照護科技展覽誌</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4a0f16">
+<link rel="icon" type="image/png" href="{BASE}img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@1&family=Noto+Serif+TC:wght@500&family=Noto+Sans+TC:wght@400&family=Jost:wght@500&display=swap" rel="stylesheet">
+<style>{css}</style>
+</head>
+<body>
+<header><a href="{BASE}"><img src="{BASE}img/mark-cream.png" alt="">CARE EXPO JOURNAL</a></header>
+<main>
+<div class="kick">404</div>
+<h1>找不到這個頁面</h1>
+<p class="en">This page doesn't exist</p>
+<p>可能是網址打錯了，或是這場展覽已經結束超過 30 天，展覽頁已經移除，展覽資訊都還在主站可以查到</p>
+<p class="en" lang="en" style="font-size:17px">The link may be mistyped, or the exhibition ended more than 30 days ago and its page was removed</p>
+<div class="cta"><a class="btn" href="{BASE}#list">看所有展覽</a><a class="btn o" href="{BASE}">回到首頁</a><a class="btn o" href="{BASE}en/" lang="en">English</a></div>
+{"<h2>即將舉行</h2><ul>" + items_ + "</ul>" if items_ else ""}
+</main>
+<footer>照護科技展覽誌 Care Expo Journal<br><a href="https://forms.gle/vrWqJERHeCMWeVi58" target="_blank" rel="noopener">連結壞掉了？告訴我們 ↗</a></footer>
+</body>
+</html>
+"""
+    (root / "404.html").write_text(html_, "utf-8")
