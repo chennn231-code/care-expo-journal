@@ -189,7 +189,7 @@ def show_page(e, today):
 {sec}
 <div class="cta">{cta}</div>
 </main>
-<footer>照護科技展覽誌 Care Expo Journal・資料最後整理於 {today}・所有內容以主辦單位公告為準</footer>
+<footer>照護科技展覽誌 Care Expo Journal・資料最後整理於 {today}・所有內容以主辦單位公告為準<br><a href="https://forms.gle/vrWqJERHeCMWeVi58" target="_blank" rel="noopener">資料有誤或想推薦展覽？填寫回報表單 ↗</a></footer>
 </body>
 </html>
 """

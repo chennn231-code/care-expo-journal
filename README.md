@@ -104,7 +104,7 @@ python3 -m http.server 8765   # 打開 http://localhost:8765
 
 ## 資料更正
 
-頁尾的「發現資料有誤？回報更正」連到本倉庫的 Issues，回報者需要 GitHub 帳號
+頁尾、展覽詳情與每個展覽頁都有回報連結，連到 Google 表單 https://forms.gle/vrWqJERHeCMWeVi58，不需要帳號就能填寫，回覆會整理在表單連結的試算表
 
 ## 展覽行事曆訂閱
 

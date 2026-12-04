@@ -1162,5 +1162,7 @@ html.dark .catrow .chip[aria-pressed=true]{background:none!important;color:#d6bc
 html.dark .catrow .chip[aria-pressed=true] svg{color:#d6bc94!important}
 .panel+.summary{border-top:0!important;padding-top:4px!important}
 @media(max-width:560px){.catrow{gap:4px 20px!important;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}
+.fixd{color:var(--wine);text-decoration:underline;text-decoration-color:rgba(184,151,104,.6);text-underline-offset:4px}.fixd:hover{text-decoration-color:currentColor}
+html.dark .fixd{color:#d6bc94}
 </style>
 </head>
