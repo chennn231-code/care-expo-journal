@@ -1168,6 +1168,7 @@ html.dark .catrow .chip[aria-pressed=true] svg{color:#d6bc94!important}
 @media(max-width:560px){.catrow{gap:4px 20px!important;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}
 .fixd{color:var(--wine);text-decoration:underline;text-decoration-color:rgba(184,151,104,.6);text-underline-offset:4px}.fixd:hover{text-decoration-color:currentColor}
 html.dark .fixd{color:#d6bc94}
+.botbtn,.totop{margin-bottom:var(--fablift,0px);transition-property:transform,opacity,bottom,margin-bottom,background}
 </style>
 </head>
 <body>
@@ -2379,6 +2380,7 @@ if(window.__LANG)document.addEventListener("click",ev=>{const a=ev.target.closes
 const cp=t=>(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove()});
 $("#subC")?.addEventListener("click",()=>cp(SITE+"calendar.ics").then(()=>toast(T("subOk"))));
 document.addEventListener("click",ev=>{if(!ev.target.closest?.("#shareB"))return;const e=DATA.find(x=>x.id===curId);if(!e)return;const u=SITE+"e/"+e.id+"/";if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:NM(e),text:NM(e)+"・"+when(e),url:u}).catch(()=>{})}else cp(u).then(()=>toast(T("shareOk")))})})();
+(()=>{const col=$(".colophon");if(!col)return;let tk=0;const up=()=>{tk=0;const t=col.getBoundingClientRect().top,lift=Math.max(0,Math.round(innerHeight-t+16));document.documentElement.style.setProperty("--fablift",lift+"px")};const q=()=>{if(!tk)tk=requestAnimationFrame(up)};addEventListener("scroll",q,{passive:true});addEventListener("resize",q);up()})();
 const fromHash=()=>{const m=location.hash.match(/^#e-([a-z0-9-]+)$/);if(m)openD(m[1])};fromHash();addEventListener("hashchange",fromHash);
 
 /* ---------- live data ---------- */
