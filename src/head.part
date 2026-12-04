@@ -1165,5 +1165,13 @@ html.dark .catrow .chip[aria-pressed=true] svg{color:#d6bc94!important}
 .fixd{color:var(--wine);text-decoration:underline;text-decoration-color:rgba(184,151,104,.6);text-underline-offset:4px}.fixd:hover{text-decoration-color:currentColor}
 html.dark .fixd{color:#d6bc94}
 .botbtn,.totop{margin-bottom:var(--fablift,0px);transition-property:transform,opacity,bottom,margin-bottom,background}
+.bot .bt-tags{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 8px;font-size:12.5px;letter-spacing:.06em;color:#8a6a3c}
+.bot .bt-tags span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:2px}
+html.dark .bot .bt-tags{color:#d4b483}
+.bot .bsum{margin:8px 0 4px;font-size:14.5px;line-height:1.75;color:var(--mute)}
+.bot .blink{display:inline-block;margin-top:8px;color:var(--wine);text-decoration:underline;text-decoration-color:rgba(184,151,104,.6);text-underline-offset:4px}
+html.dark .bot .blink{color:#d6bc94}
+.bot .bq.bex button{font-size:14px}
+.bot .bres.off{cursor:default;opacity:.78}
 </style>
 </head>

@@ -1167,6 +1167,14 @@ html.dark .catrow .chip[aria-pressed=true] svg{color:#d6bc94!important}
 .fixd{color:var(--wine);text-decoration:underline;text-decoration-color:rgba(184,151,104,.6);text-underline-offset:4px}.fixd:hover{text-decoration-color:currentColor}
 html.dark .fixd{color:#d6bc94}
 .botbtn,.totop{margin-bottom:var(--fablift,0px);transition-property:transform,opacity,bottom,margin-bottom,background}
+.bot .bt-tags{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 8px;font-size:12.5px;letter-spacing:.06em;color:#8a6a3c}
+.bot .bt-tags span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:2px}
+html.dark .bot .bt-tags{color:#d4b483}
+.bot .bsum{margin:8px 0 4px;font-size:14.5px;line-height:1.75;color:var(--mute)}
+.bot .blink{display:inline-block;margin-top:8px;color:var(--wine);text-decoration:underline;text-decoration-color:rgba(184,151,104,.6);text-underline-offset:4px}
+html.dark .bot .blink{color:#d6bc94}
+.bot .bq.bex button{font-size:14px}
+.bot .bres.off{cursor:default;opacity:.78}
 </style>
 </head>
 <body>
@@ -1397,7 +1405,7 @@ function prep(rows){ALL=rows;const st=e=>e.tba?"tba":today<e.start?"upcoming":to
     if(!past)return e;const y=past.start.slice(0,4);
     return {...e,gallery:past.gallery.map(g=>({...g,imageType:"history",photoYear:g.photoYear||y}))}})}
 DATA=prep(ALL);
-const S={sort:"date",q:"",aud:"all",region:"all",cats:new Set(),status:"active",month:null,favOnly:false,shown:9};
+const S={ids:null,idsL:"",sort:"date",q:"",aud:"all",region:"all",cats:new Set(),status:"active",month:null,favOnly:false,shown:9};
 let favs=new Set();try{favs=new Set(JSON.parse(store.get("cxFav")||"[]"))}catch(e){}
 const saveFav=()=>{store.set("cxFav",JSON.stringify([...favs]));$("#favN").textContent=favs.size};
 const status=e=>e.tba?"tba":today<e.start?"upcoming":today>e.end?"ended":"ongoing";
@@ -1488,6 +1496,7 @@ function filtered(){
   const q=S.q.trim().toLowerCase();
   const r=DATA.filter(e=>{
     const st=status(e);
+    if(S.ids&&!S.ids.has(e.id))return false;
     if(S.favOnly){if(!favs.has(e.id))return false}
     else if(S.status==="active"&&st==="ended")return false;
     else if(S.status==="ended"&&st!=="ended")return false;
@@ -1508,9 +1517,9 @@ function cards(){
   const parts=[];if(S.aud!=="all")parts.push(T(S.aud==="public"?"pub":"pro"));if(S.region!=="all")parts.push(T(S.region==="domestic"?"dom":"intl"));if(S.cats.size)parts.push([...S.cats].map(c=>T("CATS")[c]).join(L==="en"?", ":"、"));if(S.month)parts.push(L==="en"?`${MON[+S.month.slice(5)-1]} ${S.month.slice(0,4)}`:`${S.month.slice(0,4)}年${+S.month.slice(5)}月`);if(S.q)parts.push(`“${S.q}”`);
   const scope=S.favOnly?T("scopeFav"):S.status==="ended"?T("stEnded"):S.status==="all"?T("stAll"):T("stActive");
   const filt=[...(S.favOnly?[T("scopeFav")]:S.status!=="active"?[scope]:[]),...parts];
-  $("#resN").innerHTML=`<span class="tot">${T("count2")(r.length)}</span>${filt.length?`<span class="scope">${esc(filt.join(sep))}</span>`:""}${S.favOnly?`<button type="button" class="favx" id="favX" aria-label="${esc(T("favOff"))}">★ ${esc(T("scopeFav"))} ×</button>`:""}`;
-  {const fx=$("#favX");if(fx)fx.onclick=()=>{S.favOnly=false;S.shown=9;update()}}fUI();
-  $("#reset").hidden=!(S.aud!=="all"||S.region!=="all"||S.cats.size||S.month||S.q||S.favOnly||S.status!=="active");
+  $("#resN").innerHTML=`<span class="tot">${T("count2")(r.length)}</span>${filt.length?`<span class="scope">${esc(filt.join(sep))}</span>`:""}${S.ids?`<button type="button" class="favx" id="idsX" aria-label="${esc(L==="en"?"Clear helper filter":"清除小幫手條件")}">${esc(S.idsL)} ×</button>`:""}${S.favOnly?`<button type="button" class="favx" id="favX" aria-label="${esc(T("favOff"))}">★ ${esc(T("scopeFav"))} ×</button>`:""}`;
+  {const fx=$("#favX");if(fx)fx.onclick=()=>{S.favOnly=false;S.shown=9;update()}}{const ix=$("#idsX");if(ix)ix.onclick=()=>{S.ids=null;S.shown=9;update()}}fUI();
+  $("#reset").hidden=!(S.ids||S.aud!=="all"||S.region!=="all"||S.cats.size||S.month||S.q||S.favOnly||S.status!=="active");
   let prevK=null;$("#grid").innerHTML=list.length?list.map((e,i)=>{const st=status(e);const d=dayN(e.start)-dayN(today);
     const left=dayN(e.end)-dayN(today);
     const lab=st==="upcoming"?(d<=60?T("inDays")(d):T("STATUS").upcoming):st==="ongoing"?T("onLeft")(left):st==="ended"?T("endAgo")(-left):T("STATUS")[st];
@@ -1967,13 +1976,13 @@ document.addEventListener("keydown",e=>{if(!$("#drawer").classList.contains("ope
 Object.assign(TX.zh,{curView:"閱讀",curDrag:"拖曳",curOpen:"開啟",qsTitle:"快速操作",qsFav:"加入收藏",qsUnfav:"取消收藏",qsCmp:"加入比較",qsUncmp:"移出比較",qsRem:"設定提醒",qsSite:"前往官網",qsCancel:"取消",dropHere:"放開就加入比較",longTip:"長按卡片可以快速收藏、比較",
  tour:[["#ticker","最新消息","這裡會持續播放輔具、長照、遠距醫療與智慧醫療的最新消息，點一下就能看原文"],["#globe","展覽地球儀","地球會自己轉，也能拖曳、雙指縮放，選你的位置就能看到最近的展覽"],[".panel","篩選展覽","用時間、地區、領域找到想去的展覽，也可以直接搜尋"],["#grid .card","展覽卡片","點卡片看報名方式與提醒，按右上角星星收藏，手機長按有快速選單"],["#botBtn","找展覽小幫手","不知道從哪開始？讓小幫手問你幾個問題，幫你挑展覽"]],
  tPrev:"上一步",tNext:"下一步",tDone:"開始逛逛",tSkip:"略過",tOf:(a,b)=>`${a} / ${b}`,
- botBtn:"小幫手",botTitle:"找展覽小幫手",botHi:"你好，我可以幫你挑選適合的展覽，先回答幾個簡單問題就好",botQ1:"你對哪個領域最有興趣？",botAll:"都想看",botQ2:"想去台灣的展覽，還是國外？",botTw:"台灣",botAbroad:"國外",botAny:"都可以",botQ3:"你是一般民眾，還是業界專業人士？",botPub:"一般民眾",botPro:"業界人士",botUnsure:"不確定",botQ4:"大概什麼時候想去？",bot3m:"三個月內",bot6m:"半年內",bot12m:"一年內",
- botFound:n=>n?`幫你找到 ${n} 場符合的展覽：`:"目前沒有完全符合的展覽，可以放寬一點條件再試試",botApply:"套用到展覽列表",botAgain:"重新開始",botTour:"看網站導覽",botPh:"也可以直接輸入，例如：東京 輔具",botSend:"送出",botKw:(q,n)=>n?`和「${q}」有關的展覽有 ${n} 場：`:`找不到和「${q}」有關的展覽，換個關鍵字試試`,botOpen:"查看",botApplied:"已套用到展覽列表"});
+ botBtn:"小幫手",botTitle:"找展覽小幫手",botHi:"你好，我是找展覽小幫手，答案都來自網站上附官方來源的資料",botHi2:"可以直接打字問我，例如地點、月份、領域或某個展覽怎麼報名",botQ1:"也可以一步步挑，你對哪個領域最有興趣？",botAll:"都想看",botQ2:"想去台灣的展覽，還是國外？",botTw:"台灣",botAbroad:"國外",botAny:"都可以",botQ3:"你是一般民眾，還是業界專業人士？",botPub:"一般民眾",botPro:"業界人士",botUnsure:"不確定",botQ4:"大概什麼時候想去？",bot3m:"三個月內",bot6m:"半年內",bot12m:"一年內",
+ botFound:n=>n?`幫你找到 ${n} 場符合的展覽：`:"目前沒有完全符合的展覽，可以放寬一點條件再試試",botApply:"套用到展覽列表",botAgain:"重新開始",botTour:"看網站導覽",botPh:"例如：明年四月 台北 免費",botSend:"送出",botKw:(q,n)=>n?`和「${q}」有關的展覽有 ${n} 場：`:`找不到和「${q}」有關的展覽，換個關鍵字試試`,botOpen:"查看",botApplied:"已套用到展覽列表"});
 Object.assign(TX.en,{curView:"View",curDrag:"Drag",curOpen:"Open",qsTitle:"Quick actions",qsFav:"Save",qsUnfav:"Remove from saved",qsCmp:"Add to compare",qsUncmp:"Remove from compare",qsRem:"Set a reminder",qsSite:"Official site",qsCancel:"Cancel",dropHere:"Drop to compare",longTip:"Long-press a card to save or compare quickly",
  tour:[["#ticker","Latest news","Fresh news on assistive tech, long-term care, telehealth and smart health, tap any item to read the source"],["#globe","Exhibition globe","The globe turns by itself, drag or pinch to explore, set your location to see what's nearest"],[".panel","Filters","Narrow down by time, place and field, or just search"],["#grid .card","Exhibition cards","Tap a card for registration and reminders, star to save, long-press on mobile for quick actions"],["#botBtn","Exhibition helper","Not sure where to start? The helper asks a few questions and picks shows for you"]],
  tPrev:"Back",tNext:"Next",tDone:"Start exploring",tSkip:"Skip",tOf:(a,b)=>`${a} / ${b}`,
- botBtn:"Helper",botTitle:"Exhibition helper",botHi:"Hi, I can help you pick the right exhibitions, just answer a few quick questions",botQ1:"Which field interests you most?",botAll:"All of them",botQ2:"Taiwan or abroad?",botTw:"Taiwan",botAbroad:"Abroad",botAny:"Either",botQ3:"Are you a member of the public or an industry professional?",botPub:"Public",botPro:"Professional",botUnsure:"Not sure",botQ4:"Roughly when would you like to go?",bot3m:"Within 3 months",bot6m:"Within 6 months",bot12m:"Within a year",
- botFound:n=>n?`I found ${n} matching ${n===1?"exhibition":"exhibitions"}:`:"Nothing matches exactly yet, try loosening a filter",botApply:"Apply to the list",botAgain:"Start over",botTour:"Site tour",botPh:"Or type, e.g. Tokyo assistive",botSend:"Send",botKw:(q,n)=>n?`${n} ${n===1?"exhibition":"exhibitions"} related to “${q}”:`:`Nothing found for “${q}”, try another keyword`,botOpen:"Open",botApplied:"Applied to the list"});
+ botBtn:"Helper",botTitle:"Exhibition helper",botHi:"Hi, I'm the exhibition helper, every answer comes from the sourced data on this site",botHi2:"Just type a question, a place, a month, a field, or how to register for a show",botQ1:"Or pick step by step, which field interests you most?",botAll:"All of them",botQ2:"Taiwan or abroad?",botTw:"Taiwan",botAbroad:"Abroad",botAny:"Either",botQ3:"Are you a member of the public or an industry professional?",botPub:"Public",botPro:"Professional",botUnsure:"Not sure",botQ4:"Roughly when would you like to go?",bot3m:"Within 3 months",bot6m:"Within 6 months",bot12m:"Within a year",
+ botFound:n=>n?`I found ${n} matching ${n===1?"exhibition":"exhibitions"}:`:"Nothing matches exactly yet, try loosening a filter",botApply:"Apply to the list",botAgain:"Start over",botTour:"Site tour",botPh:"e.g. free shows in Taipei next April",botSend:"Send",botKw:(q,n)=>n?`${n} ${n===1?"exhibition":"exhibitions"} related to “${q}”:`:`Nothing found for “${q}”, try another keyword`,botOpen:"Open",botApplied:"Applied to the list"});
 const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n||10)}catch(x){}};
 
@@ -2076,7 +2085,7 @@ function botSay(html,delay){const log=$("#botLog");const typ=document.createElem
   return new Promise(res=>setTimeout(()=>{typ.remove();const m=document.createElement("div");m.className="msg bm";m.innerHTML=html;log.appendChild(m);log.scrollTop=log.scrollHeight;res(m)},reduce?0:(delay??650)))}
 function userSay(t){const m=document.createElement("div");m.className="msg me";m.textContent=t;$("#botLog").appendChild(m);$("#botLog").scrollTop=1e9}
 const qr=(key,opts)=>`<div class="bq" data-k="${key}">${opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}">${esc(l)}</button>`).join("")}</div>`;
-async function botStart(){BA={};$("#botLog").innerHTML="";await botSay(esc(T("botHi")),400);await botSay(esc(T("botQ1"))+qr("cat",[...Object.keys(TX.zh.CATS).map(k=>[k,T("CATS")[k]]),["all",T("botAll")]]))}
+async function botStart(){BA={};$("#botLog").innerHTML="";await botSay(esc(T("botHi")),400);await botSay(esc(T("botHi2"))+BOTX.examples(),300);await botSay(esc(T("botQ1"))+qr("cat",[...Object.keys(TX.zh.CATS).map(k=>[k,T("CATS")[k]]),["all",T("botAll")]]))}
 async function botResult(){
   const lim={"3":90,"6":182,"12":366}[BA.when]||366;
   const r=DATA.filter(e=>{const s=status(e);if(s==="ended")return false;if(BA.cat&&BA.cat!=="all"&&!e.cats.includes(BA.cat))return false;if(BA.region&&BA.region!=="any"&&e.region!==BA.region)return false;if(BA.aud==="public"&&e.reg?.aud==="pro")return false;if(!e.tba&&dayN(e.start)-dayN(today)>lim)return false;return true}).sort((a,b)=>a.start.localeCompare(b.start));
@@ -2089,12 +2098,186 @@ $("#botLog").addEventListener("click",async e=>{
   else if(k==="region"){BA.region=v;await botSay(esc(T("botQ3"))+qr("aud",[["public",T("botPub")],["pro",T("botPro")],["any",T("botUnsure")]]))}
   else if(k==="aud"){BA.aud=v;await botSay(esc(T("botQ4"))+qr("when",[["3",T("bot3m")],["6",T("bot6m")],["12",T("bot12m")]]))}
   else if(k==="when"){BA.when=v;await botResult()}
-  else if(k==="end"){if(v==="again")botStart();else if(v==="tour"){$("#bot").classList.remove("open");tour(0)}else{S.cats=BA.cat&&BA.cat!=="all"?new Set([BA.cat]):new Set();S.region=BA.region==="domestic"||BA.region==="intl"?BA.region:"all";S.aud=BA.aud==="public"?"public":"all";S.status="active";S.favOnly=false;S.shown=9;update();$("#bot").classList.remove("open");$("#list").scrollIntoView({behavior:reduce?"auto":"smooth"});toast(T("botApplied"))}}
+  else if(k==="end"){if(v==="again")botStart();else if(v==="tour"){$("#bot").classList.remove("open");tour(0)}else if(!BA.cat&&BOTX.apply()){$("#bot").classList.remove("open");$("#list").scrollIntoView({behavior:reduce?"auto":"smooth"});toast(T("botApplied"))}else{S.cats=BA.cat&&BA.cat!=="all"?new Set([BA.cat]):new Set();S.region=BA.region==="domestic"||BA.region==="intl"?BA.region:"all";S.aud=BA.aud==="public"?"public":"all";S.status="active";S.favOnly=false;S.shown=9;update();$("#bot").classList.remove("open");$("#list").scrollIntoView({behavior:reduce?"auto":"smooth"});toast(T("botApplied"))}}
 });
-$("#botForm").onsubmit=async e=>{e.preventDefault();const q=$("#botIn").value.trim();if(!q){shake($("#botIn"));return}$("#botIn").value="";userSay(q);
-  const ws=q.toLowerCase().split(/[\s,，、]+/).filter(Boolean);const hay=x=>{const en=x.i18n?.en||{};return (x.name+x.en+x.city+x.country+x.venue+x.desc+(en.name||"")+(en.city||"")+(en.country||"")+x.cats.map(c=>TX.zh.CATS[c]+TX.en.CATS[c]).join("")).toLowerCase()};
-  const r=DATA.filter(x=>status(x)!=="ended"&&ws.every(w=>hay(x).includes(w)));
-  await botSay(esc(T("botKw")(q,r.length))+r.slice(0,4).map(x=>`<button type="button" class="bres" data-open="${esc(x.id)}"><b>${esc(NM(x))}</b><small>${esc(when(x))}・${esc(F(x,"city"))}</small></button>`).join(""))};
+/* ---------- helper: understands plain questions, answers only from sourced data ---------- */
+const BOTX=(()=>{
+const Z=()=>L!=="en";
+const low=s=>String(s||"").toLowerCase();
+const CN={"一":1,"二":2,"兩":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10,"十一":11,"十二":12};
+const EM=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+const CATW={assistive:["輔具","輔助","無障礙","輪椅","助行","復健","義肢","assistive","rehab","mobility","wheelchair","accessib"],
+  ltc:["長照","長期照護","照護","照顧","高齡","老人","長者","銀髮","失智","養老","居家","long-term","ltc","elderly","aged care","senior","dementia","care home"],
+  tele:["遠距","遠端","視訊","telehealth","telemedicine","remote","virtual care"],
+  smart:["智慧醫療","智慧","人工智慧","ai","數位","資訊","機器人","digital","smart","health it","robot"]};
+const ALIAS={"臺北":"台北","臺灣":"台灣","taiwan":"台灣","taipei":"台北","japan":"日本","tokyo":"東京","usa":"美國","u.s.":"美國","america":"美國","germany":"德國","dubai":"杜拜","uae":"阿聯","阿聯酋":"阿聯","china":"中國","大陸":"中國","shanghai":"上海","spain":"西班牙","barcelona":"巴塞隆納","las vegas":"拉斯維加斯","vegas":"拉斯維加斯","chicago":"芝加哥","düsseldorf":"杜塞道夫","dusseldorf":"杜塞道夫","karlsruhe":"卡爾斯魯厄","orlando":"奧蘭多"};
+const GROUP={"歐洲":["德國","西班牙","法國","英國","義大利","荷蘭"],"europe":["德國","西班牙","法國","英國","義大利","荷蘭"],"亞洲":["日本","中國","台灣","韓國","新加坡","阿聯"],"asia":["日本","中國","台灣","韓國","新加坡","阿聯"],"中東":["阿聯"],"middle east":["阿聯"],"北美":["美國","加拿大"],"美洲":["美國","加拿大"]};
+const GENERIC=new Set(["expo","health","global","conference","world","international","digital","summit","care","medical","exhibition","technology","and","the","fair","europe","taiwan","tokyo","assistive","long-term","home","rehabilitation","equipment","china","spring","healthcare","association","telemedicine","annual","meeting","forum","show","trade","tech","shows","connected","dubai","summit","conference"]);
+const has=(q,ws)=>ws.some(w=>/^[a-z][a-z \-]*$/.test(w)?new RegExp("(^|[^a-z])"+w+"([^a-z]|$)").test(q):q.includes(w));
+const shortN=e=>{if(/HIMSS/.test(e.name)&&/歐洲|Europe/.test(e.name+(e.en||"")))return Z()?"HIMSS 歐洲":"HIMSS Europe";const m=(e.name+" "+(e.en||"")).match(/\b(WHX Tech|WHX|CES|CMEF|HIMSS|MEDICA|REHACARE|REHAB|ATLife|ATA|CareTEX|H\.C\.R\.)/);return m?m[1]:Z()?e.name.replace(/^\d{4}\s*/,"").replace(/^第\s*\d+\s*屆/,"").split(/\s/)[0].slice(0,10):NM(e)};
+const st=e=>e.tba?"tba":today<e.start?"upcoming":today>e.end?"ended":"ongoing";
+const stTxt=e=>{const s=st(e);if(s==="ongoing")return Z()?"正在進行":"On now";if(s==="tba")return Z()?"日期待公布":"Dates TBA";if(s==="ended")return Z()?"已結束":"Ended";return T("inDays")(dayN(e.start)-dayN(today))};
+const vis=e=>DATA.some(x=>x.id===e.id);
+const card=e=>vis(e)?`<button type="button" class="bres" data-open="${esc(e.id)}"><b>${esc(NM(e))}</b><small>${esc(when(e))}・${esc(F(e,"city"))}・${esc(stTxt(e))}</small></button>`:`<div class="bres off"><b>${esc(NM(e))}</b><small>${esc(when(e))}・${esc(F(e,"city"))}・${esc(stTxt(e))}</small></div>`;
+const card0=e=>`<button type="button" class="bres" data-open="${esc(e.id)}"><b>${esc(NM(e))}</b><small>${esc(when(e))}・${esc(F(e,"city"))}・${esc(stTxt(e))}</small></button>`;
+const ex=list=>`<div class="bq bex">${list.map(x=>`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+const EXZ=["台北有免費的展覽嗎","明年四月有哪些展","WHX 要怎麼報名","歐洲的輔具展"],EXE=["Free shows in Taipei","What's on next April","How do I register for WHX","Assistive tech shows in Europe"];
+const examples=()=>ex(Z()?EXZ:EXE);
+
+function places(q){
+  const cities=new Set(),countries=new Set();
+  Object.entries(ALIAS).forEach(([k,v])=>{if(q.includes(k))(["台灣","日本","美國","德國","阿聯","中國","西班牙"].includes(v)?countries:cities).add(v)});
+  const groups=[];Object.entries(GROUP).forEach(([k,v])=>{if(q.includes(k)&&!groups.some(g=>GROUP[g]===v)){groups.push(k);v.forEach(c=>countries.add(c))}});
+  ALL.forEach(e=>{const en=e.i18n?.en||{};
+    [e.city,low(en.city)].forEach(c=>{if(c&&c.length>=2&&q.includes(low(c)))cities.add(e.city)});
+    [e.country,low(en.country)].forEach(c=>{if(c&&c.length>=2&&q.includes(low(c)))countries.add(e.country)})});
+  return {cities,countries,groups};
+}
+function timeOf(q){
+  const t={};const y0=+today.slice(0,4),m0=+today.slice(5,7);
+  let y=null;const ym=q.match(/(20\d\d)\s*年?/);if(ym)y=+ym[1];else if(q.includes("明年")||q.includes("next year"))y=y0+1;else if(q.includes("今年")||q.includes("this year"))y=y0;
+  let m=null;const mm=q.match(/(\d{1,2})\s*月/);if(mm)m=+mm[1];
+  if(!m){const c=q.match(/(十二|十一|十|一|二|三|四|五|六|七|八|九)\s*月/);if(c&&!/個月/.test(q.slice(Math.max(0,c.index-1),c.index+c[0].length+1)))m=CN[c[1]]}
+  if(!m)EM.forEach((s,i)=>{if(new RegExp("\\b"+s).test(q))m=i+1});
+  if(q.includes("下個月")||q.includes("next month")){m=m0%12+1;y=m0===12?y0+1:y0}
+  if(q.includes("這個月")||q.includes("本月")||q.includes("this month")){m=m0;y=y0}
+  if(m&&m>=1&&m<=12){if(!y)y=m<m0?y0+1:y0;t.month=`${y}-${String(m).padStart(2,"0")}`}
+  else if(y)t.year=String(y);
+  const n=q.match(/(\d+|一|二|兩|三|四|五|六|七|八|九|十|十二)\s*個?月內/);if(n)t.within=(+n[1]||CN[n[1]])*31;
+  if(/半年/.test(q))t.within=183;if(/一年內|一年之內|within a year/.test(q))t.within=366;
+  if(/最近|近期|即將|快要|馬上|這幾週|soon|upcoming/.test(q))t.within=t.within||60;
+  if(/正在|進行中|現在有|今天有|on now|happening now/.test(q))t.now=true;
+  if(/已結束|結束的|過去|上一屆|去年|past|previous/.test(q))t.past=true;
+  return t;
+}
+function showOf(q){
+  let best=[],top=0;
+  ALL.forEach(e=>{const en=e.i18n?.en||{};let s=0;
+    const words=new Set((e.name+" "+(e.en||"")+" "+(en.name||"")).toLowerCase().match(/[a-z][a-z.+&]{2,}/g)||[]);
+    words.forEach(w=>{w=w.replace(/[.]+$/,"");if(!GENERIC.has(w)&&w.length>=3&&new RegExp("(^|[^a-z])"+w.replace(/[.+]/g,m=>"\\"+m)+"([^a-z]|$)").test(q))s+=3});
+    const sn=low(shortN(e));if(sn.length>=3&&q.includes(sn))s+=sn.length;
+    const core=e.name.replace(/[A-Za-z0-9.+&\s（）()・]/g,"");
+    for(let k=Math.min(core.length,10);k>=4;k--){let hit=false;for(let i=0;i+k<=core.length;i++)if(q.includes(core.slice(i,i+k))){hit=true;break}if(hit){s+=k;break}}
+    if(s>=3&&q.includes(e.start.slice(0,4)))s+=2;
+    if(s>=3){const P=places(q);if(P.cities.has(e.city)||P.countries.has(e.country))s+=2}
+    if(s>top){top=s;best=[e]}else if(s===top&&s>0)best.push(e)});
+  if(top<3)return null;
+  const rank=e=>({ongoing:0,upcoming:1,tba:2,ended:3})[st(e)];
+  return best.sort((a,b)=>rank(a)-rank(b)||a.start.localeCompare(b.start))[0];
+}
+function aboutShow(e,q){
+  const R=e.reg||{},RE=e.i18n?.en?.reg||{},r=k=>(L==="en"&&RE[k])||R[k];const url=R.url||e.url;
+  const link=url?`<a class="blink" href="${esc(url)}" target="_blank" rel="noopener">${Z()?"官方網站":"Official site"} ↗</a>`:"";
+  const none=Z()?"主辦單位還沒公布這項資訊，可以先看官方網站":"The organizer hasn't published this yet, check the official site";
+  const head=`<b>${esc(NM(e))}</b><br>`;
+  if(/報名|登記|預約|怎麼進|入場|註冊|register|sign up|entry|admission/.test(q)&&!/門票|多少錢|費用|免費/.test(q))
+    return head+(r("how")?esc(r("how")):none)+(r("fee")?`<br>${esc(r("fee"))}`:"")+"<br>"+link;
+  if(/門票|票價|免費|費用|多少錢|要錢|收費|付費|ticket|price|fee|free|cost/.test(q))return head+(r("fee")?esc(r("fee")):none)+(r("tips")?`<br><small>${esc(r("tips"))}</small>`:"")+"<br>"+link;
+  if(/幾點|開放時間|營業|時段|hours|what time|open/.test(q))return head+esc(when(e))+"<br>"+(r("hours")?esc(r("hours")):none)+"<br>"+link;
+  if(/地點|在哪|哪裡|場館|地址|怎麼去|交通|捷運|where|venue|get there/.test(q)){const p=[F(e,"venue"),F(e,"city"),F(e,"country")].filter(Boolean).join(Z()?"，":", ");
+    return head+esc(p)+`<br><a class="blink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([e.venue,e.city].filter(Boolean).join(" "))}" target="_blank" rel="noopener">Google Maps ↗</a>`}
+  if(/帶什麼|攜帶|證件|要帶|bring/.test(q))return head+((r("bring")||[]).length?esc(r("bring").join(Z()?"、":", ")):none)+"<br>"+link;
+  if(/年齡|小孩|兒童|小朋友|幾歲|child|kid|age/.test(q))return head+(r("age")?esc(r("age")):(Z()?"主辦單位沒有特別公布年齡限制":"No age rule has been published"))+"<br>"+link;
+  if(/攤位|廠商|參展商|booth|exhibitor/.test(q)){const b=(e.booths||[]);return head+(b.length?b.map(x=>esc(`${L==="en"?x.en||x.name:x.name} ${x.booth}`)).join("<br>"):(Z()?"目前還沒有已公布的攤位":"No booths announced yet"))+(e.exhibitorsUrl?`<br><a class="blink" href="${esc(e.exhibitorsUrl)}" target="_blank" rel="noopener">${Z()?"官方參展商名單":"Exhibitor list"} ↗</a>`:"")}
+  if(/日期|哪天|什麼時候|幾號|何時|when|date/.test(q))return head+esc(when(e))+`・${esc(stTxt(e))}`;
+  return null;
+}
+function filt(c,pool){return pool.filter(e=>{
+  if(c.cats.size&&!e.cats.some(x=>c.cats.has(x)))return false;
+  if(c.region&&e.region!==c.region)return false;
+  if(c.cities.size||c.countries.size){if(!(c.cities.has(e.city)||c.countries.has(e.country)))return false}
+  if(c.aud==="public"&&e.reg?.aud==="pro")return false;
+  if(c.free&&!/免費|free/i.test((e.reg?.fee||"")+(e.i18n?.en?.reg?.fee||"")))return false;
+  if(c.aud==="pro"&&e.reg?.aud==="public"&&!/專業|業界|trade|professional/i.test(e.reg?.fee||""))return false;
+  const s=st(e);
+  if(c.t.past){if(s!=="ended")return false}else if(s==="ended")return false;
+  if(c.t.now&&s!=="ongoing")return false;
+  if(c.t.month&&!(e.start.slice(0,7)<=c.t.month&&e.end.slice(0,7)>=c.t.month))return false;
+  if(c.t.year&&e.start.slice(0,4)!==c.t.year&&e.end.slice(0,4)!==c.t.year)return false;
+  if(c.t.within&&(e.tba||dayN(e.start)-dayN(today)>c.t.within))return false;
+  return true}).sort((a,b)=>c.t.past?b.end.localeCompare(a.end):a.start.localeCompare(b.start))}
+function parse(raw){
+  const q=low(raw).replace(/[？?！!。，,、]/g," ");
+  const c={cats:new Set(),region:null,aud:null,free:false,t:timeOf(q),...places(q)};
+  Object.entries(CATW).forEach(([k,ws])=>{if(has(q,ws))c.cats.add(k)});
+  if(/國內|台灣的|本地|domestic|in taiwan/.test(q)&&!c.cities.size)c.region="domestic";
+  if(/國外|海外|國際|出國|abroad|overseas|international/.test(q))c.region="intl";
+  if(c.countries.has("台灣")&&c.countries.size===1&&!c.cities.size){c.region="domestic";c.countries.clear()}
+  if(/免費|不用錢|不用買票|free/.test(q)){c.free=true;c.aud="public"}
+  if(/一般民眾|民眾|家人|家屬|長輩|爸媽|阿公|阿嬤|帶小孩|public|family/.test(q))c.aud="public";
+  if(/專業|業界|廠商|採購|醫師|治療師|professional|trade|b2b/.test(q))c.aud="pro";
+  return c;
+}
+function label(c){const p=[];const gc=new Set(c.groups.flatMap(g=>GROUP[g]));c.groups.forEach(g=>p.push(Z()?(/[a-z]/.test(g)?{"europe":"歐洲","asia":"亞洲","middle east":"中東"}[g]:g):({"歐洲":"Europe","亞洲":"Asia","中東":"Middle East","北美":"North America","美洲":"Americas"}[g]||g.replace(/^./,x=>x.toUpperCase()))));
+  [...c.cities,...[...c.countries].filter(x=>!gc.has(x))].forEach(x=>{const e=ALL.find(y=>y.city===x||y.country===x);p.push(e&&L==="en"?(e.city===x?e.i18n?.en?.city:e.i18n?.en?.country)||x:x)});
+  if(c.region)p.push(c.region==="domestic"?(Z()?"台灣":"Taiwan"):(Z()?"國外":"abroad"));
+  c.cats.forEach(k=>p.push(T("CATS")[k]));
+  if(c.free)p.push(Z()?"免費入場":"free entry");else if(c.aud)p.push(c.aud==="public"?(Z()?"一般民眾可參觀":"open to the public"):(Z()?"業界人士":"trade"));
+  const t=c.t;if(t.month)p.push(Z()?`${+t.month.slice(0,4)} 年 ${+t.month.slice(5)} 月`:`${EM[+t.month.slice(5)-1].replace(/^./,s=>s.toUpperCase())} ${t.month.slice(0,4)}`);
+  if(t.year)p.push(Z()?`${t.year} 年`:t.year);if(t.within)p.push(Z()?`${t.within>=360?"一年":t.within>=150?"半年":Math.round(t.within/30)+" 個月"}內`:`within ${Math.round(t.within/30)} months`);
+  if(t.now)p.push(Z()?"正在進行":"on now");if(t.past)p.push(Z()?"已結束":"past");return p}
+const empty=c=>!c.cats.size&&!c.region&&!c.aud&&!c.cities.size&&!c.countries.size&&!Object.keys(c.t).length;
+let LAST=null;
+async function answer(raw){
+  const q=low(raw);
+  if(/^(你好|嗨|哈囉|hi|hello|hey)\b|^(你好|嗨|哈囉)/.test(q.trim()))return botSay(esc(Z()?"你好，想找什麼樣的展覽呢？可以直接問我，或點下面的例子":"Hi, what kind of exhibition are you looking for? Ask me anything or tap an example")+examples());
+  if(/謝謝|感謝|thank/.test(q))return botSay(esc(Z()?"不客氣，祝你逛展順利，有問題隨時再問我":"You're welcome, enjoy the show"));
+  if(/收藏|最愛|favorite|saved/.test(q)&&!showOf(q))return botSay(esc(Z()?"在每張展覽卡片右上角按星號就能收藏，再按上方的「我的收藏」只看收藏的展覽，收藏只存在你這台裝置":"Tap the star on any card to save it, then use Saved at the top to see only those, saves stay on this device"));
+  if(/怎麼用|你會什麼|可以做什麼|能做什麼|幫我什麼|help|what can you/.test(q))return botSay(esc(Z()?"我可以依地點、月份、領域和入場方式幫你找展覽，也能回答單一展覽的報名方式、票價、開放時間和地點，所有答案都來自網站上附官方來源的資料":"I can find shows by place, month, field and entry type, and answer how to register, ticket prices, opening hours and venue for a single show, every answer comes from the sourced data on this site")+examples());
+  if(/訂閱|行事曆|日曆|calendar|subscribe/.test(q)&&!showOf(q))return botSay(esc(Z()?"在展覽清單下方有「把所有展覽放進你的行事曆」，訂閱一次之後有新展覽或改期都會自動同步，單一展覽也可以在詳情裡按「提醒我」":"Below the exhibition list you can subscribe to the full calendar, it stays in sync automatically, or use Remind me inside any exhibition")+`<div class="bq bex"><button type="button" data-go=".subcal">${esc(Z()?"帶我去":"Take me there")}</button></div>`);
+  if(/錯誤|有誤|更正|回報|推薦展覽|建議|report|mistake|wrong/.test(q))return botSay(esc(Z()?"謝謝你，可以填這份回報表單，我們會核對官方來源後更新":"Thank you, use this form and we'll check it against official sources")+`<br><a class="blink" href="https://forms.gle/vrWqJERHeCMWeVi58" target="_blank" rel="noopener">${Z()?"回報表單":"Report form"} ↗</a>`);
+  const e=showOf(q);
+  if(e){const a=aboutShow(e,q);LAST=null;
+    const gone=!vis(e)?`<p class="bsum">${esc(Z()?"這一屆已經結束，下一屆日期公布後會加進網站":"This edition has ended, the next one will be added once dates are announced")}</p>`:"";
+    if(a&&!vis(e)&&!/日期|哪天|什麼時候|幾號|何時|when|date/.test(q))return botSay(`${card(e)}`+gone);
+    if(a)return botSay(a+gone+(vis(e)?`<div class="bq bex"><button type="button" data-open="${esc(e.id)}">${esc(Z()?"看完整資訊":"Full details")}</button></div>`:""));
+    const R=e.reg||{},en=entry(e);
+    if(!vis(e)||st(e)==="ended")return botSay(`${card(e)}<p class="bsum">${esc(F(e,"desc")||"")}</p>`+(gone||`<p class="bsum">${esc(Z()?"這一屆已經結束，可以點上方看完整資訊":"This edition has ended, tap above for details")}</p>`));
+    return botSay(`${card(e)}<p class="bsum">${esc(F(e,"desc")||"")}</p>${en?`<small>${esc(en[1])}</small>`:""}`+ex(Z()?[`${shortN(e)} 怎麼報名`,`${shortN(e)} 要門票嗎`,`${shortN(e)} 在哪裡`]:[`How to register for ${shortN(e)}`,`${shortN(e)} tickets`,`Where is ${shortN(e)}`]))}
+  const c=parse(raw);
+  if(empty(c)){
+    const ws=q.split(/[\s,，、]+/).filter(w=>w.length>=2);const hay=x=>low(x.name+x.en+x.city+x.country+x.venue+x.desc+JSON.stringify(x.i18n||{}));
+    const r=ws.length?DATA.filter(x=>st(x)!=="ended"&&ws.some(w=>hay(x).includes(w))):[];
+    if(r.length)return botSay(esc(Z()?`和「${raw}」有關的展覽：`:`Related to “${raw}”:`)+r.slice(0,5).map(card).join(""));
+    return botSay(esc(Z()?"這句我還看不太懂，可以換個說法，例如加上地點、月份或領域，或點下面的例子":"I didn't quite catch that, try adding a place, month or field, or tap an example")+examples());
+  }
+  const tags=label(c);let r=filt(c,DATA);let note="";
+  const say=(msg,list)=>{LAST={c,list};const more=list.length>5?`<small>${esc(Z()?`另外還有 ${list.length-5} 場`:`${list.length-5} more`)}</small>`:"";
+    return botSay(`<div class="bt-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${esc(msg)}${list.slice(0,5).map(card).join("")}${more}`+qr("end",[["apply",T("botApply")],["again",T("botAgain")]]))};
+  if(r.length)return say(Z()?`找到 ${r.length} 場：`:`${r.length} found:`,r);
+  /* nothing: explain why, then offer the nearest real alternatives */
+  if(c.cities.size||c.countries.size){
+    const onlyPlace=filt({cats:new Set(),region:null,aud:null,free:false,t:{},cities:c.cities,countries:c.countries,groups:c.groups},DATA);
+    if(onlyPlace.length){const other=tags.filter(x=>!label({cats:new Set(),region:null,aud:null,free:false,t:{},cities:c.cities,countries:c.countries,groups:c.groups}).includes(x));LAST={c:{...c,cats:new Set(),aud:null,free:false,t:{}},list:onlyPlace};
+      return botSay(`<div class="bt-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${esc(Z()?`${tags[0]}有 ${onlyPlace.length} 場展覽，但都不符合「${other.join("、")}」，可以看看：`:`${tags[0]} has ${onlyPlace.length} ${onlyPlace.length===1?"show":"shows"}, none match ${other.join(", ")}:`)}${onlyPlace.slice(0,5).map(card).join("")}`+qr("end",[["apply",T("botApply")],["again",T("botAgain")]]))}
+    const past=ALL.filter(e=>(c.cities.has(e.city)||c.countries.has(e.country))&&st(e)==="ended").sort((a,b)=>b.end.localeCompare(a.end))[0];
+    const placeN=tags[0];
+    const rest=tags.slice(1);note=Z()?(rest.length?`目前在${placeN}沒有符合「${rest.join("、")}」的展覽`:`目前沒有在${placeN}舉辦、還沒結束的展覽`):(rest.length?`Nothing in ${placeN} matches ${rest.join(", ")} right now`:`No upcoming shows in ${placeN} right now`);
+    if(past)note+=Z()?`，最近一次是 ${past.name}（${when(past)}），已經結束，下一屆公布日期後會加進來`:`, the latest was ${NM(past)} (${when(past)}), next edition will be added once dates are announced`;
+    const ctry=new Set([...c.countries,...ALL.filter(e=>c.cities.has(e.city)).map(e=>e.country)]);
+    const near=new Set(Object.values(GROUP).filter(v=>v.some(x=>ctry.has(x))).flat());ctry.forEach(x=>near.delete(x));
+    const base={...c,cities:new Set(),countries:new Set(),region:null,t:{...c.t,past:false}};
+    let alt=near.size?filt({...base,countries:near},DATA):[];let altN=Z()?"鄰近地區":"nearby";
+    if(!alt.length){alt=filt(base,DATA);altN=Z()?"其他地區":"elsewhere"}
+    if(!alt.length&&c.cats.size){alt=filt({...base,cats:new Set()},near.size?DATA.filter(e=>near.has(e.country)):DATA).filter(e=>st(e)!=="ended");altN=Z()?"鄰近地區其他領域":"nearby, other fields"}
+    alt=alt.slice(0,3);
+    return botSay(`<div class="bt-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${esc(note)}`+(alt.length?`<p class="bsum">${esc(Z()?`可以看看${altN}的這幾場：`:`You might like these ${altN}:`)}</p>${alt.map(card).join("")}`:""));
+  }
+  const tries=[["t",Z()?"時間":"timing"],["aud",Z()?"入場對象":"audience"],["free",Z()?"免費":"free entry"],["cats",Z()?"領域":"field"]];
+  for(const [k,n] of tries){const c2={...c,t:k==="t"?{}:c.t,aud:k==="aud"||k==="free"?null:c.aud,free:k==="free"||k==="aud"?false:c.free,cats:k==="cats"?new Set():c.cats};const r2=filt(c2,DATA);
+    if(r2.length){LAST={c:c2,list:r2};return botSay(`<div class="bt-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${esc(Z()?`沒有完全符合的展覽，放寬「${n}」之後找到這些：`:`Nothing matches exactly, without the ${n} condition I found:`)}${r2.slice(0,5).map(card).join("")}`+qr("end",[["apply",T("botApply")],["again",T("botAgain")]]))}}
+  return botSay(esc(Z()?"目前沒有符合的展覽，換個條件試試":"Nothing matches yet, try different conditions")+examples());
+}
+function apply(){const c=LAST?.c;if(!c)return false;if(LAST.list){S.ids=new Set(LAST.list.map(e=>e.id));S.idsL=(Z()?"小幫手：":"Helper: ")+label(c).join(Z()?"・":" · ");S.cats=new Set();S.region="all";S.aud="all";S.q="";S.status=c.t.past?"all":"active";S.favOnly=false;S.shown=9;const qi=$("#q");if(qi)qi.value="";$("#sbox")?.classList.remove("has");update();return true}
+  S.cats=new Set(c.cats);S.region=c.region||"all";S.aud=c.aud==="public"?"public":c.aud==="pro"?"pro":"all";S.status=c.t.past?"all":"active";S.favOnly=false;S.shown=9;
+  const pl=[...c.cities][0]||[...c.countries][0]||"";S.q=(c.cities.size+c.countries.size)===1?pl:"";const qi=$("#q");if(qi)qi.value=S.q;$("#sbox")?.classList.toggle("has",!!S.q);
+  update();return true}
+return {answer,apply,examples};
+})();
+$("#botForm").onsubmit=async e=>{e.preventDefault();const q=$("#botIn").value.trim();if(!q){shake($("#botIn"));return}$("#botIn").value="";userSay(q);await BOTX.answer(q)};
+$("#botLog").addEventListener("click",async e=>{const b=e.target.closest(".bex button");if(!b)return;
+  if(b.dataset.q){userSay(b.dataset.q);await BOTX.answer(b.dataset.q)}
+  else if(b.dataset.go){$("#bot").classList.remove("open");document.querySelector(b.dataset.go)?.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})}});
 function botUI(){$("#botBtn").innerHTML=`<span class="bdot"></span><svg class="bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.4" stroke-linecap="round"/></svg><span class="bt">${T("botBtn")}</span>`;$("#botBtn").setAttribute("aria-label",T("botTitle"));$("#botHead").textContent=T("botTitle");$("#botIn").placeholder=T("botPh");$("#botSendB").textContent=T("botSend")}
 $("#botBtn").onclick=()=>{const b=$("#bot"),open=!b.classList.contains("open");b.classList.toggle("open",open);$("#botBtn").setAttribute("aria-expanded",open);if(open&&!$("#botLog").children.length)botStart();if(open)setTimeout(()=>$("#botIn").focus({preventScroll:true}),300)};
 $("#botX").onclick=()=>{$("#bot").classList.remove("open");$("#botBtn").setAttribute("aria-expanded","false")};
@@ -2356,7 +2539,7 @@ function aboutMore(){const pr=$("#abPr");if(!pr)return;$("#abTgL").textContent=T
 /* ---------- controls ---------- */
 let qt;$("#q").addEventListener("input",e=>{$("#sbox").classList.toggle("has",!!e.target.value);clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;S.shown=9;cards();if(S.q&&!filtered().length)shake($("#sbox"))},280)});
 $("#qClr").onclick=e=>{e.preventDefault();$("#q").value="";$("#sbox").classList.remove("has");S.q="";cards();$("#q").focus()};
-$("#reset").onclick=()=>{Object.assign(S,{q:"",aud:"all",region:"all",status:"active",month:null,favOnly:false,shown:9});S.cats.clear();$("#q").value="";$("#sbox").classList.remove("has");update();toast(T("t_reset"))};
+$("#reset").onclick=()=>{Object.assign(S,{ids:null,q:"",aud:"all",region:"all",status:"active",month:null,favOnly:false,shown:9});S.cats.clear();$("#q").value="";$("#sbox").classList.remove("has");update();toast(T("t_reset"))};
 $("#jumpSearch").addEventListener("click",()=>setTimeout(()=>$("#q").focus({preventScroll:true}),500));
 $("#favBtn").onclick=()=>{S.favOnly=true;S.shown=9;update();$("#list").scrollIntoView({behavior:reduce?"auto":"smooth"})};
 addEventListener("scroll",()=>{window.__scrollT=performance.now();$("#nav").classList.toggle("scrolled",scrollY>30);$("#toTop").classList.toggle("show",scrollY>innerHeight)},{passive:true});
