@@ -1,5 +1,14 @@
 [
  {
+  "id": "n-ntt-tadami-remote-clinic",
+  "date": "2026-12-10",
+  "cat": "tele",
+  "zh": "日本福島縣只見町在簡易郵局旁設醫療貨櫃，透過 NTT IOWN 專線進行遠距看診，試辦至 2027 年 2 月底",
+  "en": "Tadami, Fukushima runs remote doctor visits from a medical container at a village post office over NTT's IOWN APN, trial through February 2027",
+  "src": "https://group.ntt/jp/newsrelease/2026/12/10/261210a.html",
+  "srcName": "NTT"
+ },
+ {
   "id": "n-ltc-marriage-migrants",
   "date": "2026-12-09",
   "cat": "ltc",
@@ -207,22 +216,13 @@
   "srcName": "聯合新聞網"
  },
  {
-  "id": "n-ces-2027-health",
-  "date": "2026-11-12",
-  "cat": "smart",
-  "zh": "CES 2027 於 1 月 6 至 9 日登場，數位健康展區逾 115 家廠商，CTA 同步發表穿戴裝置白皮書",
-  "en": "CES 2027 runs Jan 6–9 with over 115 digital health exhibitors, and CTA releases a new wearables white paper",
-  "src": "https://www.prnewswire.com/news-releases/cta-previews-health-innovation-at-ces-2027-announces-new-wearable-technology-white-paper-302938307.html",
-  "srcName": "CTA（PR Newswire）"
- },
- {
-  "id": "n-smart-at-rental",
-  "date": "2026-11-05",
-  "cat": "assistive",
-  "zh": "長照智慧科技輔具全租賃每 3 年額度 6 萬元，與傳統輔具給付二選一，首批 17 項品項上架",
-  "en": "Taiwan LTC smart assistive device rental offers NT$60,000 every 3 years, chosen instead of standard device subsidies",
-  "src": "https://n.yam.com/Article/20261105129775",
-  "srcName": "蕃新聞"
+  "id": "n-cms-ma-2028-telehealth",
+  "date": "2026-11-24",
+  "cat": "tele",
+  "zh": "美國 CMS 公布 2028 年 Medicare Advantage 擬議規則，放寬計畫以遠距醫療滿足網絡充足性要求",
+  "en": "CMS proposed 2028 Medicare Advantage rule gives plans more room to use telehealth to meet network adequacy standards",
+  "src": "https://www.ahcancal.org/News-and-Communications/Blog/Pages/CMS-Releases-CY-2028-MA-Proposed-Rule-with-Changes-to-Star-Ratings,-Mandatory-MA-Model,-and-SNPs.aspx",
+  "srcName": "AHCA/NCAL"
  },
  {
   "id": "n-atlife-2027",
