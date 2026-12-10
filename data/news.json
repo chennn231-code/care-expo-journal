@@ -1,14 +1,272 @@
 [
-{"id":"n-healthcare-plus-2026","date":"","cat":"smart","zh":"台灣醫療科技展 12 月 3 日起在南港展覽館登場，12 月 4 日舉辦第 3 屆亞太醫療品質年會","en":"Healthcare+ Expo Taiwan opens Dec 3 at Nangang, with the 3rd Asia-Pacific Healthcare Quality Forum on Dec 4","src":"https://geneonline.news/2026-healthcare-expo-preview-snq-forum-series-034/","srcName":"GeneOnline"},
-{"id":"n-ces-refund","date":"","cat":"smart","zh":"CES 2027 付費報名在 12 月 9 日前書面取消可退費，需扣 50 美元手續費","en":"CES 2027 paid registrations cancelled in writing by Dec 9 are refundable, less a USD 50 fee","src":"https://www.ces.tech/attendee-guides/registration-information/","srcName":"CES"},
-{"id":"n-himss-advance","date":"","cat":"tele","zh":"HIMSS27 芝加哥大會 12 月 21 日起改為 Advance 價格，早鳥報名把握時間","en":"HIMSS27 in Chicago moves to advance pricing on Dec 21, register early to save","src":"https://www.himssconference.com/faqs/","srcName":"HIMSS"},
-{"id":"n-whx-week","date":"2026-08-24","cat":"smart","zh":"WHX 世界健康博覽會 2027 年 1 月 25 至 28 日在杜拜兩大展館舉行，WHX Tech 同週登場","en":"WHX 2027 runs Jan 25–28 across two Dubai venues, with WHX Tech the same week","src":"https://www.worldhealthexpo.com/events/healthcare/dubai/overview/press-media/world-healthcare-week-launches-as-a-connected-global-week/","srcName":"World Health Expo"},
-{"id":"n-himss-eu","date":"","cat":"tele","zh":"HIMSS27 歐洲大會開放報名，2027 年 6 月 8 至 10 日在巴塞隆納舉行","en":"Registration opens for HIMSS27 Europe, Barcelona, June 8–10, 2027","src":"https://www.himss.org/news-center/registration-opens-for-himss27-europe-in-barcelona/","srcName":"HIMSS"},
-{"id":"n-atlife-2027","date":"","cat":"assistive","zh":"ATLife 2027 臺灣輔具暨長期照護大展參展報名至 2027 年 1 月 29 日截止","en":"Exhibitor sign-up for ATLife 2027 closes January 29, 2027","src":"https://www.chanchao.com.tw/Atlife/downloads/2027ATLife臺灣租賃輔具精品獎-活動辦法.pdf","srcName":"ATLife"},
-{"id":"n-ltc3-scope","date":"","cat":"ltc","zh":"長照 3.0 擴大給付對象，納入全年齡失智且失能者與 PAC 收案對象，預估 74.5 萬人受惠","en":"Long-term Care 3.0 widens eligibility to people of any age with dementia and disability and PAC patients, about 745,000 people","src":"https://news.pts.org.tw/article/787528","srcName":"公視新聞"},
-{"id":"n-ltc3-foreign","date":"","cat":"ltc","zh":"長照 3.0 新措施：聘僱外籍看護的家庭也能申請日照、家托等社區式照護補助","en":"Under LTC 3.0, families employing foreign caregivers can now get subsidies for community care such as day care","src":"https://news.pts.org.tw/article/789951","srcName":"公視新聞"},
-{"id":"n-ehr","date":"","cat":"smart","zh":"衛福部目標年底前全台醫學中心病歷互通，之後擴及區域與地區醫院","en":"Health ministry aims to link medical records across all medical centers by year end, then regional and district hospitals","src":"https://udn.com/vote2026/story/7266/9592218","srcName":"聯合新聞網"},
-{"id":"n-fet-tele","date":"2026-09-17","cat":"tele","zh":"遠傳遠距診療服務已進入全台 15 縣市、64 鄉鎮，累計服務 8.4 萬人次","en":"FET's telehealth service now reaches 64 townships in 15 counties, with 84,000 consultations so far","src":"https://wantrich.chinatimes.com/news/20260917900176-420101","srcName":"時報資訊"},
-{"id":"n-taichung-forum","date":"2026-07-03","cat":"ltc","zh":"台中長照台日論壇：衛福部長表示長照 3.0 將從減少失能、導入科技、銜接安寧三方向推動","en":"At the Taichung Taiwan-Japan care forum, the health minister said LTC 3.0 will focus on reducing disability, technology and end-of-life care","src":"https://udn.com/news/story/7266/9605549","srcName":"聯合新聞網"},
-{"id":"n-jp-hosougu","date":"2026-09-08","cat":"assistive","zh":"日本厚生勞動省研議補裝具支給基準修正，預計 2027 年 4 月實施","en":"Japan's health ministry is reviewing its assistive device payment standards, with revisions planned for April 2027","src":"https://www.mhlw.go.jp/content/001745426.pdf","srcName":"日本厚生勞動省"}
+ {
+  "id": "n-ltc-marriage-migrants",
+  "date": "2026-12-09",
+  "cat": "ltc",
+  "zh": "婚姻移民仍無法申請長照，新住民團體在立院發聲，衛福部稱目前沒有擴大對象的時程與預算",
+  "en": "Marriage migrants remain excluded from long-term care, and MOHW says there is no timeline or budget yet to widen eligibility",
+  "src": "https://udn.com/news/story/7314/9929517",
+  "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-hualien-fengbin-ltc",
+  "date": "2026-12-08",
+  "cat": "ltc",
+  "zh": "衛福部花蓮醫院豐濱原住民分院住宿式長照機構竣工，原鄉長者可在家鄉接受照顧",
+  "en": "A residential care facility at the Fengbin Indigenous branch of MOHW Hualien Hospital is completed, letting elders receive care in their home community",
+  "src": "https://tw.news.yahoo.com/%E8%A1%9B%E7%A6%8F%E9%83%A8%E8%8A%B1%E8%93%AE%E9%86%AB%E9%99%A2%E8%B1%90%E6%BF%B1%E5%88%86%E9%99%A2%E4%BD%8F%E5%AE%BF%E9%95%B7%E7%85%A7%E6%A9%9F%E6%A7%8B%E7%AB%A3%E5%B7%A5-%E5%9C%96-053420343.html",
+  "srcName": "中央社（Yahoo 新聞）"
+ },
+ {
+  "id": "n-tainan-smart-at-expo",
+  "date": "2026-12-08",
+  "cat": "assistive",
+  "zh": "台南在新營舉辦科技輔具社區展，約 200 人體驗，市府將配合長照 3.0 擴大智慧輔具服務",
+  "en": "Tainan holds a community smart assistive device expo with about 200 visitors and plans to expand smart device services under LTC 3.0",
+  "src": "https://udn.com/news/story/7326/9927314",
+  "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-who-at-palliative",
+  "date": "2026-12-07",
+  "cat": "assistive",
+  "zh": "WHO 歐洲區署發布輔具融入安寧緩和照護報告，呼籲各國把輔具納入安寧照護政策",
+  "en": "WHO Europe report on assistive technology in palliative care urges countries to build it into national palliative care policies",
+  "src": "https://www.kcl.ac.uk/news/who-calls-for-better-access-to-assistive-technology-globally",
+  "srcName": "King's College London"
+ },
+ {
+  "id": "n-cch-healthy-taiwan-forum",
+  "date": "2026-12-05",
+  "cat": "smart",
+  "zh": "彰基邀美泰韓專家談 AI 縮小城鄉醫療落差，偏鄉送藥到府服務今年已逾 2 千案",
+  "en": "Changhua Christian Hospital hosts US, Thai and Korean experts on using AI to narrow the rural care gap, with home medication delivery topping 2,000 cases",
+  "src": "https://udn.com/news/story/7266/9922169",
+  "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-tainan-nanhua-tele-ultrasound",
+  "date": "2026-12-05",
+  "cat": "tele",
+  "zh": "台南南化衛生所與奇美醫院啟動遠距腹部超音波會診，明年 1 月起每月開 2 診",
+  "en": "Tainan's Nanhua health station launches remote abdominal ultrasound consults with Chi Mei Hospital, with two clinics a month from January 2027",
+  "src": "https://www.chinatimes.com/realtimenews/20261205001771-260418",
+  "srcName": "中時新聞網"
+ },
+ {
+  "id": "n-alishan-tele-eye",
+  "date": "2026-12-04",
+  "cat": "tele",
+  "zh": "阿里山里佳衛生室歷經 17 次流標終於完工，與奇美醫院合作導入眼科遠距門診",
+  "en": "Alishan's Lijia health station opens after 17 failed tenders, adding remote eye clinics with Chi Mei Medical Center",
+  "src": "https://udn.com/news/story/7326/9920375",
+  "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-hsinchu-at-center-award",
+  "date": "2026-12-04",
+  "cat": "assistive",
+  "zh": "新竹縣北區輔具資源中心獲 2026 銀光好居智能自立化典範獎，6 月起輔具租借免費",
+  "en": "Hsinchu County's northern assistive device center wins a 2026 smart independent living award, with free device rental since June",
+  "src": "https://n.yam.com/Article/20261204277364",
+  "srcName": "蕃新聞"
+ },
+ {
+  "id": "n-hsinchu-at-recycle",
+  "date": "2026-12-04",
+  "cat": "assistive",
+  "zh": "新竹縣輔具循環共享月至 12 月 24 日，捐贈 2 件指定閒置輔具可換紀念積木",
+  "en": "Hsinchu County assistive device sharing month runs to Dec 24, donating two eligible used devices earns a commemorative block set",
+  "src": "https://www.worldviewnews.net/227073/",
+  "srcName": "新觀點"
+ },
+ {
+  "id": "n-jct-smart-hospital-pavilion",
+  "date": "2026-12-04",
+  "cat": "smart",
+  "zh": "醫策會攜手長庚、中國附醫、彰基、萬芳、北榮，依就醫流程展示五大智慧醫院場景",
+  "en": "Joint Commission of Taiwan and five smart hospitals present AI care scenarios organized around the patient journey",
+  "src": "https://www.healthnews.com.tw/article/70603",
+  "srcName": "健康醫療網"
+ },
+ {
+  "id": "n-ncku-ai-stroke",
+  "date": "2026-12-04",
+  "cat": "smart",
+  "zh": "成大醫院在醫療科技展展出跨院中風轉診平台，轉院到取栓時間縮短 29 分鐘",
+  "en": "NCKU Hospital shows a cross-hospital stroke referral platform at the Healthcare Expo, cutting time to thrombectomy by 29 minutes",
+  "src": "https://n.yam.com/Article/20261204203761",
+  "srcName": "蕃新聞"
+ },
+ {
+  "id": "n-cathay-ai-nursing",
+  "date": "2026-12-03",
+  "cat": "smart",
+  "zh": "國泰醫院在醫療科技展展示生成式 AI 護理應用，護理紀錄撰寫時間縮短 75%",
+  "en": "Cathay General Hospital shows generative AI nursing tools at Healthcare Expo, cutting nursing documentation time by 75%",
+  "src": "https://udn.com/news/story/7240/9918418",
+  "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-cch-strokex",
+  "date": "2026-12-03",
+  "cat": "smart",
+  "zh": "彰基展示 AI 腦中風決策系統，醫師操作時間約減半，禁忌症遺漏率降低七成",
+  "en": "Changhua Christian Hospital shows an AI stroke decision system that roughly halves physician time and cuts missed contraindications by 70 percent",
+  "src": "https://n.yam.com/Article/20261203350940",
+  "srcName": "蕃新聞"
+ },
+ {
+  "id": "n-fetnet-fehospital-clinics",
+  "date": "2026-12-03",
+  "cat": "tele",
+  "zh": "遠傳攜手亞東醫院以雲端系統串連逾 3 千家診所，把 AI 預防保健提醒送到基層",
+  "en": "Far EasTone and Far Eastern Memorial Hospital link over 3,000 clinics via cloud HIS to deliver AI preventive care reminders",
+  "src": "https://www.cna.com.tw/news/afe/202612030226.aspx",
+  "srcName": "中央社"
+ },
+ {
+  "id": "n-foreign-caregiver-gap",
+  "date": "2026-12-03",
+  "cat": "ltc",
+  "zh": "身障團體抗議外籍看護照護空窗提五大訴求，石崇良表示將考慮擴大替代服務",
+  "en": "Disability groups protest gaps in foreign caregiver coverage with five demands, Health Minister Shih says alternative services may be expanded",
+  "src": "https://money.udn.com/money/story/7307/9917636",
+  "srcName": "經濟日報"
+ },
+ {
+  "id": "n-kmu-expo-remote-care",
+  "date": "2026-12-03",
+  "cat": "tele",
+  "zh": "高醫在醫療科技展展出遠洋船舶智慧診間與偏鄉 5G 行動醫療車，主打跨越山海的遠距照護",
+  "en": "Kaohsiung Medical University shows a shipboard smart clinic and a 5G rural mobile clinic at the Healthcare Expo, focusing on remote care",
+  "src": "https://n.yam.com/Article/20261203392981",
+  "srcName": "蕃新聞"
+ },
+ {
+  "id": "n-mohw-ai-robots",
+  "date": "2026-12-03",
+  "cat": "smart",
+  "zh": "送藥機器人、化療藥調配手臂與 AI 檢驗判讀亮相，衛福部盼以 AI 緩解醫護人力不足",
+  "en": "Medication delivery robots, chemo compounding arms and AI lab readings on show, MOHW hopes AI can ease staff shortages",
+  "src": "https://news.pts.org.tw/article/838425",
+  "srcName": "公視新聞"
+ },
+ {
+  "id": "n-ltc-eval-simplify",
+  "date": "2026-12-02",
+  "cat": "ltc",
+  "zh": "長照團體批評鑑標準不一、文書繁重，衛福部允諾簡化評鑑並邀團體共同修訂指標",
+  "en": "Care groups criticize inconsistent, paperwork-heavy facility evaluations and MOHW pledges to simplify them with input from the groups",
+  "src": "https://money.udn.com/money/story/7307/9915730",
+  "srcName": "經濟日報（中央社）"
+ },
+ {
+  "id": "n-medicare-tele-permanent",
+  "date": "2026-12-02",
+  "cat": "tele",
+  "zh": "美國心理健康團體聯名致函國會，要求把 2027 年底到期的 Medicare 遠距醫療彈性措施永久化",
+  "en": "US mental health groups urge Congress to make Medicare telehealth flexibilities, set to expire after 2027, permanent",
+  "src": "https://aahd.us/2026/12/medicare-telehealth-flexibilities-seeking-permanent-legislative-extension/",
+  "srcName": "AAHD"
+ },
+ {
+  "id": "n-mayo-affidea-ai",
+  "date": "2026-12-01",
+  "cat": "smart",
+  "zh": "Mayo Clinic 與歐洲 Affidea 結盟，在英國與歐洲逾 450 家門診中心導入 AI 臨床決策工具",
+  "en": "Mayo Clinic partners with Affidea to bring AI clinical decision tools to 450+ outpatient centres in the UK and Europe",
+  "src": "https://www.affidea.com/media/news/mayo-clinic-and-affidea-to-expand-ai-enabled-data-driven-care-in-the-united-kingdom-and-across-europe",
+  "srcName": "Affidea"
+ },
+ {
+  "id": "n-dea-telemed-rule",
+  "date": "2026-11-30",
+  "cat": "tele",
+  "zh": "美國 DEA 公布遠距開立管制藥品特別登記終版規則，需在 2027 年 8 月 15 日前申請",
+  "en": "US DEA finalizes special registration for telemedicine prescribing of controlled substances, apply before Aug 15, 2027",
+  "src": "https://www.aha.org/news/headline/2026-11-30-dea-issues-final-rule-special-registration-telemedicine-prescribing-controlled-substances",
+  "srcName": "AHA"
+ },
+ {
+  "id": "n-whx-tech-ai-report",
+  "date": "2026-11-30",
+  "cat": "smart",
+  "zh": "WHX Tech 白皮書指出沙烏地與阿聯醫院導入 AI 已見成效，大會 2027 年 1 月 26 至 28 日在杜拜舉行",
+  "en": "WHX Tech white paper finds AI delivering measurable results in Saudi and UAE hospitals, with the event in Dubai Jan 26–28, 2027",
+  "src": "https://menafn.com/1112040295/AI-Is-Delivering-Measurable-Results-In-Saudi-And-UAE-Hospitals-Finds-New-WHX-Tech-Report",
+  "srcName": "MENAFN"
+ },
+ {
+  "id": "n-mohw-tele-5g",
+  "date": "2026-11-26",
+  "cat": "tele",
+  "zh": "衛福部說明遠距醫療進展，健保投入 16 億元，全台已設 117 處偏鄉急重症遠距服務點",
+  "en": "MOHW says NHI has put NT$1.6 billion into telemedicine for remote areas, with 117 remote acute and critical care sites",
+  "src": "https://udn.com/news/story/7266/9904020",
+  "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-ces-2027-health",
+  "date": "2026-11-12",
+  "cat": "smart",
+  "zh": "CES 2027 於 1 月 6 至 9 日登場，數位健康展區逾 115 家廠商，CTA 同步發表穿戴裝置白皮書",
+  "en": "CES 2027 runs Jan 6–9 with over 115 digital health exhibitors, and CTA releases a new wearables white paper",
+  "src": "https://www.prnewswire.com/news-releases/cta-previews-health-innovation-at-ces-2027-announces-new-wearable-technology-white-paper-302938307.html",
+  "srcName": "CTA（PR Newswire）"
+ },
+ {
+  "id": "n-smart-at-rental",
+  "date": "2026-11-05",
+  "cat": "assistive",
+  "zh": "長照智慧科技輔具全租賃每 3 年額度 6 萬元，與傳統輔具給付二選一，首批 17 項品項上架",
+  "en": "Taiwan LTC smart assistive device rental offers NT$60,000 every 3 years, chosen instead of standard device subsidies",
+  "src": "https://n.yam.com/Article/20261105129775",
+  "srcName": "蕃新聞"
+ },
+ {
+  "id": "n-atlife-2027",
+  "date": "",
+  "cat": "assistive",
+  "zh": "ATLife 2027 臺灣輔具暨長期照護大展參展報名至 2027 年 1 月 29 日截止",
+  "en": "Exhibitor sign-up for ATLife 2027 closes January 29, 2027",
+  "src": "https://www.chanchao.com.tw/Atlife/downloads/2027ATLife臺灣租賃輔具精品獎-活動辦法.pdf",
+  "srcName": "ATLife"
+ },
+ {
+  "id": "n-himss-advance",
+  "date": "",
+  "cat": "tele",
+  "zh": "HIMSS27 芝加哥大會 12 月 21 日起改為 Advance 價格，早鳥報名把握時間",
+  "en": "HIMSS27 in Chicago moves to advance pricing on Dec 21, register early to save",
+  "src": "https://www.himssconference.com/faqs/",
+  "srcName": "HIMSS"
+ },
+ {
+  "id": "n-himss-eu",
+  "date": "",
+  "cat": "tele",
+  "zh": "HIMSS27 歐洲大會開放報名，2027 年 6 月 8 至 10 日在巴塞隆納舉行",
+  "en": "Registration opens for HIMSS27 Europe, Barcelona, June 8–10, 2027",
+  "src": "https://www.himss.org/news-center/registration-opens-for-himss27-europe-in-barcelona/",
+  "srcName": "HIMSS"
+ },
+ {
+  "id": "n-ltc3-foreign",
+  "date": "",
+  "cat": "ltc",
+  "zh": "長照 3.0 新措施：聘僱外籍看護的家庭也能申請日照、家托等社區式照護補助",
+  "en": "Under LTC 3.0, families employing foreign caregivers can now get subsidies for community care such as day care",
+  "src": "https://news.pts.org.tw/article/789951",
+  "srcName": "公視新聞"
+ },
+ {
+  "id": "n-ltc3-scope",
+  "date": "",
+  "cat": "ltc",
+  "zh": "長照 3.0 擴大給付對象，納入全年齡失智且失能者與 PAC 收案對象，預估 74.5 萬人受惠",
+  "en": "Long-term Care 3.0 widens eligibility to people of any age with dementia and disability and PAC patients, about 745,000 people",
+  "src": "https://news.pts.org.tw/article/787528",
+  "srcName": "公視新聞"
+ }
 ]
