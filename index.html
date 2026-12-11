@@ -1199,6 +1199,27 @@ html.dark #sbox:focus-within{border-color:#d6bc94!important;box-shadow:0 0 0 3px
 /* floating buttons stay put: the footer reserves room for them instead of the buttons dodging the footer */
 .foot{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
 @media(max-width:560px){.foot{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))!important}}
+
+/* v17 folding sections */
+.sec-h{position:relative}
+.fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s var(--ease),opacity .4s var(--ease)}
+.fold-in{min-height:0;overflow:hidden}
+.fclosed .fold{grid-template-rows:0fr;opacity:0}
+.fold-tg{display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;padding:0 18px;border:1px solid rgba(184,151,104,.5);border-radius:999px;background:transparent;color:var(--wine);font:400 14.5px "Noto Sans TC",sans-serif;letter-spacing:.12em;cursor:pointer;transition:background .25s,border-color .25s}
+.fold-tg:hover{border-color:var(--champ);background:rgba(184,151,104,.08)}
+.fold-tg:focus-visible{outline:2px solid #b89768;outline-offset:3px}
+.fold-tg .car{width:7px;height:7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .4s var(--ease)}
+.fold-tg[aria-expanded=true] .car{transform:translateY(2px) rotate(225deg)}
+@media(min-width:900px){.sec-h .fold-tg{position:absolute;right:0;bottom:6px;margin:0}.sec-h:has(.fold-tg){padding-right:150px}}
+.fold-sum{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.8}
+.fold-sum:empty{display:none}
+.fclosed .sec-h{cursor:pointer}
+.fclosed .sec-h p:not(.fold-sum){display:none}
+.gsec.fclosed{padding-bottom:0}
+html.dark .fold-tg{color:#d6bc94;border-color:rgba(214,188,148,.4)}
+#faq:not(.fopen) .qa:nth-child(n+4){display:none}
+.faq-more{display:flex;margin:22px auto 0}
+@media(prefers-reduced-motion:reduce){.fold,.fold-tg .car{transition:none}}
 </style>
 </head>
 <body>
@@ -1366,7 +1387,7 @@ zh:{navList:"展覽總覽",navCats:"四大領域",navAbout:"關於本站",navSea
  photoH:"展覽照片",photoS:"只有你這個擁有者看得到這一區",photoP:"從官網或媒體專區存下照片後，在這裡上傳，所有訪客都會看到這張專屬照片",photoUp:"上傳照片",photoRm:"改回預設照片",photoIng:"上傳中，請稍候",photoDone:"已更新照片",photoBig:"照片太大，請換一張小一點的",photoType:"只支援 JPG、PNG、WebP 格式",photoFail:"上傳沒有成功，請稍後再試",
  t_fav:"已加入收藏",t_unfav:"已取消收藏",t_copy:"已複製提醒文字",t_nocopy:"這個瀏覽器不允許複製",t_reset:"已清除篩選",t_big:"已放大字體",t_norm:"已恢復標準字體",t_apple:"正在開啟「捷徑」，加入提醒事項",t_apOk:"設定完成，現在可以一鍵加入提醒事項",t_photo:"已更新展覽照片",t_rm:"已改回預設照片",t_fail:"沒有成功，請稍後再試",
  sticky:{reg:"報名",rem:"提醒我",fav:"收藏"},
- footQ:"<span class=\"ph\">好的照護，</span><span class=\"ph\">往往只差<em>一次相遇</em></span><br><span class=\"ph\">我們先替你記下</span><span class=\"ph\">每一次相遇的時間</span>",footCite:"照護科技展覽誌　編輯室",subK:"行事曆訂閱",subH:"把所有展覽放進你的行事曆",subP:"訂閱一次就好，之後有新展覽或日期更新，你的行事曆會自動同步，展期未公布的展覽不會放進去",subG:"加到 Google 日曆",subA:"Apple 或 Outlook 行事曆",subC:"複製訂閱網址",subOk:"已複製訂閱網址",shareB:"分享這個展覽",shareOk:"已複製展覽網址",fixD:"這個展覽的資料有誤？告訴我們",skipL:"跳到展覽列表",fixLink:"資料有誤或想推薦展覽？告訴我們 ↗",footSrc:"資料來源為各展會官方網站與公開新聞稿，日期以主辦單位公告為準",srcN:n=>`目前收錄 ${n} 場展覽`,
+ footQ:"<span class=\"ph\">好的照護，</span><span class=\"ph\">往往只差<em>一次相遇</em></span><br><span class=\"ph\">我們先替你記下</span><span class=\"ph\">每一次相遇的時間</span>",footCite:"照護科技展覽誌　編輯室",subK:"行事曆訂閱",subH:"把所有展覽放進你的行事曆",subP:"訂閱一次就好，之後有新展覽或日期更新，你的行事曆會自動同步，展期未公布的展覽不會放進去",subG:"加到 Google 日曆",subA:"Apple 或 Outlook 行事曆",subC:"複製訂閱網址",subOk:"已複製訂閱網址",shareB:"分享這個展覽",shareOk:"已複製展覽網址",fixD:"這個展覽的資料有誤？告訴我們",skipL:"跳到展覽列表",foldOpen:"展開",foldClose:"收合",gSum:(n,c)=>`${n} 場展覽分布在 ${c} 座城市，展開就能轉動地球儀查看`,faqAll:n=>`看全部 ${n} 個問題`,faqLess:"收合問題",fixLink:"資料有誤或想推薦展覽？告訴我們 ↗",footSrc:"資料來源為各展會官方網站與公開新聞稿，日期以主辦單位公告為準",srcN:n=>`目前收錄 ${n} 場展覽`,
  remTextHead:"【展覽提醒】",remDate:"日期",remPlace:"地點",remFee:"入場",remReg:"報名",remFrom:"（來自 照護科技展覽誌）",close:"關閉",
  CATS:{assistive:"輔具",ltc:"長照",tele:"遠距醫療",smart:"智慧醫療"}},
 en:{navList:"Exhibitions",navCats:"Four fields",navAbout:"About",navSearch:"Search",navFav:"Saved",toTop:"Back to top",lang:"中文",langAria:"切換成中文",fsOn:"Text A",fsOff:"Text A+",fsAria:"Larger text",
@@ -1405,7 +1426,7 @@ en:{navList:"Exhibitions",navCats:"Four fields",navAbout:"About",navSearch:"Sear
  photoH:"Exhibition photo",photoS:"Only you, the owner, can see this section",photoP:"Save a photo from the official site or press kit and upload it here, every visitor will see it",photoUp:"Upload photo",photoRm:"Use default photo",photoIng:"Uploading, one moment",photoDone:"Photo updated",photoBig:"That photo is too large, try a smaller one",photoType:"JPG, PNG or WebP only",photoFail:"Upload failed, please try again later",
  t_fav:"Saved",t_unfav:"Removed from saved",t_copy:"Reminder text copied",t_nocopy:"This browser doesn't allow copying",t_reset:"Filters cleared",t_big:"Larger text on",t_norm:"Standard text size",t_apple:"Opening Shortcuts to add a reminder",t_apOk:"All set, Apple Reminders now works in one tap",t_photo:"Exhibition photo updated",t_rm:"Default photo restored",t_fail:"That didn't work, please try again later",
  sticky:{reg:"Register",rem:"Remind me",fav:"Save"},
- footQ:"Good care is often <em>one meeting</em> away<br>We keep track of when those meetings happen",footCite:"Care Expo Journal, Editors",subK:"Calendar feed",subH:"Put every exhibition in your calendar",subP:"Subscribe once and your calendar stays in sync as exhibitions are added or dates change, shows without confirmed dates are left out",subG:"Add to Google Calendar",subA:"Apple or Outlook calendar",subC:"Copy feed URL",subOk:"Feed URL copied",shareB:"Share this exhibition",shareOk:"Exhibition link copied",fixD:"Something wrong with this listing? Let us know",skipL:"Skip to exhibitions",fixLink:"Spot an error or know a show we missed? Tell us ↗",footSrc:"Sources are organizers' websites and press releases, dates follow the organizers' announcements",srcN:n=>`${n} exhibitions listed`,
+ footQ:"Good care is often <em>one meeting</em> away<br>We keep track of when those meetings happen",footCite:"Care Expo Journal, Editors",subK:"Calendar feed",subH:"Put every exhibition in your calendar",subP:"Subscribe once and your calendar stays in sync as exhibitions are added or dates change, shows without confirmed dates are left out",subG:"Add to Google Calendar",subA:"Apple or Outlook calendar",subC:"Copy feed URL",subOk:"Feed URL copied",shareB:"Share this exhibition",shareOk:"Exhibition link copied",fixD:"Something wrong with this listing? Let us know",skipL:"Skip to exhibitions",foldOpen:"Expand",foldClose:"Collapse",gSum:(n,c)=>`${n} exhibitions across ${c} cities, expand to spin the globe`,faqAll:n=>`See all ${n} questions`,faqLess:"Show fewer",fixLink:"Spot an error or know a show we missed? Tell us ↗",footSrc:"Sources are organizers' websites and press releases, dates follow the organizers' announcements",srcN:n=>`${n} exhibitions listed`,
  remTextHead:"[Exhibition reminder] ",remDate:"Dates",remPlace:"Venue",remFee:"Entry",remReg:"Register",remFrom:"(from Care Expo Journal)",close:"Close",
  CATS:{assistive:"Assistive Tech",ltc:"Long-term Care",tele:"Telehealth",smart:"Smart Health"}}};
 const T=k=>TX[L][k];
@@ -2358,10 +2379,11 @@ Object.assign(TX.en,{dmLabOn:"Light",dmLabOff:"Dark",dmOn:"Switch to light mode"
   window.dmLabel=()=>{const on=document.documentElement.classList.contains("dark");{const l=b.querySelector(".dl");if(l)l.textContent=T(on?"dmLabOn":"dmLabOff")}b.setAttribute("aria-label",T(on?"dmOn":"dmOff"));b.title=T(on?"dmOn":"dmOff")}})();
 
 /* faq accordion */
+function faqMore(){const box=$("#faqList");if(!box)return;let b=$("#faqMore");const n=box.querySelectorAll(".qa").length;if(n<=3){b?.remove();return}if(!b){b=document.createElement("button");b.type="button";b.id="faqMore";b.className="fold-tg faq-more";b.innerHTML="<span></span><i class=\"car\" aria-hidden=\"true\"></i>";box.after(b);b.onclick=()=>{const on=!$("#faq").classList.contains("fopen");$("#faq").classList.toggle("fopen",on);faqMore();if(!on)$("#faq").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}}const on=$("#faq").classList.contains("fopen");b.setAttribute("aria-expanded",on);b.firstChild.textContent=on?T("faqLess"):T("faqAll")(n)}
 function faq(){const box=$("#faqList");const open=[...box.querySelectorAll(".qa.open")].map(n=>n.dataset.i);
-  box.innerHTML=T("FAQ").map(([q,a],i)=>`<div class="qa${open.includes(String(i))?" open":""}" data-i="${i}"><button type="button" id="fq${i}" aria-expanded="${open.includes(String(i))}" aria-controls="fa${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span>${esc(q)}</span><span class="pm" aria-hidden="true"></span></button><div class="ans" id="fa${i}" role="region" aria-labelledby="fq${i}"><div><p>${esc(a)}</p></div></div></div>`).join("")}
+  box.innerHTML=T("FAQ").map(([q,a],i)=>`<div class="qa${open.includes(String(i))?" open":""}" data-i="${i}"><button type="button" id="fq${i}" aria-expanded="${open.includes(String(i))}" aria-controls="fa${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span>${esc(q)}</span><span class="pm" aria-hidden="true"></span></button><div class="ans" id="fa${i}" role="region" aria-labelledby="fq${i}"><div><p>${esc(a)}</p></div></div></div>`).join("");faqMore()}
 $("#faqList").addEventListener("click",ev=>{const b=ev.target.closest(".qa>button");if(!b)return;const q=b.parentElement,on=!q.classList.contains("open");q.classList.toggle("open",on);b.setAttribute("aria-expanded",on)});
-$("#faqList").addEventListener("keydown",ev=>{const bs=[...$("#faqList").querySelectorAll(".qa>button")],i=bs.indexOf(document.activeElement);if(i<0)return;let j=-1;if(ev.key==="ArrowDown")j=(i+1)%bs.length;else if(ev.key==="ArrowUp")j=(i-1+bs.length)%bs.length;else if(ev.key==="Home")j=0;else if(ev.key==="End")j=bs.length-1;if(j>=0){ev.preventDefault();bs[j].focus()}});
+$("#faqList").addEventListener("keydown",ev=>{const bs=[...$("#faqList").querySelectorAll(".qa>button")].filter(x=>x.offsetParent),i=bs.indexOf(document.activeElement);if(i<0)return;let j=-1;if(ev.key==="ArrowDown")j=(i+1)%bs.length;else if(ev.key==="ArrowUp")j=(i-1+bs.length)%bs.length;else if(ev.key==="Home")j=0;else if(ev.key==="End")j=bs.length-1;if(j>=0){ev.preventDefault();bs[j].focus()}});
 
 /* search autocomplete */
 (()=>{const q=$("#q"),ac=$("#ac");let items=[],sel=-1;
@@ -2573,13 +2595,38 @@ const setFs=on=>{document.documentElement.classList.toggle("big",on);$("#fsBtn")
 $("#fsBtn").onclick=()=>{setFs(!document.documentElement.classList.contains("big"));toast(document.documentElement.classList.contains("big")?T("t_big"):T("t_norm"))};
 $("#langBtn").onclick=()=>{L=L==="en"?"zh":"en";store.set("cxLang",L);render();if(curId)openD(curId)};
 
-function render(){staticText();window.gPre?.();faq();aboutMore();if($("#abBody")&&!$("#abBody").classList.contains("open"))$("#abBody").inert=true;window.dmLabel?.();botUI();ticker();stats();tray();if(typeof needPhotos==="function")needPhotos();tiles();nextUp();nearUI();chips();if(!$("#moreF").hidden)timeline();cards();viewUI();if(G.refresh){G.refresh();const g=cityGroups().find(x=>x.city===G.focus);if(g)gnow(g)}}
+function render(){staticText();window.gPre?.();window.FG?.paint();faq();aboutMore();if($("#abBody")&&!$("#abBody").classList.contains("open"))$("#abBody").inert=true;window.dmLabel?.();botUI();ticker();stats();tray();if(typeof needPhotos==="function")needPhotos();tiles();nextUp();nearUI();chips();if(!$("#moreF").hidden)timeline();cards();viewUI();if(G.refresh){G.refresh();const g=cityGroups().find(x=>x.city===G.focus);if(g)gnow(g)}}
 try{const p=JSON.parse(sessionStorage.getItem("cxS3")||"null");if(p){Object.assign(S,p,{cats:new Set(p.cats||[]),shown:9});$("#q").value=S.q||"";$("#sbox").classList.toggle("has",!!S.q);if(S.aud!=="all"||S.month||S.region!=="all"||S.status!=="active"){advOpen(true)}}}catch(e){}
 document.documentElement.classList.toggle("big",!!store.get("cxFs"));
 saveFav();render();
 $("#gcv")?.setAttribute("aria-label",T("gAria"));
 window.gPre=gPre;function gPre(){if(G.ready)return;try{const g0=cityGroups().sort((a,b)=>a.items[0].start.localeCompare(b.items[0].start))[0];if(g0)gnow(g0)}catch(x){}}gPre();
-(()=>{let done=false;const go=()=>{if(done)return;done=true;io&&io.disconnect();loadGlobe()};const g=$("#globe");const io="IntersectionObserver" in window&&g?new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))go()},{rootMargin:"900px 0px"}):null;if(io)io.observe(g);else go();setTimeout(()=>{(window.requestIdleCallback||setTimeout)(go)},6000)})();
+(()=>{let done=false;const go=()=>{if(done)return;if($("#globe").classList.contains("fclosed"))return;done=true;io&&io.disconnect();loadGlobe()};window.__goGlobe=go;const g=$("#globe");const io="IntersectionObserver" in window&&g?new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))go()},{rootMargin:"900px 0px"}):null;if(io)io.observe(g);else go();setTimeout(()=>{(window.requestIdleCallback||setTimeout)(go)},6000)})();
+
+/* ---------- folding sections: tidy page, state remembered per visitor ---------- */
+const FOLD=(()=>{
+  const key=k=>"cxFold_"+k;
+  function make(sec,k,defOpen,sumFn,onOpen){
+    if(!sec||sec.dataset.fold)return;sec.dataset.fold=k;
+    const head=sec.querySelector(".sec-h");const body=document.createElement("div");body.className="fold";body.id="fold-"+k;
+    const inner=document.createElement("div");inner.className="fold-in";body.appendChild(inner);
+    [...sec.children].filter(c=>c!==head).forEach(c=>inner.appendChild(c));sec.appendChild(body);
+    const sum=document.createElement("p");sum.className="fold-sum";head.appendChild(sum);
+    const tg=document.createElement("button");tg.type="button";tg.className="fold-tg";tg.setAttribute("aria-controls",body.id);tg.innerHTML=`<span></span><i class="car" aria-hidden="true"></i>`;head.appendChild(tg);
+    const saved=store.get(key(k));let open=saved===null||saved===undefined?defOpen:saved==="1";
+    const paint=()=>{sec.classList.toggle("fclosed",!open);tg.setAttribute("aria-expanded",open);tg.firstChild.textContent=T(open?"foldClose":"foldOpen");body.inert=!open;sum.textContent=open?"":sumFn()};
+    const set=(v,remember)=>{open=v;paint();if(remember)store.set(key(k),v?"1":"0");if(v&&onOpen)onOpen()};
+    tg.onclick=()=>set(!open,true);
+    head.addEventListener("click",e=>{if(e.target.closest("button,a"))return;if(!open)set(true,true)});
+    paint();if(open&&onOpen)onOpen();
+    return {set,paint,isOpen:()=>open};
+  }
+  return {make};
+})();
+const FG=window.FG=FOLD.make($("#globe"),"globe",innerWidth>=760,()=>{const g=cityGroups();return T("gSum")(g.reduce((n,x)=>n+x.items.length,0),g.length)},()=>{setTimeout(()=>window.__goGlobe?.(),60)});
+/* jump links into a folded section open it first */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#globe"]');if(a&&FG&&!FG.isOpen())FG.set(true,true)},true);
+
 if(!store.get("cxTour")&&!location.hash)setTimeout(()=>{if(!$("#drawer").classList.contains("open"))tour(0)},2600);
 if(window.__LANG)document.addEventListener("click",ev=>{const a=ev.target.closest?.('a[href^="#"]');if(!a)return;ev.preventDefault();const h=a.getAttribute("href");if(h==="#top"||h==="#"){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}const t=document.getElementById(h.slice(1));if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});try{history.replaceState(null,"",location.pathname+location.search+h)}catch(x){}}else location.hash=h});
 (()=>{let y0=scrollY,acc=0,tk=0;addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,d=y-y0;y0=y;if(innerWidth>560){document.documentElement.classList.remove("fabhide");return}acc=(Math.sign(d)===Math.sign(acc)?acc:0)+d;const open=$("#bot").classList.contains("open");if(y+innerHeight>=document.documentElement.scrollHeight-240){document.documentElement.classList.remove("fabhide");acc=0;return}if(!open&&acc>60&&y>300)document.documentElement.classList.add("fabhide");else if(acc<-30||y<200)document.documentElement.classList.remove("fabhide")})},{passive:true})})();

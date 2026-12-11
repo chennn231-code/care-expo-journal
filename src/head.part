@@ -1197,5 +1197,26 @@ html.dark #sbox:focus-within{border-color:#d6bc94!important;box-shadow:0 0 0 3px
 /* floating buttons stay put: the footer reserves room for them instead of the buttons dodging the footer */
 .foot{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
 @media(max-width:560px){.foot{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))!important}}
+
+/* v17 folding sections */
+.sec-h{position:relative}
+.fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s var(--ease),opacity .4s var(--ease)}
+.fold-in{min-height:0;overflow:hidden}
+.fclosed .fold{grid-template-rows:0fr;opacity:0}
+.fold-tg{display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;padding:0 18px;border:1px solid rgba(184,151,104,.5);border-radius:999px;background:transparent;color:var(--wine);font:400 14.5px "Noto Sans TC",sans-serif;letter-spacing:.12em;cursor:pointer;transition:background .25s,border-color .25s}
+.fold-tg:hover{border-color:var(--champ);background:rgba(184,151,104,.08)}
+.fold-tg:focus-visible{outline:2px solid #b89768;outline-offset:3px}
+.fold-tg .car{width:7px;height:7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .4s var(--ease)}
+.fold-tg[aria-expanded=true] .car{transform:translateY(2px) rotate(225deg)}
+@media(min-width:900px){.sec-h .fold-tg{position:absolute;right:0;bottom:6px;margin:0}.sec-h:has(.fold-tg){padding-right:150px}}
+.fold-sum{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.8}
+.fold-sum:empty{display:none}
+.fclosed .sec-h{cursor:pointer}
+.fclosed .sec-h p:not(.fold-sum){display:none}
+.gsec.fclosed{padding-bottom:0}
+html.dark .fold-tg{color:#d6bc94;border-color:rgba(214,188,148,.4)}
+#faq:not(.fopen) .qa:nth-child(n+4){display:none}
+.faq-more{display:flex;margin:22px auto 0}
+@media(prefers-reduced-motion:reduce){.fold,.fold-tg .car{transition:none}}
 </style>
 </head>
