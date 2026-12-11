@@ -1164,7 +1164,6 @@ html.dark .catrow .chip[aria-pressed=true] svg{color:#d6bc94!important}
 @media(max-width:560px){.catrow{gap:4px 20px!important;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}
 .fixd{color:var(--wine);text-decoration:underline;text-decoration-color:rgba(184,151,104,.6);text-underline-offset:4px}.fixd:hover{text-decoration-color:currentColor}
 html.dark .fixd{color:#d6bc94}
-.botbtn,.totop{translate:0 calc(-1 * var(--fablift,0px));transition-property:transform,translate,opacity,background}
 .bot .bt-tags{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 8px;font-size:12.5px;letter-spacing:.06em;color:#8a6a3c}
 .bot .bt-tags span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:2px}
 html.dark .bot .bt-tags{color:#d4b483}
@@ -1195,5 +1194,8 @@ html.dark .bot .blink{color:#d6bc94}
 #sbox:focus-within{border-color:#4a0f16!important;box-shadow:0 0 0 3px rgba(74,15,22,.16)!important}
 html.dark #sbox:focus-within{border-color:#d6bc94!important;box-shadow:0 0 0 3px rgba(214,188,148,.2)!important}
 #q:focus{outline:none}
+/* floating buttons stay put: the footer reserves room for them instead of the buttons dodging the footer */
+.foot{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:560px){.foot{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))!important}}
 </style>
 </head>
