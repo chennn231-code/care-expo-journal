@@ -10,8 +10,24 @@ X-WR-CALDESC:台灣與國際的輔具、長照、遠距醫療、智慧醫療展�
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
+UID:medica-2026@care-expo-journal
+DTSTAMP:20261211T035054Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261120
+SUMMARY:MEDICA 2026 德國醫療展
+LOCATION:Messe Düsseldorf，杜塞道夫，德國
+DESCRIPTION:逾 5\,000 家展商、來自 72 國，涵蓋醫學影像、健康 IT、
+ 行動健康與物理治療技術\n5\,000+ exhibitors from 72 countries\
+ , covering medical imaging\, health IT\, mobile health and physiotherapy
+  technology\n官方網站 https://www.medica-tradefair.com/\n詳細資
+ 訊 https://chennn231-code.github.io/care-expo-journal/e/medica-2026/\n
+ 日期以主辦單位公告為準
+URL:https://chennn231-code.github.io/care-expo-journal/e/medica-2026/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:healthcare-plus-2026@care-expo-journal
-DTSTAMP:20261210T225206Z
+DTSTAMP:20261211T035054Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261207
 SUMMARY:2026 台灣醫療科技展
@@ -30,7 +46,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ces-dhs-2027@care-expo-journal
-DTSTAMP:20261210T225206Z
+DTSTAMP:20261211T035054Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270110
 SUMMARY:CES 2027 數位健康高峰會
@@ -45,7 +61,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:whx-2027@care-expo-journal
-DTSTAMP:20261210T225206Z
+DTSTAMP:20261211T035054Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270129
 SUMMARY:世界健康博覽會 WHX 2027
@@ -61,9 +77,9 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:whx-tech-2027@care-expo-journal
-DTSTAMP:20261210T225206Z
-DTSTART;VALUE=DATE:20270127
-DTEND;VALUE=DATE:20270130
+DTSTAMP:20261211T035054Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270129
 SUMMARY:WHX Tech 2027
 LOCATION:Dubai World Trade Centre，杜拜，阿聯
 DESCRIPTION:與 WHX 同週舉辦，聚焦數位健康、AI 與連網照護，串連
@@ -76,8 +92,24 @@ URL:https://chennn231-code.github.io/care-expo-journal/e/whx-tech-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:himss-2027@care-expo-journal
+DTSTAMP:20261211T035054Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270409
+SUMMARY:HIMSS27 全球健康大會暨展覽
+LOCATION:McCormick Place，芝加哥，美國
+DESCRIPTION:全球最大醫療資訊科技盛會，議題涵蓋 AI、互通性、資
+ 安與遠距照護\nThe world's largest health IT event\, covering AI\, 
+ interoperability\, cybersecurity and virtual care\n需付費，有多種
+ 通行證方案，會員享優惠價\n官方網站 https://www.himssconf
+ erence.com/\n詳細資訊 https://chennn231-code.github.io/care-expo-jou
+ rnal/e/himss-2027/\n日期以主辦單位公告為準
+URL:https://chennn231-code.github.io/care-expo-journal/e/himss-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cmef-2027@care-expo-journal
-DTSTAMP:20261210T225206Z
+DTSTAMP:20261211T035054Z
 DTSTART;VALUE=DATE:20270407
 DTEND;VALUE=DATE:20270411
 SUMMARY:CMEF 2027 中國國際醫療器械博覽會（春季）
@@ -93,24 +125,26 @@ URL:https://chennn231-code.github.io/care-expo-journal/e/cmef-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:himss-2027@care-expo-journal
-DTSTAMP:20261210T225206Z
-DTSTART;VALUE=DATE:20270405
-DTEND;VALUE=DATE:20270409
-SUMMARY:HIMSS27 全球健康大會暨展覽
-LOCATION:McCormick Place，芝加哥，美國
-DESCRIPTION:全球最大醫療資訊科技盛會，議題涵蓋 AI、互通性、資
- 安與遠距照護\nThe world's largest health IT event\, covering AI\, 
- interoperability\, cybersecurity and virtual care\n需付費，有多種
- 通行證方案，會員享優惠價\n官方網站 https://www.himssconf
- erence.com/\n詳細資訊 https://chennn231-code.github.io/care-expo-jou
- rnal/e/himss-2027/\n日期以主辦單位公告為準
-URL:https://chennn231-code.github.io/care-expo-journal/e/himss-2027/
+UID:atlife-2027@care-expo-journal
+DTSTAMP:20261211T035054Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270517
+SUMMARY:ATLife 2027 臺灣輔具暨長期照護大展
+LOCATION:南港展覽館一館 1 樓，台北，台灣
+DESCRIPTION:全台規模最大的輔具長照專業展，2027 年 5 月 13 日至 16 
+ 日重返南港展覽館一館，廠商參展報名至 1 月 29 日截
+ 止\nTaiwan's largest assistive technology and long-term care show\, ret
+ urning to Nangang Exhibition Center Hall 1 on May 13 to 16\, 2027\, exhi
+ bitor sign-up closes January 29\, 2027\n免費參觀\n官方網站 https
+ ://www.chanchao.com.tw/ATLife/\n詳細資訊 https://chennn231-code.gith
+ ub.io/care-expo-journal/e/atlife-2027/\n日期以主辦單位公告為
+ 準
+URL:https://chennn231-code.github.io/care-expo-journal/e/atlife-2027/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rehab-karlsruhe-2027@care-expo-journal
-DTSTAMP:20261210T225206Z
+DTSTAMP:20261211T035054Z
 DTSTART;VALUE=DATE:20270513
 DTEND;VALUE=DATE:20270516
 SUMMARY:REHAB 卡爾斯魯厄 2027
@@ -126,7 +160,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:himss-eu-2027@care-expo-journal
-DTSTAMP:20261210T225206Z
+DTSTAMP:20261211T035054Z
 DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270611
 SUMMARY:HIMSS27 歐洲健康大會
@@ -143,7 +177,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:rehacare-2027@care-expo-journal
-DTSTAMP:20261210T225206Z
+DTSTAMP:20261211T035054Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270919
 SUMMARY:REHACARE 2027 國際復健照護展
@@ -160,7 +194,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:medica-2027@care-expo-journal
-DTSTAMP:20261210T225206Z
+DTSTAMP:20261211T035054Z
 DTSTART;VALUE=DATE:20271115
 DTEND;VALUE=DATE:20271119
 SUMMARY:MEDICA 2027 德國醫療展
@@ -173,22 +207,6 @@ DESCRIPTION:全球最大醫療 B2B 展，涵蓋健康 IT、行動健康與物理
  de.github.io/care-expo-journal/e/medica-2027/\n日期以主辦單位公
  告為準
 URL:https://chennn231-code.github.io/care-expo-journal/e/medica-2027/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:medica-2026@care-expo-journal
-DTSTAMP:20261210T225206Z
-DTSTART;VALUE=DATE:20261116
-DTEND;VALUE=DATE:20261120
-SUMMARY:MEDICA 2026 德國醫療展
-LOCATION:Messe Düsseldorf，杜塞道夫，德國
-DESCRIPTION:逾 5\,000 家展商、來自 72 國，涵蓋醫學影像、健康 IT、
- 行動健康與物理治療技術\n5\,000+ exhibitors from 72 countries\
- , covering medical imaging\, health IT\, mobile health and physiotherapy
-  technology\n官方網站 https://www.medica-tradefair.com/\n詳細資
- 訊 https://chennn231-code.github.io/care-expo-journal/e/medica-2026/\n
- 日期以主辦單位公告為準
-URL:https://chennn231-code.github.io/care-expo-journal/e/medica-2026/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
