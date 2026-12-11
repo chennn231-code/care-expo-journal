@@ -806,7 +806,7 @@ async function botResult(){
 }
 $("#botLog").addEventListener("click",async e=>{
   const o=e.target.closest("[data-open]");if(o){openD(o.dataset.open);return}
-  const b=e.target.closest(".bq button");if(!b||b.closest(".bq").classList.contains("used"))return;const box=b.closest(".bq"),k=box.dataset.k,v=b.dataset.v;box.classList.add("used");b.classList.add("pick");userSay(b.textContent);
+  const b=e.target.closest(".bq button");if(!b||b.closest(".bex")||b.closest(".bq").classList.contains("used"))return;const box=b.closest(".bq"),k=box.dataset.k,v=b.dataset.v;box.classList.add("used");b.classList.add("pick");userSay(b.textContent);
   if(k==="cat"){BA.cat=v;await botSay(esc(T("botQ2"))+qr("region",[["domestic",T("botTw")],["intl",T("botAbroad")],["any",T("botAny")]]))}
   else if(k==="region"){BA.region=v;await botSay(esc(T("botQ3"))+qr("aud",[["public",T("botPub")],["pro",T("botPro")],["any",T("botUnsure")]]))}
   else if(k==="aud"){BA.aud=v;await botSay(esc(T("botQ4"))+qr("when",[["3",T("bot3m")],["6",T("bot6m")],["12",T("bot12m")]]))}
@@ -988,7 +988,7 @@ function apply(){const c=LAST?.c;if(!c)return false;if(LAST.list){S.ids=new Set(
 return {answer,apply,examples};
 })();
 $("#botForm").onsubmit=async e=>{e.preventDefault();const q=$("#botIn").value.trim();if(!q){shake($("#botIn"));return}$("#botIn").value="";userSay(q);await BOTX.answer(q)};
-$("#botLog").addEventListener("click",async e=>{const b=e.target.closest(".bex button");if(!b)return;
+let bexBusy=false;$("#botLog").addEventListener("click",async e=>{const b=e.target.closest(".bex button");if(!b||bexBusy)return;bexBusy=true;setTimeout(()=>bexBusy=false,700);
   if(b.dataset.q){userSay(b.dataset.q);await BOTX.answer(b.dataset.q)}
   else if(b.dataset.go){$("#bot").classList.remove("open");document.querySelector(b.dataset.go)?.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})}});
 function botUI(){$("#botBtn").innerHTML=`<span class="bdot"></span><svg class="bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.4" stroke-linecap="round"/></svg><span class="bt">${T("botBtn")}</span>`;$("#botBtn").setAttribute("aria-label",T("botTitle"));$("#botHead").textContent=T("botTitle");$("#botIn").placeholder=T("botPh");$("#botSendB").textContent=T("botSend")}
