@@ -1185,9 +1185,9 @@ html.dark .bot .blink{color:#d6bc94}
  .sortl{white-space:nowrap}
 }
 .vseg button{white-space:nowrap}
-@media(min-width:1700px){
- .botbtn{right:calc((100vw - 1200px)/4 - 56px)}
- .totop{right:calc((100vw - 1200px)/4 - 26px)}
+@media(min-width:2100px){
+ .botbtn{right:calc((100vw - 1760px)/4 - 56px)}
+ .totop{right:calc((100vw - 1760px)/4 - 26px)}
 }
 .empty .eacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
 #reset{white-space:nowrap}
@@ -1220,6 +1220,8 @@ html.dark .fold-tg{color:#d6bc94;border-color:rgba(214,188,148,.4)}
 #faq:not(.fopen) .qa:nth-child(n+4){display:none}
 .faq-more{display:flex;margin:22px auto 0}
 @media(prefers-reduced-motion:reduce){.fold,.fold-tg .car{transition:none}}
+/* tighter outer frame: the wine margin around the journal stays a slim border instead of wide empty bands */
+@media(min-width:561px){.page{max-width:1760px;padding:clamp(10px,1.4vw,24px) clamp(10px,1.4vw,24px) clamp(14px,1.6vw,28px)}}
 </style>
 </head>
 <body>
