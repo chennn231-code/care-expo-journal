@@ -1,5 +1,14 @@
 [
  {
+  "id": "n-ltc3-kinmen-campus-talk",
+  "date": "2026-12-10",
+  "cat": "ltc",
+  "zh": "衛福部長照 3.0 校園巡講到金門大學，說明智慧科技輔具租賃每 3 年最高補助 6 萬元",
+  "en": "MOHW's LTC 3.0 campus tour reaches National Quemoy University, highlighting smart assistive device rental subsidies of up to NT$60,000 every three years",
+  "src": "https://www.ettoday.net/news/20261210/3286460.htm",
+  "srcName": "ETtoday 新聞雲"
+ },
+ {
   "id": "n-ntt-tadami-remote-clinic",
   "date": "2026-12-10",
   "cat": "tele",
@@ -16,6 +25,15 @@
   "en": "Marriage migrants remain excluded from long-term care, and MOHW says there is no timeline or budget yet to widen eligibility",
   "src": "https://udn.com/news/story/7314/9929517",
   "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-vghtpe-hsinchu-ai-pathology",
+  "date": "2026-12-09",
+  "cat": "smart",
+  "zh": "北榮新竹分院與醫華生技交流 AI 數位病理與自動化檢測，探討改善偏鄉檢驗人力不足",
+  "en": "Taipei Veterans General Hospital Hsinchu Branch and a biotech firm explore AI digital pathology and automated testing to ease rural lab staffing gaps",
+  "src": "https://n.yam.com/Article/20261209231704",
+  "srcName": "蕃新聞"
  },
  {
   "id": "n-hualien-fengbin-ltc",
@@ -207,22 +225,22 @@
   "srcName": "MENAFN"
  },
  {
-  "id": "n-mohw-tele-5g",
-  "date": "2026-11-26",
-  "cat": "tele",
-  "zh": "衛福部說明遠距醫療進展，健保投入 16 億元，全台已設 117 處偏鄉急重症遠距服務點",
-  "en": "MOHW says NHI has put NT$1.6 billion into telemedicine for remote areas, with 117 remote acute and critical care sites",
-  "src": "https://udn.com/news/story/7266/9904020",
-  "srcName": "聯合新聞網"
+  "id": "n-who-searo-apl",
+  "date": "2026-11-19",
+  "cat": "assistive",
+  "zh": "WHO 呼籲東南亞各國加速訂定國家優先輔具清單，全球逾 25 億人需要至少一種輔具",
+  "en": "WHO urges South-East Asian countries to speed up national priority assistive product lists, as over 2.5 billion people need assistive products",
+  "src": "https://www.who.int/southeastasia/news/detail/19-11-2026-who-urges-countries-to-accelerate-action-on-national-priority-lists-to-improve-access-to-assistive-technology",
+  "srcName": "WHO"
  },
  {
-  "id": "n-cms-ma-2028-telehealth",
-  "date": "2026-11-24",
-  "cat": "tele",
-  "zh": "美國 CMS 公布 2028 年 Medicare Advantage 擬議規則，放寬計畫以遠距醫療滿足網絡充足性要求",
-  "en": "CMS proposed 2028 Medicare Advantage rule gives plans more room to use telehealth to meet network adequacy standards",
-  "src": "https://www.ahcancal.org/News-and-Communications/Blog/Pages/CMS-Releases-CY-2028-MA-Proposed-Rule-with-Changes-to-Star-Ratings,-Mandatory-MA-Model,-and-SNPs.aspx",
-  "srcName": "AHCA/NCAL"
+  "id": "n-ces-2027-health-hub",
+  "date": "2026-11-12",
+  "cat": "smart",
+  "zh": "CES 2027 數位健康展區擴大，逾 115 家廠商參展並新設 Health Stage，1 月 6 至 9 日登場",
+  "en": "CES 2027 expands its digital health area with 115+ exhibitors and a new Health Stage, running January 6–9 in Las Vegas",
+  "src": "https://www.cta.tech/press-releases/cta-previews-health-innovation-at-ces-2027",
+  "srcName": "CTA"
  },
  {
   "id": "n-atlife-2027",
@@ -250,23 +268,5 @@
   "en": "Registration opens for HIMSS27 Europe, Barcelona, June 8–10, 2027",
   "src": "https://www.himss.org/news-center/registration-opens-for-himss27-europe-in-barcelona/",
   "srcName": "HIMSS"
- },
- {
-  "id": "n-ltc3-foreign",
-  "date": "",
-  "cat": "ltc",
-  "zh": "長照 3.0 新措施：聘僱外籍看護的家庭也能申請日照、家托等社區式照護補助",
-  "en": "Under LTC 3.0, families employing foreign caregivers can now get subsidies for community care such as day care",
-  "src": "https://news.pts.org.tw/article/789951",
-  "srcName": "公視新聞"
- },
- {
-  "id": "n-ltc3-scope",
-  "date": "",
-  "cat": "ltc",
-  "zh": "長照 3.0 擴大給付對象，納入全年齡失智且失能者與 PAC 收案對象，預估 74.5 萬人受惠",
-  "en": "Long-term Care 3.0 widens eligibility to people of any age with dementia and disability and PAC patients, about 745,000 people",
-  "src": "https://news.pts.org.tw/article/787528",
-  "srcName": "公視新聞"
  }
 ]
