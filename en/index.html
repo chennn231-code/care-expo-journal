@@ -1224,6 +1224,18 @@ html.dark .fold-tg{color:#d6bc94;border-color:rgba(214,188,148,.4)}
 @media(prefers-reduced-motion:reduce){.fold,.fold-tg .car{transition:none}}
 /* tighter outer frame: the wine margin around the journal stays a slim border instead of wide empty bands */
 @media(min-width:561px){.page{max-width:1760px;padding:clamp(10px,1.4vw,24px) clamp(10px,1.4vw,24px) clamp(14px,1.6vw,28px)}}
+/* helper panel motion: rises from its button with a soft settle, closes quicker than it opens */
+.bot{transform:translate3d(0,22px,0) scale(.94);transform-origin:calc(100% - 40px) 100%;transition:transform .32s cubic-bezier(.4,0,.6,1),opacity .22s ease-in,visibility 0s linear .32s;visibility:hidden}
+.bot.open{transform:none;opacity:1;visibility:visible;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .3s ease-out,visibility 0s}
+.bot>header,.bot .blog,.bot form{transition:opacity .35s ease-out,transform .5s cubic-bezier(.16,1,.3,1)}
+.bot:not(.open)>header,.bot:not(.open) .blog,.bot:not(.open) form{opacity:0;transform:translateY(8px)}
+.bot.open .blog{transition-delay:.06s}.bot.open form{transition-delay:.12s}
+.msg{animation:msg .45s cubic-bezier(.16,1,.3,1) both}
+.msg.me{transform-origin:100% 100%}.msg.bm{transform-origin:0 100%}
+@keyframes msg{from{transform:translateY(10px) scale(.97);opacity:0}}
+.botbtn{transition:transform .25s cubic-bezier(.16,1,.3,1),background .25s,opacity .3s}
+.botbtn:active{transform:scale(.95)}
+@media(prefers-reduced-motion:reduce){.bot,.bot.open,.bot>header,.bot .blog,.bot form{transition:opacity .15s!important;transform:none!important}.msg{animation:none}}
 </style>
 </head>
 <body>
@@ -2131,9 +2143,10 @@ addEventListener("resize",()=>{if($("#tour").classList.contains("open"))tour()})
 
 /* conversational helper */
 let BA={};
-function botSay(html,delay){const log=$("#botLog");const typ=document.createElement("div");typ.className="msg bm typing";typ.innerHTML="<i></i><i></i><i></i>";log.appendChild(typ);log.scrollTop=log.scrollHeight;
-  return new Promise(res=>setTimeout(()=>{typ.remove();const m=document.createElement("div");m.className="msg bm";m.innerHTML=html;log.appendChild(m);log.scrollTop=log.scrollHeight;res(m)},reduce?0:(delay??650)))}
-function userSay(t){const m=document.createElement("div");m.className="msg me";m.textContent=t;$("#botLog").appendChild(m);$("#botLog").scrollTop=1e9}
+const botScroll=()=>{const l=$("#botLog");requestAnimationFrame(()=>l.scrollTo({top:l.scrollHeight,behavior:reduce?"auto":"smooth"}))};
+function botSay(html,delay){const log=$("#botLog");const typ=document.createElement("div");typ.className="msg bm typing";typ.innerHTML="<i></i><i></i><i></i>";log.appendChild(typ);botScroll();
+  return new Promise(res=>setTimeout(()=>{const m=document.createElement("div");m.className="msg bm";m.innerHTML=html;typ.replaceWith(m);botScroll();res(m)},reduce?0:(delay??650)))}
+function userSay(t){const m=document.createElement("div");m.className="msg me";m.textContent=t;$("#botLog").appendChild(m);botScroll()}
 const qr=(key,opts)=>`<div class="bq" data-k="${key}">${opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}">${esc(l)}</button>`).join("")}</div>`;
 async function botStart(){BA={};$("#botLog").innerHTML="";await botSay(esc(T("botHi")),400);await botSay(esc(T("botHi2"))+BOTX.examples(),300);await botSay(esc(T("botQ1"))+qr("cat",[...Object.keys(TX.zh.CATS).map(k=>[k,T("CATS")[k]]),["all",T("botAll")]]))}
 async function botResult(){
@@ -2329,7 +2342,7 @@ let bexBusy=false;$("#botLog").addEventListener("click",async e=>{const b=e.targ
   if(b.dataset.q){userSay(b.dataset.q);await BOTX.answer(b.dataset.q)}
   else if(b.dataset.go){$("#bot").classList.remove("open");document.querySelector(b.dataset.go)?.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})}});
 function botUI(){$("#botBtn").innerHTML=`<span class="bdot"></span><svg class="bico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.4" stroke-linecap="round"/></svg><span class="bt">${T("botBtn")}</span>`;$("#botBtn").setAttribute("aria-label",T("botTitle"));$("#botHead").textContent=T("botTitle");$("#botIn").placeholder=T("botPh");$("#botSendB").textContent=T("botSend")}
-$("#botBtn").onclick=()=>{const b=$("#bot"),open=!b.classList.contains("open");b.classList.toggle("open",open);$("#botBtn").setAttribute("aria-expanded",open);if(open&&!$("#botLog").children.length)botStart();if(open)setTimeout(()=>$("#botIn").focus({preventScroll:true}),300)};
+$("#botBtn").onclick=()=>{const b=$("#bot"),open=!b.classList.contains("open");b.classList.toggle("open",open);$("#botBtn").setAttribute("aria-expanded",open);if(open&&!$("#botLog").children.length)setTimeout(botStart,reduce?0:320);if(open)setTimeout(()=>$("#botIn").focus({preventScroll:true}),reduce?0:480)};
 $("#botX").onclick=()=>{$("#bot").classList.remove("open");$("#botBtn").setAttribute("aria-expanded","false")};
 
 /* ---------- polish: back to top, scrollspy, shortcut ---------- */
