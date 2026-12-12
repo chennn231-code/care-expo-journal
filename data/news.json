@@ -1,5 +1,23 @@
 [
  {
+  "id": "n-ntuh-hsinchu-smart-forum",
+  "date": "2026-12-12",
+  "cat": "smart",
+  "zh": "新竹臺大分院攜手台灣微軟與竹科管理局舉辦智慧醫療國際研討會，聚焦 AI 數位轉型與韌性照護",
+  "en": "NTUH Hsinchu Branch, Microsoft Taiwan and the Hsinchu Science Park Bureau hold a smart healthcare forum on AI transformation and resilient care",
+  "src": "https://n.yam.com/Article/20261212789554",
+  "srcName": "蕃新聞"
+ },
+ {
+  "id": "n-ltc-residential-subsidy-1216",
+  "date": "2026-12-11",
+  "cat": "ltc",
+  "zh": "住宿式長照機構住民補助 12 月 16 日截止收件，每月最高 1.5 萬元，逾期或退件恐損失全年最高 18 萬元",
+  "en": "Applications for the residential long-term care subsidy close Dec 16, worth up to NT$15,000 a month and NT$180,000 a year",
+  "src": "https://health.tvbs.com.tw/life/368073",
+  "srcName": "TVBS 健康2.0"
+ },
+ {
   "id": "n-ltc3-kinmen-campus-talk",
   "date": "2026-12-10",
   "cat": "ltc",
@@ -45,6 +63,15 @@
   "srcName": "中央社（Yahoo 新聞）"
  },
  {
+  "id": "n-opmed-series-b",
+  "date": "2026-12-08",
+  "cat": "smart",
+  "zh": "以色列 AI 醫院營運平台 Opmed 完成 3 千萬美元 B 輪募資，協助醫院預測需求並調度手術室人力與設備",
+  "en": "Opmed raises US$30 million Series B to expand its AI platform that forecasts demand and schedules hospital staff and operating rooms",
+  "src": "https://www.mobihealthnews.com/news/opmed-raises-30m-expand-ai-hospital-operations-platform",
+  "srcName": "MobiHealthNews"
+ },
+ {
   "id": "n-tainan-smart-at-expo",
   "date": "2026-12-08",
   "cat": "assistive",
@@ -52,6 +79,15 @@
   "en": "Tainan holds a community smart assistive device expo with about 200 visitors and plans to expand smart device services under LTC 3.0",
   "src": "https://udn.com/news/story/7326/9927314",
   "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-mennonite-hualien-smart-at",
+  "date": "2026-12-07",
+  "cat": "assistive",
+  "zh": "門諾基金會在花蓮遠百辦智慧輔具體驗活動，介紹長照 3.0 智慧輔具租賃每 3 年最高 6 萬元補助",
+  "en": "Mennonite Foundation brings smart assistive devices to a Hualien department store and explains LTC 3.0 rental subsidies of up to NT$60,000 every three years",
+  "src": "https://tw.news.yahoo.com/%E6%99%BA%E6%85%A7%E8%BC%94%E5%85%B7-%E7%85%A7%E9%A1%A7%E5%90%8C%E8%A1%8C-%E9%96%80%E8%AB%BE%E5%9F%BA%E9%87%91%E6%9C%83%E5%B8%B6ai%E8%BC%94%E5%85%B7%E8%B5%B0%E5%85%A5%E9%81%A0%E7%99%BE-082007484.html",
+  "srcName": "Scoop 獨家報導（Yahoo 新聞）"
  },
  {
   "id": "n-who-at-palliative",
@@ -205,42 +241,6 @@
   "en": "Mayo Clinic partners with Affidea to bring AI clinical decision tools to 450+ outpatient centres in the UK and Europe",
   "src": "https://www.affidea.com/media/news/mayo-clinic-and-affidea-to-expand-ai-enabled-data-driven-care-in-the-united-kingdom-and-across-europe",
   "srcName": "Affidea"
- },
- {
-  "id": "n-dea-telemed-rule",
-  "date": "2026-11-30",
-  "cat": "tele",
-  "zh": "美國 DEA 公布遠距開立管制藥品特別登記終版規則，需在 2027 年 8 月 15 日前申請",
-  "en": "US DEA finalizes special registration for telemedicine prescribing of controlled substances, apply before Aug 15, 2027",
-  "src": "https://www.aha.org/news/headline/2026-11-30-dea-issues-final-rule-special-registration-telemedicine-prescribing-controlled-substances",
-  "srcName": "AHA"
- },
- {
-  "id": "n-whx-tech-ai-report",
-  "date": "2026-11-30",
-  "cat": "smart",
-  "zh": "WHX Tech 白皮書指出沙烏地與阿聯醫院導入 AI 已見成效，大會 2027 年 1 月 26 至 28 日在杜拜舉行",
-  "en": "WHX Tech white paper finds AI delivering measurable results in Saudi and UAE hospitals, with the event in Dubai Jan 26–28, 2027",
-  "src": "https://menafn.com/1112040295/AI-Is-Delivering-Measurable-Results-In-Saudi-And-UAE-Hospitals-Finds-New-WHX-Tech-Report",
-  "srcName": "MENAFN"
- },
- {
-  "id": "n-who-searo-apl",
-  "date": "2026-11-19",
-  "cat": "assistive",
-  "zh": "WHO 呼籲東南亞各國加速訂定國家優先輔具清單，全球逾 25 億人需要至少一種輔具",
-  "en": "WHO urges South-East Asian countries to speed up national priority assistive product lists, as over 2.5 billion people need assistive products",
-  "src": "https://www.who.int/southeastasia/news/detail/19-11-2026-who-urges-countries-to-accelerate-action-on-national-priority-lists-to-improve-access-to-assistive-technology",
-  "srcName": "WHO"
- },
- {
-  "id": "n-ces-2027-health-hub",
-  "date": "2026-11-12",
-  "cat": "smart",
-  "zh": "CES 2027 數位健康展區擴大，逾 115 家廠商參展並新設 Health Stage，1 月 6 至 9 日登場",
-  "en": "CES 2027 expands its digital health area with 115+ exhibitors and a new Health Stage, running January 6–9 in Las Vegas",
-  "src": "https://www.cta.tech/press-releases/cta-previews-health-innovation-at-ces-2027",
-  "srcName": "CTA"
  },
  {
   "id": "n-atlife-2027",
