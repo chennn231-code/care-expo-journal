@@ -9,6 +9,24 @@
   "srcName": "蕃新聞"
  },
  {
+  "id": "n-pingtung-indigenous-ltc-forum",
+  "date": "2026-12-12",
+  "cat": "ltc",
+  "zh": "屏東縣辦原鄉長照研討會，分享來義部落失智友善指示牌與夜間照顧動線研究，盼長輩不離鄉安老",
+  "en": "Pingtung County forum on Indigenous long-term care shares dementia-friendly signage in a Laiyi village and research on night-time care for elders",
+  "src": "https://n.yam.com/Article/20261212344294",
+  "srcName": "蕃新聞"
+ },
+ {
+  "id": "n-hospital-ai-oversight-academics",
+  "date": "2026-12-11",
+  "cat": "smart",
+  "zh": "史丹佛、哥大與 UCSD 學者主張醫院強化 AI 監管，設立有權暫停工具的治理委員會並明確分工責任",
+  "en": "Stanford, Columbia and UC San Diego experts urge tougher hospital AI oversight, with governance committees empowered to suspend tools",
+  "src": "https://www.healthcareitnews.com/news/amc-leaders-make-case-tougher-hospital-ai-oversight",
+  "srcName": "Healthcare IT News"
+ },
+ {
   "id": "n-ltc-residential-subsidy-1216",
   "date": "2026-12-11",
   "cat": "ltc",
@@ -34,6 +52,15 @@
   "en": "Tadami, Fukushima runs remote doctor visits from a medical container at a village post office over NTT's IOWN APN, trial through February 2027",
   "src": "https://group.ntt/jp/newsrelease/2026/12/10/261210a.html",
   "srcName": "NTT"
+ },
+ {
+  "id": "n-happy-hearts-medicare-rpm",
+  "date": "2026-12-09",
+  "cat": "tele",
+  "zh": "美國虛擬照護新創 Happy Hearts 為 Medicare 受益人免費提供連網血壓計與 AI 助理 App，參與 CMS ACCESS 模式",
+  "en": "Virtual care startup Happy Hearts offers Medicare members a free connected blood pressure monitor and AI assistant app under the CMS ACCESS Model",
+  "src": "https://www.mobihealthnews.com/news/exclusive-happy-hearts-launches-free-heart-health-services-medicare-participants",
+  "srcName": "MobiHealthNews"
  },
  {
   "id": "n-ltc-marriage-migrants",
@@ -214,33 +241,6 @@
   "en": "Medication delivery robots, chemo compounding arms and AI lab readings on show, MOHW hopes AI can ease staff shortages",
   "src": "https://news.pts.org.tw/article/838425",
   "srcName": "公視新聞"
- },
- {
-  "id": "n-ltc-eval-simplify",
-  "date": "2026-12-02",
-  "cat": "ltc",
-  "zh": "長照團體批評鑑標準不一、文書繁重，衛福部允諾簡化評鑑並邀團體共同修訂指標",
-  "en": "Care groups criticize inconsistent, paperwork-heavy facility evaluations and MOHW pledges to simplify them with input from the groups",
-  "src": "https://money.udn.com/money/story/7307/9915730",
-  "srcName": "經濟日報（中央社）"
- },
- {
-  "id": "n-medicare-tele-permanent",
-  "date": "2026-12-02",
-  "cat": "tele",
-  "zh": "美國心理健康團體聯名致函國會，要求把 2027 年底到期的 Medicare 遠距醫療彈性措施永久化",
-  "en": "US mental health groups urge Congress to make Medicare telehealth flexibilities, set to expire after 2027, permanent",
-  "src": "https://aahd.us/2026/12/medicare-telehealth-flexibilities-seeking-permanent-legislative-extension/",
-  "srcName": "AAHD"
- },
- {
-  "id": "n-mayo-affidea-ai",
-  "date": "2026-12-01",
-  "cat": "smart",
-  "zh": "Mayo Clinic 與歐洲 Affidea 結盟，在英國與歐洲逾 450 家門診中心導入 AI 臨床決策工具",
-  "en": "Mayo Clinic partners with Affidea to bring AI clinical decision tools to 450+ outpatient centres in the UK and Europe",
-  "src": "https://www.affidea.com/media/news/mayo-clinic-and-affidea-to-expand-ai-enabled-data-driven-care-in-the-united-kingdom-and-across-europe",
-  "srcName": "Affidea"
  },
  {
   "id": "n-atlife-2027",
