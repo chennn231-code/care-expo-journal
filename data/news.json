@@ -1,5 +1,41 @@
 [
  {
+  "id": "n-changhua-pitou-ltc",
+  "date": "2026-12-15",
+  "cat": "ltc",
+  "zh": "彰化埤頭復能照護複合式長照機構開幕，設 150 床住宿式長照，並結合日間照顧、復健醫療與急性後期照護",
+  "en": "Changhua's Pitou township opens a long-term care complex with 150 residential beds plus day care, rehabilitation and post-acute care",
+  "src": "https://udn.com/news/story/7325/9941628",
+  "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-guyana-telehealth-bill",
+  "date": "2026-12-15",
+  "cat": "tele",
+  "zh": "蓋亞那國會通過遠距醫療與數位健康服務法案，規範公私立遠距醫療，並納入 AI、資料保護與臨床監督條款",
+  "en": "Guyana's National Assembly passes a telehealth and digital health bill covering public and private care, with safeguards for AI, data protection and clinical oversight",
+  "src": "https://www.einpresswire.com/article/962736167/telehealth-and-digital-health-services-bill-passed-in-national-assembly",
+  "srcName": "蓋亞那公共資訊部（EIN Presswire）"
+ },
+ {
+  "id": "n-ltc-accreditation-6yr",
+  "date": "2026-12-15",
+  "cat": "ltc",
+  "zh": "衛福部檢討長照機構評鑑制度，合格機構效期由 4 年延長為 6 年，明年到期者免受評，不合格待複評者仍照常辦理",
+  "en": "MOHW extends accreditation for qualified long-term care providers from four to six years, sparing those due in 2027, while failed providers still face re-evaluation",
+  "src": "https://www.cna.com.tw/news/ahel/202612150165.aspx",
+  "srcName": "中央社"
+ },
+ {
+  "id": "n-mohw-intuitive-mou",
+  "date": "2026-12-15",
+  "cat": "smart",
+  "zh": "衛福部與達文西手術系統開發商直覺公司簽署合作備忘錄，推動人才培育、臨床流程優化與手術數據標準化",
+  "en": "Taiwan's MOHW signs an MOU with da Vinci surgical system maker Intuitive on talent training, clinical workflows and surgical data standards",
+  "src": "https://www.cna.com.tw/news/ahel/202612150328.aspx",
+  "srcName": "中央社"
+ },
+ {
   "id": "n-asia-univ-fengyuan-hospital",
   "date": "2026-12-14",
   "cat": "ltc",
@@ -16,6 +52,15 @@
   "en": "Canadian Medical Association commits $10 million to an AI evaluation lab that independently tests AI tools for primary care",
   "src": "https://newswire.ca/news-releases/canada-s-doctors-invest-10-million-to-launch-national-ai-evaluation-lab-for-primary-care-897758414.html",
   "srcName": "Newswire.ca"
+ },
+ {
+  "id": "n-current-health-17m",
+  "date": "2026-12-14",
+  "cat": "tele",
+  "zh": "居家遠距監測業者 Current Health 募得 1,700 萬美元，以穿戴裝置數據與 AI 協助追蹤返家治療病人的併發症徵兆",
+  "en": "Remote monitoring company Current Health raises US$17 million, using wearable data and AI to spot complications in patients recovering at home",
+  "src": "https://www.mobihealthnews.com/news/current-health-lands-17m-first-round-founders-buyback-best-buy",
+  "srcName": "MobiHealthNews"
  },
  {
   "id": "n-tainan-lny-respite",
@@ -189,24 +234,6 @@
   "srcName": "中時新聞網"
  },
  {
-  "id": "n-alishan-tele-eye",
-  "date": "2026-12-04",
-  "cat": "tele",
-  "zh": "阿里山里佳衛生室歷經 17 次流標終於完工，與奇美醫院合作導入眼科遠距門診",
-  "en": "Alishan's Lijia health station opens after 17 failed tenders, adding remote eye clinics with Chi Mei Medical Center",
-  "src": "https://udn.com/news/story/7326/9920375",
-  "srcName": "聯合新聞網"
- },
- {
-  "id": "n-hsinchu-at-center-award",
-  "date": "2026-12-04",
-  "cat": "assistive",
-  "zh": "新竹縣北區輔具資源中心獲 2026 銀光好居智能自立化典範獎，6 月起輔具租借免費",
-  "en": "Hsinchu County's northern assistive device center wins a 2026 smart independent living award, with free device rental since June",
-  "src": "https://n.yam.com/Article/20261204277364",
-  "srcName": "蕃新聞"
- },
- {
   "id": "n-hsinchu-at-recycle",
   "date": "2026-12-04",
   "cat": "assistive",
@@ -214,33 +241,6 @@
   "en": "Hsinchu County assistive device sharing month runs to Dec 24, donating two eligible used devices earns a commemorative block set",
   "src": "https://www.worldviewnews.net/227073/",
   "srcName": "新觀點"
- },
- {
-  "id": "n-jct-smart-hospital-pavilion",
-  "date": "2026-12-04",
-  "cat": "smart",
-  "zh": "醫策會攜手長庚、中國附醫、彰基、萬芳、北榮，依就醫流程展示五大智慧醫院場景",
-  "en": "Joint Commission of Taiwan and five smart hospitals present AI care scenarios organized around the patient journey",
-  "src": "https://www.healthnews.com.tw/article/70603",
-  "srcName": "健康醫療網"
- },
- {
-  "id": "n-ncku-ai-stroke",
-  "date": "2026-12-04",
-  "cat": "smart",
-  "zh": "成大醫院在醫療科技展展出跨院中風轉診平台，轉院到取栓時間縮短 29 分鐘",
-  "en": "NCKU Hospital shows a cross-hospital stroke referral platform at the Healthcare Expo, cutting time to thrombectomy by 29 minutes",
-  "src": "https://n.yam.com/Article/20261204203761",
-  "srcName": "蕃新聞"
- },
- {
-  "id": "n-foreign-caregiver-gap",
-  "date": "2026-12-03",
-  "cat": "ltc",
-  "zh": "身障團體抗議外籍看護照護空窗提五大訴求，石崇良表示將考慮擴大替代服務",
-  "en": "Disability groups protest gaps in foreign caregiver coverage with five demands, Health Minister Shih says alternative services may be expanded",
-  "src": "https://money.udn.com/money/story/7307/9917636",
-  "srcName": "經濟日報"
  },
  {
   "id": "n-atlife-2027",
