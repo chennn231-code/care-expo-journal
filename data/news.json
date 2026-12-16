@@ -1,5 +1,14 @@
 [
  {
+  "id": "n-ltc-accreditation-query",
+  "date": "2026-12-16",
+  "cat": "ltc",
+  "zh": "長照評鑑延長尚無正式新制，立委廖偉翔指地方依法仍須照常辦理，要求衛福部 10 日內說明適用範圍",
+  "en": "Legislator Liao Wei-hsiang says longer LTC accreditation is not yet formalised, so local governments must still run 2027 reviews, and asks MOHW to clarify within 10 days",
+  "src": "https://udn.com/news/story/7266/9943894",
+  "srcName": "聯合新聞網"
+ },
+ {
   "id": "n-changhua-pitou-ltc",
   "date": "2026-12-15",
   "cat": "ltc",
@@ -34,6 +43,15 @@
   "en": "Taiwan's MOHW signs an MOU with da Vinci surgical system maker Intuitive on talent training, clinical workflows and surgical data standards",
   "src": "https://www.cna.com.tw/news/ahel/202612150328.aspx",
   "srcName": "中央社"
+ },
+ {
+  "id": "n-mutual-respite-pilot",
+  "date": "2026-12-15",
+  "cat": "ltc",
+  "zh": "衛福部互助喘息試辦已在 16 縣市設 49 處據點，家庭照顧者輪值 1 時段可換 2 時段休息，累計逾 5 萬小時",
+  "en": "MOHW's mutual respite pilot reaches 49 sites in 16 cities and counties, giving family carers two respite slots per shift worked and over 50,000 hours so far",
+  "src": "https://udn.com/news/story/7266/9941639",
+  "srcName": "聯合新聞網"
  },
  {
   "id": "n-asia-univ-fengyuan-hospital",
@@ -72,6 +90,15 @@
   "srcName": "ETtoday 新聞雲"
  },
  {
+  "id": "n-au-aged-care-fhir-ai",
+  "date": "2026-12-13",
+  "cat": "ltc",
+  "zh": "澳洲昆士蘭與維多利亞州住宿式長照機構試行 AI 與 FHIR 資料交換，每晚評估住民衰弱程度以及早發現惡化",
+  "en": "Residential aged care services in Queensland and Victoria trial AI and FHIR data exchange, scoring resident frailty nightly to spot deterioration earlier",
+  "src": "https://www.healthcareitnews.com/news/anz/fhir-coming-qld-vic-aged-care-services",
+  "srcName": "Healthcare IT News"
+ },
+ {
   "id": "n-nantou-pharmacist-home",
   "date": "2026-12-13",
   "cat": "smart",
@@ -79,6 +106,15 @@
   "en": "Nantou uses a digital platform to match local pharmacists who deliver medicines and give medication guidance at the homes of rural elders living alone",
   "src": "https://udn.com/news/story/7325/9937278",
   "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-nus-wearable-stethoscope",
+  "date": "2026-12-13",
+  "cat": "smart",
+  "zh": "新加坡國立大學研發可機洗的衣物聽診系統，以纖維麥克風連續記錄心肺音，並用藍牙傳到手機或電腦",
+  "en": "National University of Singapore researchers build a washable clothing-based stethoscope that continuously records heart and lung sounds and sends them over Bluetooth",
+  "src": "https://www.mobihealthnews.com/news/asia/nus-researchers-turn-clothing-wireless-steth",
+  "srcName": "MobiHealthNews"
  },
  {
   "id": "n-ntuh-hsinchu-smart-forum",
@@ -108,6 +144,15 @@
   "srcName": "Healthcare IT News"
  },
  {
+  "id": "n-kff-hospital-ai-billing",
+  "date": "2026-12-11",
+  "cat": "smart",
+  "zh": "KFF 分析美國 2,506 家社區醫院調查，58% 在 2025 年把 AI 用於帳務或保險申報，45% 用來產生或建議計費代碼",
+  "en": "KFF analysis of 2,506 surveyed US community hospitals finds 58% used AI for billing or claims in 2025, and 45% used it to generate or suggest billing codes",
+  "src": "https://www.kff.org/health-costs/about-six-in-ten-surveyed-hospitals-used-ai-for-billing-or-claims-purposes-in-2025/",
+  "srcName": "KFF"
+ },
+ {
   "id": "n-korea-hospital-backoffice-ai",
   "date": "2026-12-11",
   "cat": "smart",
@@ -115,15 +160,6 @@
   "en": "Korean medical AI moves from imaging into hospital back offices as Lunit, Deepnoid and Kakao Healthcare roll out generative AI and voice-driven records",
   "src": "https://en.sedaily.com/business/2026/12/11/from-charts-to-claims-medical-ai-moves-into-hospital-back",
   "srcName": "Seoul Economic Daily"
- },
- {
-  "id": "n-ltc-residential-subsidy-1216",
-  "date": "2026-12-11",
-  "cat": "ltc",
-  "zh": "住宿式長照機構住民補助 12 月 16 日截止收件，每月最高 1.5 萬元，逾期或退件恐損失全年最高 18 萬元",
-  "en": "Applications for the residential long-term care subsidy close Dec 16, worth up to NT$15,000 a month and NT$180,000 a year",
-  "src": "https://health.tvbs.com.tw/life/368073",
-  "srcName": "TVBS 健康2.0"
  },
  {
   "id": "n-ltc3-kinmen-campus-talk",
@@ -198,15 +234,6 @@
   "srcName": "聯合新聞網"
  },
  {
-  "id": "n-mennonite-hualien-smart-at",
-  "date": "2026-12-07",
-  "cat": "assistive",
-  "zh": "門諾基金會在花蓮遠百辦智慧輔具體驗活動，介紹長照 3.0 智慧輔具租賃每 3 年最高 6 萬元補助",
-  "en": "Mennonite Foundation brings smart assistive devices to a Hualien department store and explains LTC 3.0 rental subsidies of up to NT$60,000 every three years",
-  "src": "https://tw.news.yahoo.com/%E6%99%BA%E6%85%A7%E8%BC%94%E5%85%B7-%E7%85%A7%E9%A1%A7%E5%90%8C%E8%A1%8C-%E9%96%80%E8%AB%BE%E5%9F%BA%E9%87%91%E6%9C%83%E5%B8%B6ai%E8%BC%94%E5%85%B7%E8%B5%B0%E5%85%A5%E9%81%A0%E7%99%BE-082007484.html",
-  "srcName": "Scoop 獨家報導（Yahoo 新聞）"
- },
- {
   "id": "n-who-at-palliative",
   "date": "2026-12-07",
   "cat": "assistive",
@@ -214,33 +241,6 @@
   "en": "WHO Europe report on assistive technology in palliative care urges countries to build it into national palliative care policies",
   "src": "https://www.kcl.ac.uk/news/who-calls-for-better-access-to-assistive-technology-globally",
   "srcName": "King's College London"
- },
- {
-  "id": "n-cch-healthy-taiwan-forum",
-  "date": "2026-12-05",
-  "cat": "smart",
-  "zh": "彰基邀美泰韓專家談 AI 縮小城鄉醫療落差，偏鄉送藥到府服務今年已逾 2 千案",
-  "en": "Changhua Christian Hospital hosts US, Thai and Korean experts on using AI to narrow the rural care gap, with home medication delivery topping 2,000 cases",
-  "src": "https://udn.com/news/story/7266/9922169",
-  "srcName": "聯合新聞網"
- },
- {
-  "id": "n-tainan-nanhua-tele-ultrasound",
-  "date": "2026-12-05",
-  "cat": "tele",
-  "zh": "台南南化衛生所與奇美醫院啟動遠距腹部超音波會診，明年 1 月起每月開 2 診",
-  "en": "Tainan's Nanhua health station launches remote abdominal ultrasound consults with Chi Mei Hospital, with two clinics a month from January 2027",
-  "src": "https://www.chinatimes.com/realtimenews/20261205001771-260418",
-  "srcName": "中時新聞網"
- },
- {
-  "id": "n-hsinchu-at-recycle",
-  "date": "2026-12-04",
-  "cat": "assistive",
-  "zh": "新竹縣輔具循環共享月至 12 月 24 日，捐贈 2 件指定閒置輔具可換紀念積木",
-  "en": "Hsinchu County assistive device sharing month runs to Dec 24, donating two eligible used devices earns a commemorative block set",
-  "src": "https://www.worldviewnews.net/227073/",
-  "srcName": "新觀點"
  },
  {
   "id": "n-atlife-2027",
