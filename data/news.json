@@ -1,5 +1,32 @@
 [
  {
+  "id": "n-fair-health-telehealth-q3",
+  "date": "2026-12-17",
+  "cat": "tele",
+  "zh": "FAIR Health 統計美國商業保險病人第三季使用遠距醫療比例升至 18.8%，都市 19.0% 仍明顯高於鄉村 10.5%",
+  "en": "FAIR Health finds 18.8% of commercially insured US patients had a telehealth claim in Q3 2026, with urban use at 19.0% versus 10.5% in rural areas",
+  "src": "https://www.prnewswire.com/news-releases/the-percentage-of-patients-with-a-telehealth-claim-increased-nationally-and-in-every-region-in-third-quarter-2026-302969057.html",
+  "srcName": "FAIR Health（PR Newswire）"
+ },
+ {
+  "id": "n-vghtpe-cht-ai-center",
+  "date": "2026-12-17",
+  "cat": "smart",
+  "zh": "臺北榮總與中華電信成立全人健康 AI 研創中心，同步啟用院內算力平台北榮二號雲，首階段聚焦心臟衰竭研究",
+  "en": "Taipei Veterans General Hospital and Chunghwa Telecom open a holistic health AI centre alongside a second in-house AI computing cloud, starting with heart failure research",
+  "src": "https://health.ltn.com.tw/article/breakingnews/5676102",
+  "srcName": "自由健康網"
+ },
+ {
+  "id": "n-ata-ai-virtual-care-policy",
+  "date": "2026-12-16",
+  "cat": "tele",
+  "zh": "美國遠距醫療協會 ATA 提出虛擬照護 AI 政策建議，主張全國一致框架、依風險分級管理，並確保病人能及時找到真人",
+  "en": "The American Telemedicine Association proposes AI policies for virtual care, calling for one national framework, risk-based requirements and a timely path to a human for patients",
+  "src": "https://www.healthcareitnews.com/news/ata-proposes-policies-integrating-ai-deeper-virtual-care",
+  "srcName": "Healthcare IT News"
+ },
+ {
   "id": "n-ltc-accreditation-query",
   "date": "2026-12-16",
   "cat": "ltc",
@@ -7,6 +34,15 @@
   "en": "Legislator Liao Wei-hsiang says longer LTC accreditation is not yet formalised, so local governments must still run 2027 reviews, and asks MOHW to clarify within 10 days",
   "src": "https://udn.com/news/story/7266/9943894",
   "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-mayo-nurses-ai-agents",
+  "date": "2026-12-16",
+  "cat": "smart",
+  "zh": "梅約診所舉辦護理 AI 代理競賽，從 450 多件提案選出 5 項，涵蓋排班、症狀協助與請假失能表單準備，成效尚待評估",
+  "en": "Mayo Clinic's nursing AI agent competition narrows 450-plus submissions to five projects, including scheduling, symptom support and leave form preparation, with results yet to be measured",
+  "src": "https://www.healthcareitnews.com/news/mayo-clinic-nurses-shape-future-their-own-ai",
+  "srcName": "Healthcare IT News"
  },
  {
   "id": "n-changhua-pitou-ltc",
@@ -63,6 +99,15 @@
   "srcName": "風傳媒"
  },
  {
+  "id": "n-assistive-device-tax-deduction",
+  "date": "2026-12-14",
+  "cat": "assistive",
+  "zh": "財政部提醒身心障礙者購買或租賃符合規定的醫療輔具，扣除政府補助後的餘額可在報稅時列為醫藥費列舉扣除",
+  "en": "Taiwan's Ministry of Finance reminds people with disabilities that qualifying medical assistive devices, bought or rented, can be itemised as medical deductions net of government subsidies",
+  "src": "https://udn.com/news/story/7243/9937832",
+  "srcName": "聯合新聞網"
+ },
+ {
   "id": "n-cma-ai-eval-lab",
   "date": "2026-12-14",
   "cat": "smart",
@@ -88,6 +133,15 @@
   "en": "Tainan urges families to book Lunar New Year respite care early, including households with foreign caregivers, so carers can take a break",
   "src": "https://www.ettoday.net/news/20261214/3288628.htm",
   "srcName": "ETtoday 新聞雲"
+ },
+ {
+  "id": "n-who-searo-assistive-access",
+  "date": "2026-12-14",
+  "cat": "assistive",
+  "zh": "WHO 東南亞區署與 8 個會員國在曼谷研商擴大輔具可近性，不丹、印度、尼泊爾與東帝汶已制定、修訂或採用國家輔具清單",
+  "en": "WHO South-East Asia and eight Member States meet in Bangkok on widening access to assistive technology, as Bhutan, India, Nepal and Timor-Leste develop, revise or adopt national product lists",
+  "src": "https://www.who.int/southeastasia/news/detail/14-12-2026-member-states-work-with-who-and-partners-to-widen-access-to-assistive-technology",
+  "srcName": "WHO 東南亞區署"
  },
  {
   "id": "n-au-aged-care-fhir-ai",
@@ -180,15 +234,6 @@
   "srcName": "NTT"
  },
  {
-  "id": "n-happy-hearts-medicare-rpm",
-  "date": "2026-12-09",
-  "cat": "tele",
-  "zh": "美國虛擬照護新創 Happy Hearts 為 Medicare 受益人免費提供連網血壓計與 AI 助理 App，參與 CMS ACCESS 模式",
-  "en": "Virtual care startup Happy Hearts offers Medicare members a free connected blood pressure monitor and AI assistant app under the CMS ACCESS Model",
-  "src": "https://www.mobihealthnews.com/news/exclusive-happy-hearts-launches-free-heart-health-services-medicare-participants",
-  "srcName": "MobiHealthNews"
- },
- {
   "id": "n-ltc-marriage-migrants",
   "date": "2026-12-09",
   "cat": "ltc",
@@ -196,51 +241,6 @@
   "en": "Marriage migrants remain excluded from long-term care, and MOHW says there is no timeline or budget yet to widen eligibility",
   "src": "https://udn.com/news/story/7314/9929517",
   "srcName": "聯合新聞網"
- },
- {
-  "id": "n-vghtpe-hsinchu-ai-pathology",
-  "date": "2026-12-09",
-  "cat": "smart",
-  "zh": "北榮新竹分院與醫華生技交流 AI 數位病理與自動化檢測，探討改善偏鄉檢驗人力不足",
-  "en": "Taipei Veterans General Hospital Hsinchu Branch and a biotech firm explore AI digital pathology and automated testing to ease rural lab staffing gaps",
-  "src": "https://n.yam.com/Article/20261209231704",
-  "srcName": "蕃新聞"
- },
- {
-  "id": "n-hualien-fengbin-ltc",
-  "date": "2026-12-08",
-  "cat": "ltc",
-  "zh": "衛福部花蓮醫院豐濱原住民分院住宿式長照機構竣工，原鄉長者可在家鄉接受照顧",
-  "en": "A residential care facility at the Fengbin Indigenous branch of MOHW Hualien Hospital is completed, letting elders receive care in their home community",
-  "src": "https://tw.news.yahoo.com/%E8%A1%9B%E7%A6%8F%E9%83%A8%E8%8A%B1%E8%93%AE%E9%86%AB%E9%99%A2%E8%B1%90%E6%BF%B1%E5%88%86%E9%99%A2%E4%BD%8F%E5%AE%BF%E9%95%B7%E7%85%A7%E6%A9%9F%E6%A7%8B%E7%AB%A3%E5%B7%A5-%E5%9C%96-053420343.html",
-  "srcName": "中央社（Yahoo 新聞）"
- },
- {
-  "id": "n-opmed-series-b",
-  "date": "2026-12-08",
-  "cat": "smart",
-  "zh": "以色列 AI 醫院營運平台 Opmed 完成 3 千萬美元 B 輪募資，協助醫院預測需求並調度手術室人力與設備",
-  "en": "Opmed raises US$30 million Series B to expand its AI platform that forecasts demand and schedules hospital staff and operating rooms",
-  "src": "https://www.mobihealthnews.com/news/opmed-raises-30m-expand-ai-hospital-operations-platform",
-  "srcName": "MobiHealthNews"
- },
- {
-  "id": "n-tainan-smart-at-expo",
-  "date": "2026-12-08",
-  "cat": "assistive",
-  "zh": "台南在新營舉辦科技輔具社區展，約 200 人體驗，市府將配合長照 3.0 擴大智慧輔具服務",
-  "en": "Tainan holds a community smart assistive device expo with about 200 visitors and plans to expand smart device services under LTC 3.0",
-  "src": "https://udn.com/news/story/7326/9927314",
-  "srcName": "聯合新聞網"
- },
- {
-  "id": "n-who-at-palliative",
-  "date": "2026-12-07",
-  "cat": "assistive",
-  "zh": "WHO 歐洲區署發布輔具融入安寧緩和照護報告，呼籲各國把輔具納入安寧照護政策",
-  "en": "WHO Europe report on assistive technology in palliative care urges countries to build it into national palliative care policies",
-  "src": "https://www.kcl.ac.uk/news/who-calls-for-better-access-to-assistive-technology-globally",
-  "srcName": "King's College London"
  },
  {
   "id": "n-atlife-2027",
