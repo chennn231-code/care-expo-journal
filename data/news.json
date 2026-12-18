@@ -1,5 +1,32 @@
 [
  {
+  "id": "n-kinmen-tsgh-tele-ecg",
+  "date": "2026-12-18",
+  "cat": "tele",
+  "zh": "金門與三軍總醫院深化遠距醫療合作，金寧衛生所導入 AI 心電圖，並函請衛福部研議放寬遠距轉診的交通補助",
+  "en": "Kinmen and Tri-Service General Hospital deepen telehealth ties with an AI ECG at Jinning health centre, and ask MOHW to consider wider travel subsidies for remote referrals",
+  "src": "https://udn.com/news/story/7327/9948248",
+  "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-nuh-tech-sandbox",
+  "date": "2026-12-18",
+  "cat": "smart",
+  "zh": "新加坡國立大學醫院開放付費醫療科技測試平台，國內外業者可在真實院區驗證產品，預計送件到部署不超過 16 週",
+  "en": "Singapore's National University Hospital opens a fee-based platform for testing health tech in a working hospital, aiming for 16 weeks or less from submission to deployment",
+  "src": "https://www.healthcareitnews.com/news/asia/national-university-hospital-opens-health-tech-sandbox",
+  "srcName": "Healthcare IT News"
+ },
+ {
+  "id": "n-starkey-medel-android",
+  "date": "2026-12-18",
+  "cat": "assistive",
+  "zh": "Starkey 與 Med-El 將 DualSync 無線串流擴及 Android，讓一耳戴助聽器、一耳用人工電子耳的使用者同步聽見聲音",
+  "en": "Starkey and Med-El extend DualSync wireless streaming to Android, sending synchronised sound to people with a hearing aid in one ear and a cochlear implant in the other",
+  "src": "https://hearingreview.com/hearing-products/hearing-aids/starkey-and-med-el-expand-dualsync-partnership-to-android-users",
+  "srcName": "Hearing Review"
+ },
+ {
   "id": "n-fair-health-telehealth-q3",
   "date": "2026-12-17",
   "cat": "tele",
@@ -7,6 +34,15 @@
   "en": "FAIR Health finds 18.8% of commercially insured US patients had a telehealth claim in Q3 2026, with urban use at 19.0% versus 10.5% in rural areas",
   "src": "https://www.prnewswire.com/news-releases/the-percentage-of-patients-with-a-telehealth-claim-increased-nationally-and-in-every-region-in-third-quarter-2026-302969057.html",
   "srcName": "FAIR Health（PR Newswire）"
+ },
+ {
+  "id": "n-singhealth-explainable-ai",
+  "date": "2026-12-17",
+  "cat": "smart",
+  "zh": "新加坡 SingHealth 與 A*STAR 等團隊開發可解釋的醫療影像 AI，預計 2027 年中展開前瞻性試驗，首站規劃用於眼科轉診分流",
+  "en": "SingHealth Duke-NUS and A*STAR develop an explainable medical imaging AI, with prospective trials expected around mid-2027, starting with ophthalmology referral triage",
+  "src": "https://www.mobihealthnews.com/news/asia/singhealth-trial-explainable-medical-ai",
+  "srcName": "MobiHealthNews"
  },
  {
   "id": "n-vghtpe-cht-ai-center",
@@ -43,6 +79,15 @@
   "en": "Mayo Clinic's nursing AI agent competition narrows 450-plus submissions to five projects, including scheduling, symptom support and leave form preparation, with results yet to be measured",
   "src": "https://www.healthcareitnews.com/news/mayo-clinic-nurses-shape-future-their-own-ai",
   "srcName": "Healthcare IT News"
+ },
+ {
+  "id": "n-utah-doctronic-renewal",
+  "date": "2026-12-16",
+  "cat": "tele",
+  "zh": "美國猶他州與 Doctronic 的 AI 續開處方試辦延長 1 年至 2027 年 10 月，現階段每筆續方仍須由執業人員核准",
+  "en": "Utah extends Doctronic's AI prescription renewal pilot by one year to October 2027, with a licensed practitioner still approving every renewal in the current phase",
+  "src": "https://www.mobihealthnews.com/news/doctronic-utah-renew-ai-prescription-pilot",
+  "srcName": "MobiHealthNews"
  },
  {
   "id": "n-changhua-pitou-ltc",
@@ -189,15 +234,6 @@
   "srcName": "蕃新聞"
  },
  {
-  "id": "n-hospital-ai-oversight-academics",
-  "date": "2026-12-11",
-  "cat": "smart",
-  "zh": "史丹佛、哥大與 UCSD 學者主張醫院強化 AI 監管，設立有權暫停工具的治理委員會並明確分工責任",
-  "en": "Stanford, Columbia and UC San Diego experts urge tougher hospital AI oversight, with governance committees empowered to suspend tools",
-  "src": "https://www.healthcareitnews.com/news/amc-leaders-make-case-tougher-hospital-ai-oversight",
-  "srcName": "Healthcare IT News"
- },
- {
   "id": "n-kff-hospital-ai-billing",
   "date": "2026-12-11",
   "cat": "smart",
@@ -205,42 +241,6 @@
   "en": "KFF analysis of 2,506 surveyed US community hospitals finds 58% used AI for billing or claims in 2025, and 45% used it to generate or suggest billing codes",
   "src": "https://www.kff.org/health-costs/about-six-in-ten-surveyed-hospitals-used-ai-for-billing-or-claims-purposes-in-2025/",
   "srcName": "KFF"
- },
- {
-  "id": "n-korea-hospital-backoffice-ai",
-  "date": "2026-12-11",
-  "cat": "smart",
-  "zh": "韓國醫療 AI 從影像判讀走向醫院行政，Lunit、Deepnoid 與 Kakao Healthcare 陸續導入生成式 AI 與語音病歷",
-  "en": "Korean medical AI moves from imaging into hospital back offices as Lunit, Deepnoid and Kakao Healthcare roll out generative AI and voice-driven records",
-  "src": "https://en.sedaily.com/business/2026/12/11/from-charts-to-claims-medical-ai-moves-into-hospital-back",
-  "srcName": "Seoul Economic Daily"
- },
- {
-  "id": "n-ltc3-kinmen-campus-talk",
-  "date": "2026-12-10",
-  "cat": "ltc",
-  "zh": "衛福部長照 3.0 校園巡講到金門大學，說明智慧科技輔具租賃每 3 年最高補助 6 萬元",
-  "en": "MOHW's LTC 3.0 campus tour reaches National Quemoy University, highlighting smart assistive device rental subsidies of up to NT$60,000 every three years",
-  "src": "https://www.ettoday.net/news/20261210/3286460.htm",
-  "srcName": "ETtoday 新聞雲"
- },
- {
-  "id": "n-ntt-tadami-remote-clinic",
-  "date": "2026-12-10",
-  "cat": "tele",
-  "zh": "日本福島縣只見町在簡易郵局旁設醫療貨櫃，透過 NTT IOWN 專線進行遠距看診，試辦至 2027 年 2 月底",
-  "en": "Tadami, Fukushima runs remote doctor visits from a medical container at a village post office over NTT's IOWN APN, trial through February 2027",
-  "src": "https://group.ntt/jp/newsrelease/2026/12/10/261210a.html",
-  "srcName": "NTT"
- },
- {
-  "id": "n-ltc-marriage-migrants",
-  "date": "2026-12-09",
-  "cat": "ltc",
-  "zh": "婚姻移民仍無法申請長照，新住民團體在立院發聲，衛福部稱目前沒有擴大對象的時程與預算",
-  "en": "Marriage migrants remain excluded from long-term care, and MOHW says there is no timeline or budget yet to widen eligibility",
-  "src": "https://udn.com/news/story/7314/9929517",
-  "srcName": "聯合新聞網"
  },
  {
   "id": "n-atlife-2027",
