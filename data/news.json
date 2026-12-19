@@ -1,5 +1,41 @@
 [
  {
+  "id": "n-fengyuan-hospital-opened",
+  "date": "2026-12-19",
+  "cat": "ltc",
+  "zh": "亞洲大學附設豐原醫院 12 月 19 日正式啟用，設 531 床病床，園區另規劃的八層綜合長照機構將陸續啟用",
+  "en": "Asia University's Fengyuan hospital opened on December 19 with 531 beds, and a separate eight-storey long-term care facility on the campus will open in stages",
+  "src": "https://www.storm.mg/article/11192504",
+  "srcName": "風傳媒"
+ },
+ {
+  "id": "n-tw-fhir-medical-centers",
+  "date": "2026-12-19",
+  "cat": "smart",
+  "zh": "賴清德總統出席公立醫院智慧醫療研討會，表示力拚今年底完成全國醫學中心 FHIR 病歷互通，並建立台灣醫療 AI 語言模型",
+  "en": "President Lai tells a public hospital forum that Taiwan aims to link records across all medical centres via FHIR by year end, and needs its own medical AI language model",
+  "src": "https://news.ltn.com.tw/news/life/breakingnews/5677927",
+  "srcName": "自由時報"
+ },
+ {
+  "id": "n-adaptive-sports-tech-call",
+  "date": "2026-12-18",
+  "cat": "assistive",
+  "zh": "運動部徵求科技適應運動輔具創新提案至 2027 年 1 月 15 日，12 月 23 日辦說明暨媒合工作坊，將遴選 20 件輔導",
+  "en": "Taiwan's Ministry of Sports seeks adaptive sports technology proposals until January 15, 2027, with a briefing on December 23 and 20 proposals to be selected for mentoring",
+  "src": "https://udn.com/news/story/7005/9949249",
+  "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-ama-ai-sandbox-principles",
+  "date": "2026-12-18",
+  "cat": "smart",
+  "zh": "美國醫學會 AMA 提出州級醫療 AI 監理沙盒六項核心原則，強調須產生有效證據、保護病人，且不得規避醫師執照規範",
+  "en": "The American Medical Association sets out six principles for state healthcare AI sandboxes, stressing meaningful evidence, patient protection and no bypassing of physician licensure",
+  "src": "https://www.healthcareitnews.com/news/ama-seeks-common-foundations-state-health-ai-sandboxes",
+  "srcName": "Healthcare IT News"
+ },
+ {
   "id": "n-kinmen-tsgh-tele-ecg",
   "date": "2026-12-18",
   "cat": "tele",
@@ -27,6 +63,15 @@
   "srcName": "Hearing Review"
  },
  {
+  "id": "n-ellipsis-health-70m",
+  "date": "2026-12-17",
+  "cat": "smart",
+  "zh": "AI 照護管理業者 Ellipsis Health 募得 7,000 萬美元，以電話與簡訊協助病人用藥提醒、評估與出院後追蹤",
+  "en": "AI care management company Ellipsis Health raises US$70 million for its agent that calls and texts patients about medication, assessments and post-discharge follow-up",
+  "src": "https://www.mobihealthnews.com/news/ellipsis-health-raises-70m-expand-ai-care-manager",
+  "srcName": "MobiHealthNews"
+ },
+ {
   "id": "n-fair-health-telehealth-q3",
   "date": "2026-12-17",
   "cat": "tele",
@@ -43,6 +88,15 @@
   "en": "SingHealth Duke-NUS and A*STAR develop an explainable medical imaging AI, with prospective trials expected around mid-2027, starting with ophthalmology referral triage",
   "src": "https://www.mobihealthnews.com/news/asia/singhealth-trial-explainable-medical-ai",
   "srcName": "MobiHealthNews"
+ },
+ {
+  "id": "n-uk-frailty-400m",
+  "date": "2026-12-17",
+  "cat": "ltc",
+  "zh": "英國政府十年計畫承諾 2028 年 4 月起每年投入 4 億英鎊支援衰弱者，減少住院，居家與照護機構住民都適用",
+  "en": "UK government's ten-year plan pledges £400 million a year from April 2028 to keep frail people out of hospital, covering those at home and in care homes",
+  "src": "https://www.pulsetoday.co.uk/news/clinical-areas/elderly-care/burnham-pledges-400m-a-year-to-keep-frail-patients-out-of-hospital/",
+  "srcName": "Pulse Today"
  },
  {
   "id": "n-vghtpe-cht-ai-center",
@@ -135,15 +189,6 @@
   "srcName": "聯合新聞網"
  },
  {
-  "id": "n-asia-univ-fengyuan-hospital",
-  "date": "2026-12-14",
-  "cat": "ltc",
-  "zh": "亞洲大學附設豐原醫院 12 月 19 日開幕，園區規劃 531 床病床與 200 床長照床，長照大樓預計明年初啟用",
-  "en": "Asia University's Fengyuan hospital opens Dec 19 with plans for 531 hospital beds and 200 long-term care beds, the care building due early 2027",
-  "src": "https://storm.mg/lifestyle/11190683",
-  "srcName": "風傳媒"
- },
- {
   "id": "n-assistive-device-tax-deduction",
   "date": "2026-12-14",
   "cat": "assistive",
@@ -196,51 +241,6 @@
   "en": "Residential aged care services in Queensland and Victoria trial AI and FHIR data exchange, scoring resident frailty nightly to spot deterioration earlier",
   "src": "https://www.healthcareitnews.com/news/anz/fhir-coming-qld-vic-aged-care-services",
   "srcName": "Healthcare IT News"
- },
- {
-  "id": "n-nantou-pharmacist-home",
-  "date": "2026-12-13",
-  "cat": "smart",
-  "zh": "南投推智慧送藥到府，以數位平台媒合藥師到偏鄉獨居長者家中送藥並指導用藥",
-  "en": "Nantou uses a digital platform to match local pharmacists who deliver medicines and give medication guidance at the homes of rural elders living alone",
-  "src": "https://udn.com/news/story/7325/9937278",
-  "srcName": "聯合新聞網"
- },
- {
-  "id": "n-nus-wearable-stethoscope",
-  "date": "2026-12-13",
-  "cat": "smart",
-  "zh": "新加坡國立大學研發可機洗的衣物聽診系統，以纖維麥克風連續記錄心肺音，並用藍牙傳到手機或電腦",
-  "en": "National University of Singapore researchers build a washable clothing-based stethoscope that continuously records heart and lung sounds and sends them over Bluetooth",
-  "src": "https://www.mobihealthnews.com/news/asia/nus-researchers-turn-clothing-wireless-steth",
-  "srcName": "MobiHealthNews"
- },
- {
-  "id": "n-ntuh-hsinchu-smart-forum",
-  "date": "2026-12-12",
-  "cat": "smart",
-  "zh": "新竹臺大分院攜手台灣微軟與竹科管理局舉辦智慧醫療國際研討會，聚焦 AI 數位轉型與韌性照護",
-  "en": "NTUH Hsinchu Branch, Microsoft Taiwan and the Hsinchu Science Park Bureau hold a smart healthcare forum on AI transformation and resilient care",
-  "src": "https://n.yam.com/Article/20261212789554",
-  "srcName": "蕃新聞"
- },
- {
-  "id": "n-pingtung-indigenous-ltc-forum",
-  "date": "2026-12-12",
-  "cat": "ltc",
-  "zh": "屏東縣辦原鄉長照研討會，分享來義部落失智友善指示牌與夜間照顧動線研究，盼長輩不離鄉安老",
-  "en": "Pingtung County forum on Indigenous long-term care shares dementia-friendly signage in a Laiyi village and research on night-time care for elders",
-  "src": "https://n.yam.com/Article/20261212344294",
-  "srcName": "蕃新聞"
- },
- {
-  "id": "n-kff-hospital-ai-billing",
-  "date": "2026-12-11",
-  "cat": "smart",
-  "zh": "KFF 分析美國 2,506 家社區醫院調查，58% 在 2025 年把 AI 用於帳務或保險申報，45% 用來產生或建議計費代碼",
-  "en": "KFF analysis of 2,506 surveyed US community hospitals finds 58% used AI for billing or claims in 2025, and 45% used it to generate or suggest billing codes",
-  "src": "https://www.kff.org/health-costs/about-six-in-ten-surveyed-hospitals-used-ai-for-billing-or-claims-purposes-in-2025/",
-  "srcName": "KFF"
  },
  {
   "id": "n-atlife-2027",
