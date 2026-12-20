@@ -1,5 +1,23 @@
 [
  {
+  "id": "n-korea-telehealth-official",
+  "date": "2026-12-20",
+  "cat": "tele",
+  "zh": "韓國遠距醫療 12 月 24 日正式制度化上路，初診處方以 7 天為限，半年內曾面診的複診則不限天數",
+  "en": "South Korea makes telehealth official from December 24, capping first-visit prescriptions at seven days while follow-ups after an in-person visit within six months have no limit",
+  "src": "https://news.sbs.co.kr/english/article.do?news_id=N1008901761",
+  "srcName": "SBS News"
+ },
+ {
+  "id": "n-vghtpe-ai-nursing-records",
+  "date": "2026-12-20",
+  "cat": "smart",
+  "zh": "健康台灣推動委員會副召集人陳志鴻肯定北榮次世代智慧病歷，AI 可大幅縮短護理交班與紀錄時間",
+  "en": "Taiwan health committee deputy convener Chen Chih-hung praises Taipei Veterans General Hospital's next-generation AI records system for cutting nursing handover and documentation time",
+  "src": "https://www.cna.com.tw/news/ahel/202612200026.aspx",
+  "srcName": "中央社"
+ },
+ {
   "id": "n-fengyuan-hospital-opened",
   "date": "2026-12-19",
   "cat": "ltc",
@@ -7,6 +25,15 @@
   "en": "Asia University's Fengyuan hospital opened on December 19 with 531 beds, and a separate eight-storey long-term care facility on the campus will open in stages",
   "src": "https://www.storm.mg/article/11192504",
   "srcName": "風傳媒"
+ },
+ {
+  "id": "n-shuilin-ltc-building",
+  "date": "2026-12-19",
+  "cat": "ltc",
+  "zh": "雲林水林悠活長照館歷經 30 多次流標後落成啟用，一樓日照中心可服務約 30 位長者",
+  "en": "Yunlin's Shuilin long-term care building opens after more than 30 failed tenders, with a ground-floor day care centre for about 30 older adults",
+  "src": "https://udn.com/news/story/7326/9950308",
+  "srcName": "聯合新聞網"
  },
  {
   "id": "n-tw-fhir-medical-centers",
@@ -34,6 +61,15 @@
   "en": "The American Medical Association sets out six principles for state healthcare AI sandboxes, stressing meaningful evidence, patient protection and no bypassing of physician licensure",
   "src": "https://www.healthcareitnews.com/news/ama-seeks-common-foundations-state-health-ai-sandboxes",
   "srcName": "Healthcare IT News"
+ },
+ {
+  "id": "n-chiayi-ltc-service-award",
+  "date": "2026-12-18",
+  "cat": "ltc",
+  "zh": "嘉義市長照管理中心獲政府服務獎社會共融獎，為全國首個獲獎的長照中心，以家庭照顧者服務為主軸",
+  "en": "Chiayi City's long-term care management centre wins the Government Service Award for social inclusion, the first such centre to win, with services focused on family carers",
+  "src": "https://udn.com/news/story/7326/9949146",
+  "srcName": "聯合新聞網"
  },
  {
   "id": "n-kinmen-tsgh-tele-ecg",
@@ -198,15 +234,6 @@
   "srcName": "聯合新聞網"
  },
  {
-  "id": "n-cma-ai-eval-lab",
-  "date": "2026-12-14",
-  "cat": "smart",
-  "zh": "加拿大醫學會投入 1 千萬加幣成立 AI 評估實驗室，獨立檢驗基層醫療 AI 工具的安全與成效",
-  "en": "Canadian Medical Association commits $10 million to an AI evaluation lab that independently tests AI tools for primary care",
-  "src": "https://newswire.ca/news-releases/canada-s-doctors-invest-10-million-to-launch-national-ai-evaluation-lab-for-primary-care-897758414.html",
-  "srcName": "Newswire.ca"
- },
- {
   "id": "n-current-health-17m",
   "date": "2026-12-14",
   "cat": "tele",
@@ -214,15 +241,6 @@
   "en": "Remote monitoring company Current Health raises US$17 million, using wearable data and AI to spot complications in patients recovering at home",
   "src": "https://www.mobihealthnews.com/news/current-health-lands-17m-first-round-founders-buyback-best-buy",
   "srcName": "MobiHealthNews"
- },
- {
-  "id": "n-tainan-lny-respite",
-  "date": "2026-12-14",
-  "cat": "ltc",
-  "zh": "台南衛生局提醒家庭提早預約春節喘息服務，聘外籍看護的家庭也可洽詢，讓照顧者過年能休息",
-  "en": "Tainan urges families to book Lunar New Year respite care early, including households with foreign caregivers, so carers can take a break",
-  "src": "https://www.ettoday.net/news/20261214/3288628.htm",
-  "srcName": "ETtoday 新聞雲"
  },
  {
   "id": "n-who-searo-assistive-access",
@@ -234,15 +252,6 @@
   "srcName": "WHO 東南亞區署"
  },
  {
-  "id": "n-au-aged-care-fhir-ai",
-  "date": "2026-12-13",
-  "cat": "ltc",
-  "zh": "澳洲昆士蘭與維多利亞州住宿式長照機構試行 AI 與 FHIR 資料交換，每晚評估住民衰弱程度以及早發現惡化",
-  "en": "Residential aged care services in Queensland and Victoria trial AI and FHIR data exchange, scoring resident frailty nightly to spot deterioration earlier",
-  "src": "https://www.healthcareitnews.com/news/anz/fhir-coming-qld-vic-aged-care-services",
-  "srcName": "Healthcare IT News"
- },
- {
   "id": "n-atlife-2027",
   "date": "",
   "cat": "assistive",
@@ -250,15 +259,6 @@
   "en": "Exhibitor sign-up for ATLife 2027 closes January 29, 2027",
   "src": "https://www.chanchao.com.tw/Atlife/downloads/2027ATLife臺灣租賃輔具精品獎-活動辦法.pdf",
   "srcName": "ATLife"
- },
- {
-  "id": "n-himss-advance",
-  "date": "",
-  "cat": "tele",
-  "zh": "HIMSS27 芝加哥大會 12 月 21 日起改為 Advance 價格，早鳥報名把握時間",
-  "en": "HIMSS27 in Chicago moves to advance pricing on Dec 21, register early to save",
-  "src": "https://www.himssconference.com/faqs/",
-  "srcName": "HIMSS"
  },
  {
   "id": "n-himss-eu",
