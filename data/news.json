@@ -99,6 +99,15 @@
   "srcName": "Hearing Review"
  },
  {
+  "id": "n-audien-usaging-hearing",
+  "date": "2026-12-17",
+  "cat": "assistive",
+  "zh": "Audien 與美國高齡服務協會 USAging 合作，透過社區提供聽力衛教、篩檢工具與平價 OTC 助聽器",
+  "en": "OTC hearing aid maker Audien partners with USAging, the network of 600-plus Area Agencies on Aging, on hearing education, free screening tools and affordable hearing aids",
+  "src": "https://prnewswire.com/news-releases/audien-hearing-and-usaging-partner-to-make-hearing-care-more-accessible-for-older-americans-nationwide-302970926.html",
+  "srcName": "Audien Hearing（PR Newswire）"
+ },
+ {
   "id": "n-ellipsis-health-70m",
   "date": "2026-12-17",
   "cat": "smart",
@@ -171,6 +180,15 @@
   "srcName": "Healthcare IT News"
  },
  {
+  "id": "n-orecchio-eargo-lexie-relaunch",
+  "date": "2026-12-16",
+  "cat": "assistive",
+  "zh": "澳洲 Orecchio 收購 Eargo 與 Lexie 等品牌資產，在美重新推出三款自行驗配 OTC 助聽器並恢復客服",
+  "en": "Australia's Orecchio buys the assets of Eargo, Lexie, Nuheara and Nura, relaunching three self-fitting OTC hearing aids in the US and restoring customer support",
+  "src": "https://www.hearingtracker.com/news/eargo-and-lexie-hearing-aids-are-back-along-with-nuheara-under-new-owner-orecchio",
+  "srcName": "HearingTracker"
+ },
+ {
   "id": "n-utah-doctronic-renewal",
   "date": "2026-12-16",
   "cat": "tele",
@@ -223,24 +241,6 @@
   "en": "MOHW's mutual respite pilot reaches 49 sites in 16 cities and counties, giving family carers two respite slots per shift worked and over 50,000 hours so far",
   "src": "https://udn.com/news/story/7266/9941639",
   "srcName": "聯合新聞網"
- },
- {
-  "id": "n-assistive-device-tax-deduction",
-  "date": "2026-12-14",
-  "cat": "assistive",
-  "zh": "財政部提醒身心障礙者購買或租賃符合規定的醫療輔具，扣除政府補助後的餘額可在報稅時列為醫藥費列舉扣除",
-  "en": "Taiwan's Ministry of Finance reminds people with disabilities that qualifying medical assistive devices, bought or rented, can be itemised as medical deductions net of government subsidies",
-  "src": "https://udn.com/news/story/7243/9937832",
-  "srcName": "聯合新聞網"
- },
- {
-  "id": "n-current-health-17m",
-  "date": "2026-12-14",
-  "cat": "tele",
-  "zh": "居家遠距監測業者 Current Health 募得 1,700 萬美元，以穿戴裝置數據與 AI 協助追蹤返家治療病人的併發症徵兆",
-  "en": "Remote monitoring company Current Health raises US$17 million, using wearable data and AI to spot complications in patients recovering at home",
-  "src": "https://www.mobihealthnews.com/news/current-health-lands-17m-first-round-founders-buyback-best-buy",
-  "srcName": "MobiHealthNews"
  },
  {
   "id": "n-who-searo-assistive-access",
