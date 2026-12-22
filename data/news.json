@@ -1,5 +1,32 @@
 [
  {
+  "id": "n-ltc-gp-opinion-pilot",
+  "date": "2026-12-22",
+  "cat": "ltc",
+  "zh": "衛福部長石崇良宣布長照家庭醫師意見書可直接銜接長照服務，免再等照專評估，最快明年第一季試辦",
+  "en": "Health Minister Shih Chung-liang says family physicians' opinion letters will link patients directly to long-term care without a separate care manager assessment, with a pilot as early as Q1 2027",
+  "src": "https://news.ltn.com.tw/news/life/breakingnews/5680851",
+  "srcName": "自由時報"
+ },
+ {
+  "id": "n-ltc3-migrant-caregiver-households",
+  "date": "2026-12-22",
+  "cat": "ltc",
+  "zh": "雇主團體批移工制度失衡、長照 3.0 配套不足，石崇良回應聘外籍看護家庭已逐步納入部分長照給付，未來朝喘息服務擴大",
+  "en": "An employers' group says migrant caregiver policy is unbalanced and LTC 3.0 support falls short, while Minister Shih says households with foreign caregivers are gradually gaining some LTC benefits, with respite care next",
+  "src": "https://udn.com/news/story/125096/9954966",
+  "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-kaiser-nurses-ai-strike",
+  "date": "2026-12-21",
+  "cat": "smart",
+  "zh": "加州凱薩醫療約 2.5 萬名護理師因 AI 使用爭議罷工 48 小時，工會要求在合約中明訂 AI 限制與病人資料保護",
+  "en": "About 25,000 Kaiser Permanente nurses in California hold a 48-hour strike over AI in patient care, seeking written contract limits on AI use and protections for patient and nurse data",
+  "src": "https://telehealth.org/news/kaiser-nurses-set-48-hour-strike-over-ai-use-in-patient-care/",
+  "srcName": "Telehealth.org"
+ },
+ {
   "id": "n-korea-telehealth-official",
   "date": "2026-12-20",
   "cat": "tele",
@@ -88,6 +115,15 @@
   "en": "Singapore's National University Hospital opens a fee-based platform for testing health tech in a working hospital, aiming for 16 weeks or less from submission to deployment",
   "src": "https://www.healthcareitnews.com/news/asia/national-university-hospital-opens-health-tech-sandbox",
   "srcName": "Healthcare IT News"
+ },
+ {
+  "id": "n-oz-medicare-telehealth-ata-edge",
+  "date": "2026-12-18",
+  "cat": "tele",
+  "zh": "美國 CMS 署長 Oz 在 ATA EDGE 2026 未承諾 Medicare 遠距醫療彈性永久化，現行彈性已延長至 2027 年底，並看好臨床 AI",
+  "en": "CMS Administrator Oz declines to commit to permanent Medicare telehealth flexibilities at ATA EDGE 2026, with current flexibilities running to the end of 2027, and voices strong optimism about clinical AI",
+  "src": "https://telehealth.org/news/oz-stops-short-on-medicare-telehealth-permanence-highlights-clinical-ai-at-ata-edge-2026/",
+  "srcName": "Telehealth.org"
  },
  {
   "id": "n-starkey-medel-android",
@@ -198,24 +234,6 @@
   "srcName": "MobiHealthNews"
  },
  {
-  "id": "n-changhua-pitou-ltc",
-  "date": "2026-12-15",
-  "cat": "ltc",
-  "zh": "彰化埤頭復能照護複合式長照機構開幕，設 150 床住宿式長照，並結合日間照顧、復健醫療與急性後期照護",
-  "en": "Changhua's Pitou township opens a long-term care complex with 150 residential beds plus day care, rehabilitation and post-acute care",
-  "src": "https://udn.com/news/story/7325/9941628",
-  "srcName": "聯合新聞網"
- },
- {
-  "id": "n-guyana-telehealth-bill",
-  "date": "2026-12-15",
-  "cat": "tele",
-  "zh": "蓋亞那國會通過遠距醫療與數位健康服務法案，規範公私立遠距醫療，並納入 AI、資料保護與臨床監督條款",
-  "en": "Guyana's National Assembly passes a telehealth and digital health bill covering public and private care, with safeguards for AI, data protection and clinical oversight",
-  "src": "https://www.einpresswire.com/article/962736167/telehealth-and-digital-health-services-bill-passed-in-national-assembly",
-  "srcName": "蓋亞那公共資訊部（EIN Presswire）"
- },
- {
   "id": "n-ltc-accreditation-6yr",
   "date": "2026-12-15",
   "cat": "ltc",
@@ -225,31 +243,13 @@
   "srcName": "中央社"
  },
  {
-  "id": "n-mohw-intuitive-mou",
-  "date": "2026-12-15",
+  "id": "n-himss27-early-bird",
+  "date": "2026-11-11",
   "cat": "smart",
-  "zh": "衛福部與達文西手術系統開發商直覺公司簽署合作備忘錄，推動人才培育、臨床流程優化與手術數據標準化",
-  "en": "Taiwan's MOHW signs an MOU with da Vinci surgical system maker Intuitive on talent training, clinical workflows and surgical data standards",
-  "src": "https://www.cna.com.tw/news/ahel/202612150328.aspx",
-  "srcName": "中央社"
- },
- {
-  "id": "n-mutual-respite-pilot",
-  "date": "2026-12-15",
-  "cat": "ltc",
-  "zh": "衛福部互助喘息試辦已在 16 縣市設 49 處據點，家庭照顧者輪值 1 時段可換 2 時段休息，累計逾 5 萬小時",
-  "en": "MOHW's mutual respite pilot reaches 49 sites in 16 cities and counties, giving family carers two respite slots per shift worked and over 50,000 hours so far",
-  "src": "https://udn.com/news/story/7266/9941639",
-  "srcName": "聯合新聞網"
- },
- {
-  "id": "n-who-searo-assistive-access",
-  "date": "2026-12-14",
-  "cat": "assistive",
-  "zh": "WHO 東南亞區署與 8 個會員國在曼谷研商擴大輔具可近性，不丹、印度、尼泊爾與東帝汶已制定、修訂或採用國家輔具清單",
-  "en": "WHO South-East Asia and eight Member States meet in Bangkok on widening access to assistive technology, as Bhutan, India, Nepal and Timor-Leste develop, revise or adopt national product lists",
-  "src": "https://www.who.int/southeastasia/news/detail/14-12-2026-member-states-work-with-who-and-partners-to-widen-access-to-assistive-technology",
-  "srcName": "WHO 東南亞區署"
+  "zh": "HIMSS27 全球健康大會 2027 年 4 月 5 至 8 日在芝加哥舉行，早鳥報名至 2027 年 1 月 8 日，最多可省 700 美元",
+  "en": "HIMSS27 Global Health Conference runs April 5 to 8, 2027 in Chicago, and early-bird registration saving up to US$700 closes January 8, 2027",
+  "src": "https://www.himssconference.com/blog/register-early-for-himss27-and-save-up-to-700/",
+  "srcName": "HIMSS"
  },
  {
   "id": "n-atlife-2027",
