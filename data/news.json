@@ -1,5 +1,32 @@
 [
  {
+  "id": "n-chai-ai-cyber-playbooks",
+  "date": "2026-12-23",
+  "cat": "smart",
+  "zh": "美國健康 AI 聯盟 CHAI 發布兩份免費醫療資安手冊，協助醫院防範 AI 釣魚與冒充攻擊，並以 AI 強化防禦",
+  "en": "The Coalition for Health AI releases two free cybersecurity playbooks to help hospitals defend against AI phishing and impersonation and use AI in their own defence",
+  "src": "https://www.mobihealthnews.com/news/chai-releases-cybersecurity-playbooks-ai-threats",
+  "srcName": "MobiHealthNews"
+ },
+ {
+  "id": "n-changlian-care-robot-listing",
+  "date": "2026-12-23",
+  "cat": "smart",
+  "zh": "照護機器人業者長聯科技 12 月 24 日登錄興櫃，已出貨 100 台至醫院且多採租賃，明年目標再增 100 台租賃",
+  "en": "Care robot maker Changlian Technology lists on Taiwan's emerging market on December 24, having shipped 100 robots to hospitals mostly on lease, and targets 100 more leases next year",
+  "src": "https://ec.ltn.com.tw/article/breakingnews/5681882",
+  "srcName": "自由財經"
+ },
+ {
+  "id": "n-ucsd-ai-or-cameras",
+  "date": "2026-12-23",
+  "cat": "smart",
+  "zh": "UC San Diego Health 擬在手術室裝設 AI 攝影機分析流程，醫護與工會以隱私和同意疑慮反對，上線延至明年初",
+  "en": "UC San Diego Health plans AI cameras in operating rooms to analyse workflow, but doctors, nurses and their union object over privacy and consent, and launch slips to early next year",
+  "src": "https://www.kpbs.org/news/health/2026/12/23/doctors-nurses-object-to-ucsd-healths-plan-to-have-ai-powered-cameras-monitor-operating-rooms",
+  "srcName": "KPBS"
+ },
+ {
   "id": "n-ltc-gp-opinion-pilot",
   "date": "2026-12-22",
   "cat": "ltc",
@@ -198,24 +225,6 @@
   "srcName": "Healthcare IT News"
  },
  {
-  "id": "n-ltc-accreditation-query",
-  "date": "2026-12-16",
-  "cat": "ltc",
-  "zh": "長照評鑑延長尚無正式新制，立委廖偉翔指地方依法仍須照常辦理，要求衛福部 10 日內說明適用範圍",
-  "en": "Legislator Liao Wei-hsiang says longer LTC accreditation is not yet formalised, so local governments must still run 2027 reviews, and asks MOHW to clarify within 10 days",
-  "src": "https://udn.com/news/story/7266/9943894",
-  "srcName": "聯合新聞網"
- },
- {
-  "id": "n-mayo-nurses-ai-agents",
-  "date": "2026-12-16",
-  "cat": "smart",
-  "zh": "梅約診所舉辦護理 AI 代理競賽，從 450 多件提案選出 5 項，涵蓋排班、症狀協助與請假失能表單準備，成效尚待評估",
-  "en": "Mayo Clinic's nursing AI agent competition narrows 450-plus submissions to five projects, including scheduling, symptom support and leave form preparation, with results yet to be measured",
-  "src": "https://www.healthcareitnews.com/news/mayo-clinic-nurses-shape-future-their-own-ai",
-  "srcName": "Healthcare IT News"
- },
- {
   "id": "n-orecchio-eargo-lexie-relaunch",
   "date": "2026-12-16",
   "cat": "assistive",
@@ -232,15 +241,6 @@
   "en": "Utah extends Doctronic's AI prescription renewal pilot by one year to October 2027, with a licensed practitioner still approving every renewal in the current phase",
   "src": "https://www.mobihealthnews.com/news/doctronic-utah-renew-ai-prescription-pilot",
   "srcName": "MobiHealthNews"
- },
- {
-  "id": "n-ltc-accreditation-6yr",
-  "date": "2026-12-15",
-  "cat": "ltc",
-  "zh": "衛福部檢討長照機構評鑑制度，合格機構效期由 4 年延長為 6 年，明年到期者免受評，不合格待複評者仍照常辦理",
-  "en": "MOHW extends accreditation for qualified long-term care providers from four to six years, sparing those due in 2027, while failed providers still face re-evaluation",
-  "src": "https://www.cna.com.tw/news/ahel/202612150165.aspx",
-  "srcName": "中央社"
  },
  {
   "id": "n-himss27-early-bird",
