@@ -1,5 +1,23 @@
 [
  {
+  "id": "n-foreign-caregiver-ltc-expand",
+  "date": "2026-12-24",
+  "cat": "ltc",
+  "zh": "衛福部擬放寬聘外籍看護家庭可用的長照居家服務項目與額度，重症者評估前可先依巴氏量表核定額度",
+  "en": "MOHW plans to widen home care services and budgets for households employing foreign caregivers, with interim allowances based on Barthel scores before formal assessment",
+  "src": "https://udn.com/news/story/7266/9961060",
+  "srcName": "中央社（聯合新聞網）"
+ },
+ {
+  "id": "n-ltc-evaluation-six-years",
+  "date": "2026-12-24",
+  "cat": "ltc",
+  "zh": "衛福部公告長照機構評鑑合格效期由 4 年延為 6 年，住宿、居家與社區式皆適用，評鑑新制預計 2029 年正式上路",
+  "en": "MOHW extends the validity of long-term care facility accreditation from four to six years for residential, home and community providers, with a new system due in 2029",
+  "src": "https://money.udn.com/money/story/7307/9960548",
+  "srcName": "經濟日報"
+ },
+ {
   "id": "n-chai-ai-cyber-playbooks",
   "date": "2026-12-23",
   "cat": "smart",
@@ -43,6 +61,15 @@
   "en": "An employers' group says migrant caregiver policy is unbalanced and LTC 3.0 support falls short, while Minister Shih says households with foreign caregivers are gradually gaining some LTC benefits, with respite care next",
   "src": "https://udn.com/news/story/125096/9954966",
   "srcName": "聯合新聞網"
+ },
+ {
+  "id": "n-oig-epic-info-blocking",
+  "date": "2026-12-22",
+  "cat": "smart",
+  "zh": "美國衛生部監察長辦公室調查電子病歷大廠 Epic 是否阻礙病人與廠商取得健康資訊，調查不代表已認定違規",
+  "en": "The US HHS Office of Inspector General looks into whether EHR vendor Epic blocked patients and vendors from health information, though an inquiry does not mean a violation was found",
+  "src": "https://statnews.com/2026/12/22/hhs-watchdog-probes-epic-over-information-blocking-health-tech",
+  "srcName": "STAT"
  },
  {
   "id": "n-kaiser-nurses-ai-strike",
@@ -216,15 +243,6 @@
   "srcName": "自由健康網"
  },
  {
-  "id": "n-ata-ai-virtual-care-policy",
-  "date": "2026-12-16",
-  "cat": "tele",
-  "zh": "美國遠距醫療協會 ATA 提出虛擬照護 AI 政策建議，主張全國一致框架、依風險分級管理，並確保病人能及時找到真人",
-  "en": "The American Telemedicine Association proposes AI policies for virtual care, calling for one national framework, risk-based requirements and a timely path to a human for patients",
-  "src": "https://www.healthcareitnews.com/news/ata-proposes-policies-integrating-ai-deeper-virtual-care",
-  "srcName": "Healthcare IT News"
- },
- {
   "id": "n-orecchio-eargo-lexie-relaunch",
   "date": "2026-12-16",
   "cat": "assistive",
@@ -232,24 +250,6 @@
   "en": "Australia's Orecchio buys the assets of Eargo, Lexie, Nuheara and Nura, relaunching three self-fitting OTC hearing aids in the US and restoring customer support",
   "src": "https://www.hearingtracker.com/news/eargo-and-lexie-hearing-aids-are-back-along-with-nuheara-under-new-owner-orecchio",
   "srcName": "HearingTracker"
- },
- {
-  "id": "n-utah-doctronic-renewal",
-  "date": "2026-12-16",
-  "cat": "tele",
-  "zh": "美國猶他州與 Doctronic 的 AI 續開處方試辦延長 1 年至 2027 年 10 月，現階段每筆續方仍須由執業人員核准",
-  "en": "Utah extends Doctronic's AI prescription renewal pilot by one year to October 2027, with a licensed practitioner still approving every renewal in the current phase",
-  "src": "https://www.mobihealthnews.com/news/doctronic-utah-renew-ai-prescription-pilot",
-  "srcName": "MobiHealthNews"
- },
- {
-  "id": "n-himss27-early-bird",
-  "date": "2026-11-11",
-  "cat": "smart",
-  "zh": "HIMSS27 全球健康大會 2027 年 4 月 5 至 8 日在芝加哥舉行，早鳥報名至 2027 年 1 月 8 日，最多可省 700 美元",
-  "en": "HIMSS27 Global Health Conference runs April 5 to 8, 2027 in Chicago, and early-bird registration saving up to US$700 closes January 8, 2027",
-  "src": "https://www.himssconference.com/blog/register-early-for-himss27-and-save-up-to-700/",
-  "srcName": "HIMSS"
  },
  {
   "id": "n-atlife-2027",
