@@ -36,6 +36,24 @@
   "srcName": "自由財經"
  },
  {
+  "id": "n-mit-prosthetic-muscle-surgery",
+  "date": "2026-12-23",
+  "cat": "assistive",
+  "zh": "MIT 團隊研究顯示重新連接截肢時切斷的成對肌肉，可讓膝上截肢者更覺得義肢是身體一部分，但樣本僅 2 人",
+  "en": "An MIT-led study finds that reconnecting paired muscles cut during amputation helps above-knee amputees feel their prosthesis is part of the body, though only two people took part",
+  "src": "https://statnews.com/2026/12/23/muscle-surgery-prosthetic-limb-embodiment-hugh-herr-mit-lab",
+  "srcName": "STAT"
+ },
+ {
+  "id": "n-mol-two-foreign-caregivers",
+  "date": "2026-12-23",
+  "cat": "ltc",
+  "zh": "勞動部擬放寬重度失能家庭可聘 2 名外籍看護並取消 30 天遞補等待期，衛福部配套新制預計明年 1 月公布",
+  "en": "The Labor Ministry plans to let families with severe disabilities hire two foreign caregivers and drop the 30-day replacement wait, with MOHW measures due to be announced in January",
+  "src": "https://udn.com/news/story/7266/9958783",
+  "srcName": "聯合報（聯合新聞網）"
+ },
+ {
   "id": "n-ucsd-ai-or-cameras",
   "date": "2026-12-23",
   "cat": "smart",
@@ -43,6 +61,15 @@
   "en": "UC San Diego Health plans AI cameras in operating rooms to analyse workflow, but doctors, nurses and their union object over privacy and consent, and launch slips to early next year",
   "src": "https://www.kpbs.org/news/health/2026/12/23/doctors-nurses-object-to-ucsd-healths-plan-to-have-ai-powered-cameras-monitor-operating-rooms",
   "srcName": "KPBS"
+ },
+ {
+  "id": "n-ces-2027-accessibility-itinerary",
+  "date": "2026-12-22",
+  "cat": "assistive",
+  "zh": "CES 2027 公布無障礙參觀行程，1 月 5 日辦無障礙與高齡科技交流會，展期設有 Eureka Park 無障礙專區與健康專區",
+  "en": "CES 2027 publishes an accessibility itinerary, with an Accessibility and AgeTech reception on January 5 plus an Eureka Park accessibility hub and a Health Hub during the show",
+  "src": "https://www.ces.tech/articles/accessibility-at-ces-2027-a-sample-itinerary/",
+  "srcName": "CES"
  },
  {
   "id": "n-ltc-gp-opinion-pilot",
@@ -207,15 +234,6 @@
   "srcName": "MobiHealthNews"
  },
  {
-  "id": "n-fair-health-telehealth-q3",
-  "date": "2026-12-17",
-  "cat": "tele",
-  "zh": "FAIR Health 統計美國商業保險病人第三季使用遠距醫療比例升至 18.8%，都市 19.0% 仍明顯高於鄉村 10.5%",
-  "en": "FAIR Health finds 18.8% of commercially insured US patients had a telehealth claim in Q3 2026, with urban use at 19.0% versus 10.5% in rural areas",
-  "src": "https://www.prnewswire.com/news-releases/the-percentage-of-patients-with-a-telehealth-claim-increased-nationally-and-in-every-region-in-third-quarter-2026-302969057.html",
-  "srcName": "FAIR Health（PR Newswire）"
- },
- {
   "id": "n-singhealth-explainable-ai",
   "date": "2026-12-17",
   "cat": "smart",
@@ -232,24 +250,6 @@
   "en": "UK government's ten-year plan pledges £400 million a year from April 2028 to keep frail people out of hospital, covering those at home and in care homes",
   "src": "https://www.pulsetoday.co.uk/news/clinical-areas/elderly-care/burnham-pledges-400m-a-year-to-keep-frail-patients-out-of-hospital/",
   "srcName": "Pulse Today"
- },
- {
-  "id": "n-vghtpe-cht-ai-center",
-  "date": "2026-12-17",
-  "cat": "smart",
-  "zh": "臺北榮總與中華電信成立全人健康 AI 研創中心，同步啟用院內算力平台北榮二號雲，首階段聚焦心臟衰竭研究",
-  "en": "Taipei Veterans General Hospital and Chunghwa Telecom open a holistic health AI centre alongside a second in-house AI computing cloud, starting with heart failure research",
-  "src": "https://health.ltn.com.tw/article/breakingnews/5676102",
-  "srcName": "自由健康網"
- },
- {
-  "id": "n-orecchio-eargo-lexie-relaunch",
-  "date": "2026-12-16",
-  "cat": "assistive",
-  "zh": "澳洲 Orecchio 收購 Eargo 與 Lexie 等品牌資產，在美重新推出三款自行驗配 OTC 助聽器並恢復客服",
-  "en": "Australia's Orecchio buys the assets of Eargo, Lexie, Nuheara and Nura, relaunching three self-fitting OTC hearing aids in the US and restoring customer support",
-  "src": "https://www.hearingtracker.com/news/eargo-and-lexie-hearing-aids-are-back-along-with-nuheara-under-new-owner-orecchio",
-  "srcName": "HearingTracker"
  },
  {
   "id": "n-atlife-2027",
