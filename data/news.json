@@ -18,6 +18,15 @@
   "srcName": "經濟日報"
  },
  {
+  "id": "n-pingtung-dementia-friendly-tribe",
+  "date": "2026-12-24",
+  "cat": "ltc",
+  "zh": "屏東縣發布失智友善部落推動指引，整理來義鄉丹林部落兩年經驗，設 8 處實景指示牌協助原鄉失智長者安心外出",
+  "en": "Pingtung County issues dementia-friendly guidelines for Indigenous villages, drawing on two years in Danlin village where eight photo-based signs help older adults with dementia get around",
+  "src": "https://n.yam.com/Article/20261224308824",
+  "srcName": "蕃新聞（Yes新聞）"
+ },
+ {
   "id": "n-chai-ai-cyber-playbooks",
   "date": "2026-12-23",
   "cat": "smart",
@@ -97,6 +106,15 @@
   "en": "The US HHS Office of Inspector General looks into whether EHR vendor Epic blocked patients and vendors from health information, though an inquiry does not mean a violation was found",
   "src": "https://statnews.com/2026/12/22/hhs-watchdog-probes-epic-over-information-blocking-health-tech",
   "srcName": "STAT"
+ },
+ {
+  "id": "n-fsmb-autonomous-ai-guardrails",
+  "date": "2026-12-21",
+  "cat": "smart",
+  "zh": "美國州醫師公會聯合會 FSMB 提出自主臨床 AI 規範草案，含獨立安全評估、國家登錄與病人知情同意，意見徵詢至 2027 年 2 月 3 日",
+  "en": "The Federation of State Medical Boards drafts guardrails for autonomous clinical AI, including independent safety reviews, a national registry and patient consent, with comments due February 3, 2027",
+  "src": "https://www.healthcareitnews.com/news/medical-boards-propose-guardrails-autonomous-clinical-ai",
+  "srcName": "Healthcare IT News"
  },
  {
   "id": "n-kaiser-nurses-ai-strike",
@@ -189,15 +207,6 @@
   "srcName": "聯合新聞網"
  },
  {
-  "id": "n-nuh-tech-sandbox",
-  "date": "2026-12-18",
-  "cat": "smart",
-  "zh": "新加坡國立大學醫院開放付費醫療科技測試平台，國內外業者可在真實院區驗證產品，預計送件到部署不超過 16 週",
-  "en": "Singapore's National University Hospital opens a fee-based platform for testing health tech in a working hospital, aiming for 16 weeks or less from submission to deployment",
-  "src": "https://www.healthcareitnews.com/news/asia/national-university-hospital-opens-health-tech-sandbox",
-  "srcName": "Healthcare IT News"
- },
- {
   "id": "n-oz-medicare-telehealth-ata-edge",
   "date": "2026-12-18",
   "cat": "tele",
@@ -216,40 +225,31 @@
   "srcName": "Hearing Review"
  },
  {
-  "id": "n-audien-usaging-hearing",
-  "date": "2026-12-17",
-  "cat": "assistive",
-  "zh": "Audien 與美國高齡服務協會 USAging 合作，透過社區提供聽力衛教、篩檢工具與平價 OTC 助聽器",
-  "en": "OTC hearing aid maker Audien partners with USAging, the network of 600-plus Area Agencies on Aging, on hearing education, free screening tools and affordable hearing aids",
-  "src": "https://prnewswire.com/news-releases/audien-hearing-and-usaging-partner-to-make-hearing-care-more-accessible-for-older-americans-nationwide-302970926.html",
-  "srcName": "Audien Hearing（PR Newswire）"
- },
- {
-  "id": "n-ellipsis-health-70m",
-  "date": "2026-12-17",
+  "id": "n-mhra-nice-ai-mental-health-airlock",
+  "date": "2026-12-14",
   "cat": "smart",
-  "zh": "AI 照護管理業者 Ellipsis Health 募得 7,000 萬美元，以電話與簡訊協助病人用藥提醒、評估與出院後追蹤",
-  "en": "AI care management company Ellipsis Health raises US$70 million for its agent that calls and texts patients about medication, assessments and post-discharge follow-up",
-  "src": "https://www.mobihealthnews.com/news/ellipsis-health-raises-70m-expand-ai-care-manager",
-  "srcName": "MobiHealthNews"
+  "zh": "英國 MHRA 與 NICE 推出心理健康 AI 監理沙盒，研究如何評估 AI 工具安全性，申請至 2027 年 1 月 22 日，最多選 5 家",
+  "en": "UK regulators MHRA and NICE open an AI in Mental Health Airlock sandbox to study how to assess AI tool safety, taking up to five applicants until January 22, 2027",
+  "src": "https://telehealth.org/news/ai-mental-health-regulation-uk-launches-sandbox-to-test-safety-of-ai-tools/",
+  "srcName": "Telehealth.org"
  },
  {
-  "id": "n-singhealth-explainable-ai",
-  "date": "2026-12-17",
+  "id": "n-dea-telemedicine-registration-fees",
+  "date": "2026-12-11",
+  "cat": "tele",
+  "zh": "美國 DEA 遠距開立管制藥品新規 2027 年 1 月 1 日生效，特別登記費三年 888 美元，各州登記另收 55 美元",
+  "en": "The US DEA's telemedicine controlled-substance prescribing rule takes effect January 1, 2027, with an $888 three-year special registration plus $55 per state",
+  "src": "https://telehealth.org/news/dea-special-registration-fees-what-the-telehealth-prescribing-rule-will-cost-clinicians/",
+  "srcName": "Telehealth.org"
+ },
+ {
+  "id": "n-healthy-taiwan-255-projects",
+  "date": "2026-12-06",
   "cat": "smart",
-  "zh": "新加坡 SingHealth 與 A*STAR 等團隊開發可解釋的醫療影像 AI，預計 2027 年中展開前瞻性試驗，首站規劃用於眼科轉診分流",
-  "en": "SingHealth Duke-NUS and A*STAR develop an explainable medical imaging AI, with prospective trials expected around mid-2027, starting with ophthalmology referral triage",
-  "src": "https://www.mobihealthnews.com/news/asia/singhealth-trial-explainable-medical-ai",
-  "srcName": "MobiHealthNews"
- },
- {
-  "id": "n-uk-frailty-400m",
-  "date": "2026-12-17",
-  "cat": "ltc",
-  "zh": "英國政府十年計畫承諾 2028 年 4 月起每年投入 4 億英鎊支援衰弱者，減少住院，居家與照護機構住民都適用",
-  "en": "UK government's ten-year plan pledges £400 million a year from April 2028 to keep frail people out of hospital, covering those at home and in care homes",
-  "src": "https://www.pulsetoday.co.uk/news/clinical-areas/elderly-care/burnham-pledges-400m-a-year-to-keep-frail-patients-out-of-hospital/",
-  "srcName": "Pulse Today"
+  "zh": "衛福部公布健康台灣深耕計畫首輪 255 個種子計畫成果，涵蓋跨院病歷交換、偏鄉離島遠距看診與急重症跨院合作",
+  "en": "MOHW reports first-round results of 255 seed projects under the Healthy Taiwan programme, covering cross-hospital record exchange, remote consultations for rural areas and islands, and acute care cooperation",
+  "src": "https://tw.news.yahoo.com/%E7%9C%8B%E8%A8%BA5%E5%88%86%E9%90%98%E6%90%AD%E8%BB%8A-%E6%95%B4%E5%A4%A9-5%E5%B9%B4489%E5%84%84%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3255%E6%A1%88%E4%BA%A4%E5%8D%B7-%E9%81%A0%E8%B7%9D%E9%86%AB%E7%99%82%E6%94%B9%E5%AF%AB%E5%81%8F%E9%84%89%E6%95%91%E5%91%BD%E8%B7%9D%E9%9B%A2-075800761.html",
+  "srcName": "鏡報（Yahoo新聞）"
  },
  {
   "id": "n-atlife-2027",
