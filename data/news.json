@@ -1,5 +1,14 @@
 [
  {
+  "id": "n-hsinchu-ltc-reablement",
+  "date": "2026-12-26",
+  "cat": "ltc",
+  "zh": "新竹市長照專業服務累計 7675 人次，逾 8 成個案達成自主生活與復能目標",
+  "en": "Hsinchu City's long-term care professional services reach 7,675 visits, with over 80% of cases meeting their reablement goals",
+  "src": "https://n.yam.com/Article/20261226431916",
+  "srcName": "蕃新聞（中央社訊息服務）"
+ },
+ {
   "id": "n-foreign-caregiver-ltc-expand",
   "date": "2026-12-24",
   "cat": "ltc",
@@ -106,6 +115,15 @@
   "en": "The US HHS Office of Inspector General looks into whether EHR vendor Epic blocked patients and vendors from health information, though an inquiry does not mean a violation was found",
   "src": "https://statnews.com/2026/12/22/hhs-watchdog-probes-epic-over-information-blocking-health-tech",
   "srcName": "STAT"
+ },
+ {
+  "id": "n-wellsky-home-care-outage",
+  "date": "2026-12-22",
+  "cat": "smart",
+  "zh": "居家照護軟體商 WellSky 偵測可疑活動，居家照護與安寧平台停擺 4 天後恢復，登入須啟用多重驗證",
+  "en": "Home care software firm WellSky takes its personal care, home health and hospice platforms offline for four days after suspicious activity, and now requires multi-factor login",
+  "src": "https://www.healthcareitnews.com/news/cybersecurity-roundup-advancedmd-wellsky-and-orlando-health-deal-attacks",
+  "srcName": "Healthcare IT News"
  },
  {
   "id": "n-fsmb-autonomous-ai-guardrails",
@@ -225,31 +243,13 @@
   "srcName": "Hearing Review"
  },
  {
-  "id": "n-mhra-nice-ai-mental-health-airlock",
-  "date": "2026-12-14",
-  "cat": "smart",
-  "zh": "英國 MHRA 與 NICE 推出心理健康 AI 監理沙盒，研究如何評估 AI 工具安全性，申請至 2027 年 1 月 22 日，最多選 5 家",
-  "en": "UK regulators MHRA and NICE open an AI in Mental Health Airlock sandbox to study how to assess AI tool safety, taking up to five applicants until January 22, 2027",
-  "src": "https://telehealth.org/news/ai-mental-health-regulation-uk-launches-sandbox-to-test-safety-of-ai-tools/",
-  "srcName": "Telehealth.org"
- },
- {
-  "id": "n-dea-telemedicine-registration-fees",
-  "date": "2026-12-11",
-  "cat": "tele",
-  "zh": "美國 DEA 遠距開立管制藥品新規 2027 年 1 月 1 日生效，特別登記費三年 888 美元，各州登記另收 55 美元",
-  "en": "The US DEA's telemedicine controlled-substance prescribing rule takes effect January 1, 2027, with an $888 three-year special registration plus $55 per state",
-  "src": "https://telehealth.org/news/dea-special-registration-fees-what-the-telehealth-prescribing-rule-will-cost-clinicians/",
-  "srcName": "Telehealth.org"
- },
- {
-  "id": "n-healthy-taiwan-255-projects",
-  "date": "2026-12-06",
-  "cat": "smart",
-  "zh": "衛福部公布健康台灣深耕計畫首輪 255 個種子計畫成果，涵蓋跨院病歷交換、偏鄉離島遠距看診與急重症跨院合作",
-  "en": "MOHW reports first-round results of 255 seed projects under the Healthy Taiwan programme, covering cross-hospital record exchange, remote consultations for rural areas and islands, and acute care cooperation",
-  "src": "https://tw.news.yahoo.com/%E7%9C%8B%E8%A8%BA5%E5%88%86%E9%90%98%E6%90%AD%E8%BB%8A-%E6%95%B4%E5%A4%A9-5%E5%B9%B4489%E5%84%84%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3255%E6%A1%88%E4%BA%A4%E5%8D%B7-%E9%81%A0%E8%B7%9D%E9%86%AB%E7%99%82%E6%94%B9%E5%AF%AB%E5%81%8F%E9%84%89%E6%95%91%E5%91%BD%E8%B7%9D%E9%9B%A2-075800761.html",
-  "srcName": "鏡報（Yahoo新聞）"
+  "id": "n-lifeward-numotion-rewalk",
+  "date": "2026-12-16",
+  "cat": "assistive",
+  "zh": "外骨骼業者 Lifeward 與美國行動輔具通路 Numotion 簽約經銷 ReWalk 個人外骨骼，目標 2027 年底全美覆蓋",
+  "en": "Lifeward signs a national distribution deal with mobility provider Numotion for the ReWalk personal exoskeleton, aiming for nationwide coverage by the end of 2027",
+  "src": "https://www.hmenews.com/article/lifeward-numotion-sign-national-distribution-agreement",
+  "srcName": "HME News"
  },
  {
   "id": "n-atlife-2027",
