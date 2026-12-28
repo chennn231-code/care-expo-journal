@@ -1,5 +1,23 @@
 [
  {
+  "id": "n-us-telehealth-2026-review-dea",
+  "date": "2026-12-28",
+  "cat": "tele",
+  "zh": "美國遠距醫療政策年度回顧，DEA 遠距開立管制藥品新制 1 月 1 日生效，Medicare 遠距彈性延至 2027 年底",
+  "en": "A review of 2026 US telehealth policy notes the DEA telemedicine special registration rule takes effect January 1, 2027, while Medicare telehealth flexibilities run through the end of 2027",
+  "src": "https://telehealth.org/news/federal-telehealth-policy-2026-year-in-review-key-changes-for-clinicians-heading-into-2027/",
+  "srcName": "Telehealth.org"
+ },
+ {
+  "id": "n-uab-rural-telehealth-trial",
+  "date": "2026-12-27",
+  "cat": "tele",
+  "zh": "美國阿拉巴馬大學獲 NIH 1145 萬美元主導鄉村遠距照護試驗，約 900 名糖尿病與高血壓成人參與",
+  "en": "UAB leads an $11.45 million NIH-funded trial testing telehealth strategies for about 900 rural adults with type 2 diabetes and high blood pressure",
+  "src": "https://birminghamtimes.com/2026/12/uab-leads-11-45m-study-to-optimize-telehealth-care-for-rural-adults-with-diabetes-and-hypertension",
+  "srcName": "The Birmingham Times"
+ },
+ {
   "id": "n-hsinchu-ltc-reablement",
   "date": "2026-12-26",
   "cat": "ltc",
@@ -198,15 +216,6 @@
   "srcName": "聯合新聞網"
  },
  {
-  "id": "n-ama-ai-sandbox-principles",
-  "date": "2026-12-18",
-  "cat": "smart",
-  "zh": "美國醫學會 AMA 提出州級醫療 AI 監理沙盒六項核心原則，強調須產生有效證據、保護病人，且不得規避醫師執照規範",
-  "en": "The American Medical Association sets out six principles for state healthcare AI sandboxes, stressing meaningful evidence, patient protection and no bypassing of physician licensure",
-  "src": "https://www.healthcareitnews.com/news/ama-seeks-common-foundations-state-health-ai-sandboxes",
-  "srcName": "Healthcare IT News"
- },
- {
   "id": "n-chiayi-ltc-service-award",
   "date": "2026-12-18",
   "cat": "ltc",
@@ -241,15 +250,6 @@
   "en": "Starkey and Med-El extend DualSync wireless streaming to Android, sending synchronised sound to people with a hearing aid in one ear and a cochlear implant in the other",
   "src": "https://hearingreview.com/hearing-products/hearing-aids/starkey-and-med-el-expand-dualsync-partnership-to-android-users",
   "srcName": "Hearing Review"
- },
- {
-  "id": "n-lifeward-numotion-rewalk",
-  "date": "2026-12-16",
-  "cat": "assistive",
-  "zh": "外骨骼業者 Lifeward 與美國行動輔具通路 Numotion 簽約經銷 ReWalk 個人外骨骼，目標 2027 年底全美覆蓋",
-  "en": "Lifeward signs a national distribution deal with mobility provider Numotion for the ReWalk personal exoskeleton, aiming for nationwide coverage by the end of 2027",
-  "src": "https://www.hmenews.com/article/lifeward-numotion-sign-national-distribution-agreement",
-  "srcName": "HME News"
  },
  {
   "id": "n-atlife-2027",
