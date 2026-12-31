@@ -1,5 +1,14 @@
 [
  {
+  "id": "n-pts-new-residents-ltc-gap",
+  "date": "2026-12-31",
+  "cat": "ltc",
+  "zh": "公視獨立特派員關注逾 8.4 萬名未歸化新住民配偶，其中 6000 多人已滿 65 歲，多數難以和國人同等使用長照給付",
+  "en": "PTS reports that over 84,000 foreign spouses in Taiwan who have not naturalized, more than 6,000 of them aged 65 or older, generally cannot use long-term care benefits on the same terms as citizens",
+  "src": "https://news.pts.org.tw/article/842457",
+  "srcName": "公視新聞"
+ },
+ {
   "id": "n-elderly-welfare-eval-six-years",
   "date": "2026-12-29",
   "cat": "ltc",
@@ -34,6 +43,15 @@
   "en": "Nantou County's health bureau sends care managers to homes to assess older adults' self-care needs and home safety, helping mountain families apply for long-term care",
   "src": "https://storm.mg/article/11195593",
   "srcName": "風傳媒"
+ },
+ {
+  "id": "n-sinica-ltc-survey-2026",
+  "date": "2026-12-29",
+  "cat": "ltc",
+  "zh": "中研院調查發現家庭照顧者最擔心身心負荷與長照費用，最期待提高照顧者現金補助、擴大喘息服務與居服時數",
+  "en": "An Academia Sinica survey finds family caregivers worry most about physical and mental strain and care costs, and most want higher caregiver cash subsidies, respite care and more home care hours",
+  "src": "https://www.cna.com.tw/news/afe/202612290161.aspx",
+  "srcName": "中央社"
  },
  {
   "id": "n-cms-access-model-new-tracks",
@@ -225,31 +243,13 @@
   "srcName": "Healthcare IT News"
  },
  {
-  "id": "n-kaiser-nurses-ai-strike",
-  "date": "2026-12-21",
-  "cat": "smart",
-  "zh": "加州凱薩醫療約 2.5 萬名護理師因 AI 使用爭議罷工 48 小時，工會要求在合約中明訂 AI 限制與病人資料保護",
-  "en": "About 25,000 Kaiser Permanente nurses in California hold a 48-hour strike over AI in patient care, seeking written contract limits on AI use and protections for patient and nurse data",
-  "src": "https://telehealth.org/news/kaiser-nurses-set-48-hour-strike-over-ai-use-in-patient-care/",
-  "srcName": "Telehealth.org"
- },
- {
-  "id": "n-korea-telehealth-official",
-  "date": "2026-12-20",
+  "id": "n-cms-rpm-rtm-2027-rule",
+  "date": "2026-11-23",
   "cat": "tele",
-  "zh": "韓國遠距醫療 12 月 24 日正式制度化上路，初診處方以 7 天為限，半年內曾面診的複診則不限天數",
-  "en": "South Korea makes telehealth official from December 24, capping first-visit prescriptions at seven days while follow-ups after an in-person visit within six months have no limit",
-  "src": "https://news.sbs.co.kr/english/article.do?news_id=N1008901761",
-  "srcName": "SBS News"
- },
- {
-  "id": "n-vghtpe-ai-nursing-records",
-  "date": "2026-12-20",
-  "cat": "smart",
-  "zh": "健康台灣推動委員會副召集人陳志鴻肯定北榮次世代智慧病歷，AI 可大幅縮短護理交班與紀錄時間",
-  "en": "Taiwan health committee deputy convener Chen Chih-hung praises Taipei Veterans General Hospital's next-generation AI records system for cutting nursing handover and documentation time",
-  "src": "https://www.cna.com.tw/news/ahel/202612200026.aspx",
-  "srcName": "中央社"
+  "zh": "美國 Medicare 遠距監測新規 2027 年 1 月 1 日生效，新病人須先完成面診或遠距初診才能申報，直接僱用人員規定延至 2029 年",
+  "en": "New Medicare remote patient and therapeutic monitoring rules take effect January 1, 2027, requiring an initiating visit for new patients, while the direct-employment requirement is pushed to 2029",
+  "src": "https://www.beneschlaw.com/insight/cms-finalizes-new-rpm-and-rtm-guardrails-direct-employment-requirement-delayed-to-2029-while-patient-relationship-and-reimbursement-changes-begin-in-2027/",
+  "srcName": "Benesch 律師事務所"
  },
  {
   "id": "n-atlife-2027",
