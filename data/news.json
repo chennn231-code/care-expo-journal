@@ -1,5 +1,32 @@
 [
  {
+  "id": "n-ma-dementia-care-bill",
+  "date": "2026-12-31",
+  "cat": "ltc",
+  "zh": "美國麻州參議院改寫失智照護法案，擬要求警消接受失智訓練、設州級失智照護主任，並讓家屬可在醫院陪伴病人",
+  "en": "The Massachusetts Senate redrafts a dementia care bill that would require dementia training for first responders, create a state dementia care director and let families stay with hospital patients",
+  "src": "https://www.wgbh.org/news/politics/2026-12-31/sudden-movement-on-legislation-to-increase-epinephrine-access-benefits-for-police-officers",
+  "srcName": "GBH News"
+ },
+ {
+  "id": "n-ma-prosthetic-coverage-bill",
+  "date": "2026-12-31",
+  "cat": "assistive",
+  "zh": "美國麻州參議院推進義肢與矯具保險法案，要求保險含州府員工保險與 MassHealth 給付日常及運動用客製輔具",
+  "en": "Massachusetts Senate Democrats advance a bill requiring insurers, including MassHealth and state employee plans, to cover custom prosthetic and orthotic devices for daily life and sports",
+  "src": "https://www.wgbh.org/news/politics/2026-12-31/sudden-movement-on-legislation-to-increase-epinephrine-access-benefits-for-police-officers",
+  "srcName": "GBH News"
+ },
+ {
+  "id": "n-orlando-health-ai-attack-recovery",
+  "date": "2026-12-31",
+  "cat": "smart",
+  "zh": "美國 Orlando Health 遭 AI 駭客工具攻擊，至少 11 家醫院系統停擺，電子病歷已接近完全復原並逐步重新上線",
+  "en": "Orlando Health shut down systems at at least 11 hospitals after an attack using an AI hacking tool, and says its electronic medical record is nearly fully restored",
+  "src": "https://www.wusf.org/health-news-florida/2026-12-31/after-ai-cyberattack-orlando-healths-medical-record-system-moves-toward-recovery",
+  "srcName": "WUSF"
+ },
+ {
   "id": "n-pts-new-residents-ltc-gap",
   "date": "2026-12-31",
   "cat": "ltc",
@@ -7,6 +34,15 @@
   "en": "PTS reports that over 84,000 foreign spouses in Taiwan who have not naturalized, more than 6,000 of them aged 65 or older, generally cannot use long-term care benefits on the same terms as citizens",
   "src": "https://news.pts.org.tw/article/842457",
   "srcName": "公視新聞"
+ },
+ {
+  "id": "n-utah-ai-health-sandbox",
+  "date": "2026-12-30",
+  "cat": "smart",
+  "zh": "美國猶他州監理沙盒已核准多項 AI 醫療試辦，AI 續開處方案例醫師審查同意率達 91%，試辦延長至 2027 年 10 月",
+  "en": "Utah's regulatory sandbox has approved several AI health pilots, with physicians agreeing with 91% of one firm's AI prescription renewals and that pilot extended to October 2027",
+  "src": "https://www.sltrib.com/news/2026/12/30/ai-healthcare-utah-is-the-clear/",
+  "srcName": "The Salt Lake Tribune"
  },
  {
   "id": "n-elderly-welfare-eval-six-years",
@@ -207,33 +243,6 @@
   "srcName": "自由時報"
  },
  {
-  "id": "n-ltc3-migrant-caregiver-households",
-  "date": "2026-12-22",
-  "cat": "ltc",
-  "zh": "雇主團體批移工制度失衡、長照 3.0 配套不足，石崇良回應聘外籍看護家庭已逐步納入部分長照給付，未來朝喘息服務擴大",
-  "en": "An employers' group says migrant caregiver policy is unbalanced and LTC 3.0 support falls short, while Minister Shih says households with foreign caregivers are gradually gaining some LTC benefits, with respite care next",
-  "src": "https://udn.com/news/story/125096/9954966",
-  "srcName": "聯合新聞網"
- },
- {
-  "id": "n-oig-epic-info-blocking",
-  "date": "2026-12-22",
-  "cat": "smart",
-  "zh": "美國衛生部監察長辦公室調查電子病歷大廠 Epic 是否阻礙病人與廠商取得健康資訊，調查不代表已認定違規",
-  "en": "The US HHS Office of Inspector General looks into whether EHR vendor Epic blocked patients and vendors from health information, though an inquiry does not mean a violation was found",
-  "src": "https://statnews.com/2026/12/22/hhs-watchdog-probes-epic-over-information-blocking-health-tech",
-  "srcName": "STAT"
- },
- {
-  "id": "n-wellsky-home-care-outage",
-  "date": "2026-12-22",
-  "cat": "smart",
-  "zh": "居家照護軟體商 WellSky 偵測可疑活動，居家照護與安寧平台停擺 4 天後恢復，登入須啟用多重驗證",
-  "en": "Home care software firm WellSky takes its personal care, home health and hospice platforms offline for four days after suspicious activity, and now requires multi-factor login",
-  "src": "https://www.healthcareitnews.com/news/cybersecurity-roundup-advancedmd-wellsky-and-orlando-health-deal-attacks",
-  "srcName": "Healthcare IT News"
- },
- {
   "id": "n-fsmb-autonomous-ai-guardrails",
   "date": "2026-12-21",
   "cat": "smart",
@@ -241,15 +250,6 @@
   "en": "The Federation of State Medical Boards drafts guardrails for autonomous clinical AI, including independent safety reviews, a national registry and patient consent, with comments due February 3, 2027",
   "src": "https://www.healthcareitnews.com/news/medical-boards-propose-guardrails-autonomous-clinical-ai",
   "srcName": "Healthcare IT News"
- },
- {
-  "id": "n-cms-rpm-rtm-2027-rule",
-  "date": "2026-11-23",
-  "cat": "tele",
-  "zh": "美國 Medicare 遠距監測新規 2027 年 1 月 1 日生效，新病人須先完成面診或遠距初診才能申報，直接僱用人員規定延至 2029 年",
-  "en": "New Medicare remote patient and therapeutic monitoring rules take effect January 1, 2027, requiring an initiating visit for new patients, while the direct-employment requirement is pushed to 2029",
-  "src": "https://www.beneschlaw.com/insight/cms-finalizes-new-rpm-and-rtm-guardrails-direct-employment-requirement-delayed-to-2029-while-patient-relationship-and-reimbursement-changes-begin-in-2027/",
-  "srcName": "Benesch 律師事務所"
  },
  {
   "id": "n-atlife-2027",
